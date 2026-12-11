@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Playfair+Display:wght@700&family=Noto+Serif+SC:wght@600&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet" />
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #233056 0%, #141A2E 50%, #0B0F1C 100%); color: #F7F1E3; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #1E4A37 0%, #0F2A20 50%, #07140F 100%); color: #F7F1E3; }
   canvas { position: fixed; inset: 0; }
   .gold { background: linear-gradient(100deg, #A87C2A, #F6E3A1 30%, #D9B45A 50%, #F6E3A1 70%, #A87C2A); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .wrap { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -39,9 +39,9 @@
     ctx.globalAlpha = 1;
     const root = document.getElementById("root");
     root.innerHTML = kind === "banner"
-      ? `<div class="eyebrow">Birthday songs · Original languages</div><h1 class="gold">Happy Birthday Around the World</h1>
-         <div class="songs">Cumpleaños feliz · 祝你生日快乐 · お誕生日おめでとう · Las Mañanitas · Sto lat</div>`
-      : `<div class="ring"></div><div class="mono gold">HB</div><div class="sub">WORLD</div>`;
+      ? `<div class="eyebrow">🎄 Christmas carols · Original languages 🎄</div><h1 class="gold">Christmas World Songs</h1>
+         <div class="songs">Noche de paz · Stille Nacht · Jingle Bells · Il est né le divin Enfant · Bóg się rodzi</div>`
+      : `<div class="ring"></div><div class="mono gold">✦</div><div class="sub">CHRISTMAS</div>`;
   };
 </script>
 </body>
