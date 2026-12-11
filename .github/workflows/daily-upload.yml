@@ -17,8 +17,8 @@ on:
         required: false
         default: false
         type: boolean
-  # schedule: enabled once the channel is created and authorized
-  #   - cron: "0 15 * * *"
+  schedule:
+    - cron: "0 13 * * *" # daily, 10:00 Argentina; only runs on the default branch
 
 permissions:
   contents: write
