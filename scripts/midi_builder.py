@@ -11,6 +11,18 @@ NOTE_MAP = {
 
 # Traditional public-domain / folk birthday melodies defined as (note_name, duration_in_beats).
 MELODIES = {
+    "silent_night": {
+        # Franz Xaver Gruber, 1818 (public domain). 6/8 written in quarter-note units (bar = 3).
+        "bpm": 84,
+        "notes": [
+            ("G4", 1.5), ("A4", 0.5), ("G4", 1.0), ("E4", 3.0), ("G4", 1.5), ("A4", 0.5), ("G4", 1.0), ("E4", 3.0),
+            ("D5", 2.0), ("D5", 1.0), ("B4", 3.0), ("C5", 2.0), ("C5", 1.0), ("G4", 3.0),
+            ("A4", 2.0), ("A4", 1.0), ("C5", 1.5), ("B4", 0.5), ("A4", 1.0), ("G4", 1.5), ("A4", 0.5), ("G4", 1.0), ("E4", 3.0),
+            ("A4", 2.0), ("A4", 1.0), ("C5", 1.5), ("B4", 0.5), ("A4", 1.0), ("G4", 1.5), ("A4", 0.5), ("G4", 1.0), ("E4", 3.0),
+            ("D5", 2.0), ("D5", 1.0), ("F5", 1.5), ("D5", 0.5), ("B4", 1.0), ("C5", 3.0), ("E5", 3.0),
+            ("C5", 1.5), ("G4", 0.5), ("E4", 1.0), ("G4", 1.5), ("F4", 0.5), ("D4", 1.0), ("C4", 6.0),
+        ],
+    },
     "happy_birthday_classic": {
         "bpm": 108,
         "notes": [
