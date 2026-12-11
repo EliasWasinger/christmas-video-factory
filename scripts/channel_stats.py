@@ -79,7 +79,8 @@ def build_report(ch, videos, history, queue) -> tuple[str, dict]:
     shorts_views = sum(r["views"] for r in rows if r["kind"] == "Short")
     long_views = sum(r["views"] for r in rows if r["kind"] == "Video")
 
-    L = ["## Channel", f"- Subscribers: **{subs:,}**{_fmt_delta(d_subs)}",
+    title = ch.get("snippet", {}).get("title", "")
+    L = ["## Channel" + (f": {title}" if title else ""), f"- Subscribers: **{subs:,}**{_fmt_delta(d_subs)}",
          f"- Total views: **{views:,}**{_fmt_delta(d_views)} · videos: {count}",
          f"- Views split: long videos {long_views:,} · Shorts {shorts_views:,}",
          f"- Monetization (YPP) progress: subscribers {subs:,}/{YPP_SUBS:,} ({min(100, subs * 100 // YPP_SUBS)}%) · "
