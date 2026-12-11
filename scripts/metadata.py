@@ -58,7 +58,7 @@ def build_title(entry: dict, name: str, short: bool) -> str:
     english = f" ({en})" if en and en.lower() != song.lower() else ""
     return _fit(
         f"{song}{english} {v['emoji']} Christmas Song in {lang} · {v['label'].replace(' with Lyrics', '')}",
-        f"{song} {v['emoji']} Christmas Song in {lang} with Lyrics",
+        f"{song} {v['emoji']} {v['short']} in {lang} with Lyrics",
     )
 
 
