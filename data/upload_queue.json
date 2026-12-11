@@ -7,10 +7,6 @@
     "max_uploads_per_day": 10
   },
   "pending": [
-    "es-AR",
-    "es-ES",
-    "es-MX",
-    "es-CO",
     "en-US",
     "fr-FR",
     "fr-CA",
@@ -18,7 +14,29 @@
     "it-IT",
     "pl-PL"
   ],
-  "uploaded": [],
+  "uploaded": [
+    "es-AR",
+    "es-ES",
+    "es-MX",
+    "es-CO"
+  ],
   "named_uploaded": [],
-  "videos": {}
+  "videos": {
+    "es-AR": {
+      "16x9": "1geAzcSOJkU",
+      "9x16": "KklROdTIyQk"
+    },
+    "es-ES": {
+      "16x9": "JSxOdoHXA7I",
+      "9x16": "tAFtWfGsj28"
+    },
+    "es-MX": {
+      "16x9": "3MNKhWPEOoU",
+      "9x16": "HsOFw-111zs"
+    },
+    "es-CO": {
+      "16x9": "gGNTUBznGPI",
+      "9x16": "soK7usjDuDM"
+    }
+  }
 }
