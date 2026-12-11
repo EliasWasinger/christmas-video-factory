@@ -1,0 +1,13 @@
+{
+  "name": "birthday-video-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "100% cloud multilingual birthday video generator using official Microsoft/Google APIs, Playwright, FluidSynth, and FFmpeg.",
+  "scripts": {
+    "render": "node renderer/render_video.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}

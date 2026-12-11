@@ -1,0 +1,97 @@
+name: Daily upload
+
+# Publishes from data/upload_queue.json at a steady pace: countries first, then popular-name
+# versions (pace in its "settings"). Steady publishing respects the channel's daily upload limit,
+# the YouTube API quota and the inauthentic-content policy. Runs after the 09:15 UTC song generation.
+on:
+  workflow_dispatch:
+    inputs:
+      privacy:
+        description: "YouTube privacy"
+        required: false
+        default: "public"
+        type: choice
+        options: [public, unlisted, private]
+      stats_only:
+        description: "Only send the report (statistics), publish nothing"
+        required: false
+        default: false
+        type: boolean
+  # schedule: enabled once the channel is created and authorized
+  #   - cron: "0 15 * * *"
+
+permissions:
+  contents: write
+  issues: write # daily report issue; GitHub emails it to the repo owner
+
+concurrency:
+  group: daily-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm fonts-noto-core fonts-noto-cjk fonts-noto-extra
+          npm ci
+          npx playwright install chromium
+          pip install -r requirements.txt
+      - name: Publish next languages from the queue
+        id: publish
+        if: ${{ inputs.stats_only != true }}
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy || 'public' }}
+          AUDIO_MODE: sung
+          DRY_RUN: "false"
+          SAFE_COPYRIGHT_ONLY: "true"
+        run: python scripts/upload_queue.py
+      - name: Channel statistics
+        if: always()
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/channel_stats.py
+      - name: Save queue progress
+        if: always()
+        run: |
+          git pull --rebase --autostash || true
+          git add data/upload_queue.json docs/STATUS.md data/stats_history.json 2>/dev/null || git add data/upload_queue.json docs/STATUS.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update upload queue and status [skip ci]"
+          git push
+      - name: Daily report (GitHub issue, emailed to the owner)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOME: ${{ steps.publish.outcome }}
+        run: |
+          DAY=$(date -u +%Y-%m-%d)
+          if [ "$OUTCOME" = "skipped" ]; then printf "## Published today\n- Statistics-only report (nothing published in this run).\n" > out/report.md; OUTCOME=success; fi
+          [ -f out/report.md ] || printf '## Errors\n- The publish step did not finish (%s).\n' "$OUTCOME" > out/report.md
+          PUBLISHED=$(grep -c '^- \*\*' out/report.md || true)
+          STATE=$([ "$OUTCOME" = "success" ] && echo "OK" || echo "needs attention")
+          SUBS=$([ -f out/subs.txt ] && echo " · $(cat out/subs.txt) subs" || true)
+          { echo "@EliasWasinger daily summary of the channel automation."; echo; cat out/report.md; echo; [ -f out/stats.md ] && cat out/stats.md; echo; echo "[Workflow run]($RUN_URL) · [Full status](${{ github.server_url }}/${{ github.repository }}/blob/main/docs/STATUS.md)"; } > out/issue.md
+          gh label create daily-report --color D9B45A --description "Daily channel report" --force >/dev/null
+          for n in $(gh issue list --label daily-report --state open --json number -q '.[].number'); do gh issue close "$n" >/dev/null; done
+          gh issue create --label daily-report --title "Daily report $DAY: $PUBLISHED published · $STATE$SUBS" --body-file out/issue.md

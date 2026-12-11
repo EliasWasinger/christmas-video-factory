@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Playfair+Display:wght@700&family=Noto+Serif+SC:wght@600&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #233056 0%, #141A2E 50%, #0B0F1C 100%); color: #F7F1E3; }
+  canvas { position: fixed; inset: 0; }
+  .gold { background: linear-gradient(100deg, #A87C2A, #F6E3A1 30%, #D9B45A 50%, #F6E3A1 70%, #A87C2A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wrap { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  /* Banner: everything inside YouTube's 1546x423 safe area at 2560x1440 */
+  .banner .eyebrow { font: 600 30px "Cormorant Garamond", serif; letter-spacing: .38em; text-transform: uppercase; color: #D9B45A; }
+  .banner h1 { font: 700 92px/1.05 "Playfair Display", serif; margin: 10px 0 8px; }
+  .banner .songs { font: 600 26px "Noto Serif SC", "Noto Serif JP", "Cormorant Garamond", serif; color: rgba(247,241,227,.75); letter-spacing: .04em; }
+  .avatar .mono { font: 700 330px/1 "Playfair Display", serif; }
+  .avatar .ring { position: absolute; inset: 60px; border-radius: 50%; border: 6px solid #D9B45A; box-shadow: inset 0 0 0 14px rgba(11,15,28,1), inset 0 0 0 16px rgba(217,180,90,.45); }
+  .avatar .sub { font: 600 44px "Cormorant Garamond", serif; letter-spacing: .3em; color: #D9B45A; margin-top: 6px; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap" id="root"></div>
+<script>
+  const rand = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  window.drawBranding = (kind) => {
+    document.body.className = kind;
+    const c = document.getElementById("fx"); c.width = innerWidth; c.height = innerHeight;
+    const ctx = c.getContext("2d");
+    for (let i = 0; i < 40; i++) {
+      const x = rand(i, 1) * c.width, y = rand(i, 2) * c.height, r = 40 + rand(i, 3) * 140;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(246,227,161,${0.04 + rand(i, 4) * 0.06})`); g.addColorStop(1, "rgba(246,227,161,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    }
+    for (let i = 0; i < 220; i++) {
+      ctx.globalAlpha = 0.25 + rand(i, 6) * 0.7; ctx.fillStyle = "#F6E3A1";
+      ctx.beginPath(); ctx.arc(rand(i, 7) * c.width, rand(i, 8) * c.height, 0.8 + rand(i, 9) * 2.6, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const root = document.getElementById("root");
+    root.innerHTML = kind === "banner"
+      ? `<div class="eyebrow">Birthday songs · Original languages</div><h1 class="gold">Happy Birthday Around the World</h1>
+         <div class="songs">Cumpleaños feliz · 祝你生日快乐 · お誕生日おめでとう · Las Mañanitas · Sto lat</div>`
+      : `<div class="ring"></div><div class="mono gold">HB</div><div class="sub">WORLD</div>`;
+  };
+</script>
+</body>
+</html>

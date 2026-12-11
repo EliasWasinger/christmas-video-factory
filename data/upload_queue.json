@@ -1,0 +1,97 @@
+{
+  "settings": {
+    "generic_per_run": 4,
+    "named_per_run": 2,
+    "names_enabled": true,
+    "names_generate": false,
+    "max_uploads_per_day": 10
+  },
+  "pending": [
+    "es-CO",
+    "fr-CA",
+    "ru-RU",
+    "uk-UA",
+    "el-GR",
+    "ar-SA",
+    "he-IL",
+    "zh-HK",
+    "id-ID",
+    "th-TH",
+    "vi-VN"
+  ],
+  "uploaded": [
+    "zh-CN",
+    "es-AR",
+    "es-MX",
+    "ja-JP",
+    "es-ES",
+    "en-US",
+    "fr-FR",
+    "ko-KR",
+    "de-DE",
+    "it-IT",
+    "pl-PL",
+    "tr-TR",
+    "nl-NL",
+    "sv-SE"
+  ],
+  "named_uploaded": [],
+  "videos": {
+    "zh-CN": {
+      "16x9": "pfHJ4UDT8Xo",
+      "9x16": "LONPq7YNEbE"
+    },
+    "es-AR": {
+      "16x9": "aYqMjnZr36c",
+      "9x16": "k-bpmUS2zIA"
+    },
+    "es-MX": {
+      "16x9": "ub8OUpUUx84",
+      "9x16": "63lFTlgO9HM"
+    },
+    "ja-JP": {
+      "16x9": "e9wcaXVosJM",
+      "9x16": "Q3GVH-gpL74"
+    },
+    "es-ES": {
+      "16x9": "Khf8M0VvFLo",
+      "9x16": "Wxue2jTVkeg"
+    },
+    "en-US": {
+      "16x9": "aSeahbRjFlc",
+      "9x16": "LAlvZD9jz_o"
+    },
+    "fr-FR": {
+      "16x9": "YJhnmRSPUN0",
+      "9x16": "Hy_fFtm_4Ho"
+    },
+    "ko-KR": {
+      "16x9": "LnPfHmDBNP0",
+      "9x16": "Y3ZQco5msoo"
+    },
+    "de-DE": {
+      "16x9": "XKdEhquYcxc",
+      "9x16": "dqaCmFqXug8"
+    },
+    "it-IT": {
+      "16x9": "q9Mf2RAp2io",
+      "9x16": "-9ZCcw8eg-0"
+    },
+    "pl-PL": {
+      "16x9": "UnSybZBSxqo",
+      "9x16": "j4qJERrZw-M"
+    },
+    "tr-TR": {
+      "16x9": "H2xCnrxquYo",
+      "9x16": "ATS9ZY9acko"
+    },
+    "nl-NL": {
+      "16x9": "4zXKVqyLeow",
+      "9x16": "k6q1TDNt59k"
+    },
+    "sv-SE": {
+      "16x9": "ggLzAtuJrMk",
+      "9x16": "DWABeQIk_jQ"
+    }
+  }
+}

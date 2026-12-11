@@ -1,0 +1,74 @@
+name: Generate sung tracks
+
+# Spends the Gemini TTS free tier (10 requests/day/model) on tracks that are not cached yet,
+# then commits them to assets/songs/ so render runs reuse them without new API calls.
+on:
+  workflow_dispatch:
+    inputs:
+      song_ids:
+        description: "Catalog ids (comma list). Empty = every entry with gemini_singing.enabled"
+        required: false
+        default: ""
+        type: string
+      song_names:
+        description: "Extra names to sing besides the generic version (comma list, first names only)"
+        required: false
+        default: ""
+        type: string
+      model:
+        description: "Gemini TTS model"
+        required: false
+        default: "gemini-3.8-flash-tts"
+        type: choice
+        options:
+          - gemini-3.8-flash-tts
+          - gemini-3.8-flash-lite-tts
+      max_requests:
+        description: "Request budget for this run (free tier: 10/day per model)"
+        required: false
+        default: "10"
+        type: string
+  schedule:
+    - cron: "15 9 * * *" # daily, after the free-tier quota resets; only runs on the default branch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-songs
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install FFmpeg (Opus encoding)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Generate missing sung tracks
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: ${{ inputs.model || 'gemini-3.8-flash-tts' }}
+          SONG_IDS: ${{ inputs.song_ids }}
+          SONG_NAMES: ${{ inputs.song_names }}
+          MAX_REQUESTS: ${{ inputs.max_requests || '10' }}
+        run: node scripts/generate_songs.mjs
+      - name: Use the lite model's separate free quota for what is still missing
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: gemini-3.8-flash-lite-tts
+          MAX_REQUESTS: "10"
+        run: node scripts/generate_songs.mjs
+      - name: Commit new tracks
+        run: |
+          git add -A assets/songs
+          if git diff --cached --quiet; then echo "No new tracks."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: add generated sung tracks [skip ci]"
+          git push

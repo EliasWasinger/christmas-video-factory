@@ -1,0 +1,50 @@
+name: YouTube channel setup
+
+# Renders channel art and applies description, keywords, country, language and banner from data/channel.json.
+# Dry run by default. Needs the YOUTUBE_* secrets created with scripts/get_youtube_token.mjs.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the changes (no API calls)"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+          npm ci
+          npx playwright install chromium
+          pip install -r requirements.txt
+      - name: Render banner and avatar
+        run: node renderer/render_branding.mjs
+      - name: Apply channel branding
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        working-directory: scripts
+        run: python setup_channel.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: channel-branding
+          path: out/branding/

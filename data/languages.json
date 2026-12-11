@@ -1,0 +1,3450 @@
+[
+  {
+    "id": "es-AR",
+    "language": "Español",
+    "country": "Argentina / Uruguay",
+    "rtl": false,
+    "song_title": "Que los cumplas feliz",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "es-AR-ElenaNeural",
+    "google_tts_voice": "es-US-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "¡Muy feliz cumpleaños, {NAME}! Que los cumplas entre familia, abrazos y buenos momentos.",
+    "lyrics_lines": [
+      {
+        "native": "Que los cumplas feliz,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "May you have a happy one,"
+      },
+      {
+        "native": "Que los cumplas feliz,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "May you have a happy one,"
+      },
+      {
+        "native": "Que los cumplas {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "generic_native": "Que los cumplas feliz,",
+        "translation": "May you have a happy one,"
+      },
+      {
+        "native": "Que los cumplas feliz.",
+        "romanized": "",
+        "beats": 6,
+        "translation": "May you have a happy one."
+      }
+    ],
+    "youtube_title_template": "Feliz Cumpleaños {NAME} 🎂 Que los cumplas feliz (Argentina / Uruguay)",
+    "youtube_tags": [
+      "que los cumplas feliz {NAME}",
+      "feliz cumpleaños argentina",
+      "cumpleaños {NAME}"
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "es-419",
+      "language_en": "Spanish (Argentina)",
+      "lyrics_label": "Letra",
+      "intro_native": "¡Feliz cumple! «Que los cumplas feliz», la canción que cantamos en Argentina en cada cumpleaños, con la letra en pantalla. ¡Compartila con quien cumple hoy! 🎂",
+      "search_native": [
+        "que los cumplas feliz",
+        "que los cumplas feliz letra",
+        "feliz cumple canción",
+        "canción de cumpleaños argentina"
+      ]
+    },
+    "popular_names": [
+      {
+        "native": "María",
+        "romanized": "María",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Juan",
+        "romanized": "Juan",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Beatriz",
+        "romanized": "Beatriz",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "José",
+        "romanized": "José",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Belén",
+        "romanized": "Belén",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Daniel",
+        "romanized": "Daniel",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Isabella",
+        "romanized": "Isabella",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Benjamín",
+        "romanized": "Benjamín",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Valentina",
+        "romanized": "Valentina",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Mateo",
+        "romanized": "Mateo",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "RENAPER (newborns 2019-24; population proxy Río Negro) (confidence: medium)"
+  },
+  {
+    "id": "es-ES",
+    "language": "Español",
+    "country": "España",
+    "rtl": false,
+    "song_title": "Cumpleaños feliz",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "es-ES-ElviraNeural",
+    "google_tts_voice": "es-ES-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "¡Muy feliz cumpleaños, {NAME}! Que tengas un día inolvidable lleno de alegría y cariño.",
+    "lyrics_lines": [
+      {
+        "native": "Cumpleaños feliz,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday,"
+      },
+      {
+        "native": "Cumpleaños feliz,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday,"
+      },
+      {
+        "native": "Te deseamos todos,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "We all wish you,"
+      },
+      {
+        "native": "Cumpleaños feliz, {NAME}.",
+        "romanized": "",
+        "beats": 6,
+        "generic_native": "Cumpleaños feliz.",
+        "translation": "Happy birthday."
+      }
+    ],
+    "youtube_title_template": "Feliz Cumpleaños {NAME} 🎂 Canción Tradicional (España)",
+    "youtube_tags": [
+      "feliz cumpleaños {NAME}",
+      "cumpleaños feliz españa",
+      "cancion cumpleaños"
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "es",
+      "language_en": "Spanish (Spain)",
+      "lyrics_label": "Letra",
+      "intro_native": "¡Feliz cumpleaños! «Cumpleaños feliz», la canción que se canta en España en cada cumpleaños, con la letra en pantalla. ¡Compártela con quien cumple años hoy! 🎂",
+      "search_native": [
+        "cumpleaños feliz",
+        "cumpleaños feliz letra",
+        "canción de cumpleaños",
+        "feliz cumpleaños canción"
+      ]
+    },
+    "popular_names": [
+      {
+        "native": "María Carmen",
+        "romanized": "María Carmen",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Antonio",
+        "romanized": "Antonio",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "María",
+        "romanized": "María",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Manuel",
+        "romanized": "Manuel",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Carmen",
+        "romanized": "Carmen",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "José",
+        "romanized": "José",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Sofía",
+        "romanized": "Sofía",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Mateo",
+        "romanized": "Mateo",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Lucía",
+        "romanized": "Lucía",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Hugo",
+        "romanized": "Hugo",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "INE 2024-25 (confidence: high)"
+  },
+  {
+    "id": "es-MX",
+    "language": "Español",
+    "country": "México",
+    "rtl": false,
+    "song_title": "Las Mañanitas",
+    "copyright_status": "public_domain",
+    "melody_id": "las_mananitas_traditional",
+    "azure_tts_voice": "es-MX-DaliaNeural",
+    "google_tts_voice": "es-US-Neural2-B",
+    "tts_rate": "-5%",
+    "greeting_spoken": "¡Muchas felicidades en tu cumpleaños, {NAME}! Hoy celebramos tu vida con Las Mañanitas.",
+    "lyrics_lines": [
+      {
+        "native": "Estas son las mañanitas",
+        "romanized": "",
+        "beats": 8,
+        "translation": "These are the morning songs"
+      },
+      {
+        "native": "que cantaba el rey David,",
+        "romanized": "",
+        "beats": 8,
+        "translation": "that King David used to sing,"
+      },
+      {
+        "native": "hoy por ser día de tu santo",
+        "romanized": "",
+        "beats": 8,
+        "translation": "today, because it is your special day,"
+      },
+      {
+        "native": "te las cantamos a ti, {NAME}.",
+        "romanized": "",
+        "beats": 8,
+        "translation": "we sing them to you.",
+        "generic_native": "te las cantamos a ti."
+      },
+      {
+        "native": "Despierta, mi bien, despierta,",
+        "romanized": "",
+        "beats": 8,
+        "translation": "Wake up, my dear, wake up,"
+      },
+      {
+        "native": "mira que ya amaneció,",
+        "romanized": "",
+        "beats": 8,
+        "translation": "look, the day has already dawned,"
+      },
+      {
+        "native": "ya los pajarillos cantan,",
+        "romanized": "",
+        "beats": 8,
+        "translation": "the little birds are singing now,"
+      },
+      {
+        "native": "la luna ya se metió.",
+        "romanized": "",
+        "beats": 8,
+        "translation": "the moon has already set."
+      }
+    ],
+    "youtube_title_template": "Las Mañanitas para {NAME} 🎂 Feliz Cumpleaños (México)",
+    "youtube_tags": [
+      "las mañanitas {NAME}",
+      "feliz cumpleaños mexico",
+      "mañanitas cumpleaños"
+    ],
+    "youtube": {
+      "hl": "es-419",
+      "language_en": "Spanish (Mexico)",
+      "lyrics_label": "Letra",
+      "intro_native": "¡Feliz cumpleaños! «Las Mañanitas», la canción tradicional con la que se celebran los cumpleaños en México, con la letra en pantalla. ¡Compártela con quien está de fiesta hoy! 🎂",
+      "search_native": [
+        "las mañanitas",
+        "las mañanitas letra",
+        "las mañanitas cumpleaños",
+        "mañanitas para cantar"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "María Guadalupe",
+        "romanized": "María Guadalupe",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Juan",
+        "romanized": "Juan",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Guadalupe",
+        "romanized": "Guadalupe",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "José Luis",
+        "romanized": "José Luis",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "María",
+        "romanized": "María",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "José",
+        "romanized": "José",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Sofía",
+        "romanized": "Sofía",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Santiago",
+        "romanized": "Santiago",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Valentina",
+        "romanized": "Valentina",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Mateo",
+        "romanized": "Mateo",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "INEGI births 2017-21; RENAPO historical via press (confidence: medium)"
+  },
+  {
+    "id": "es-CO",
+    "language": "Español",
+    "country": "Colombia",
+    "rtl": false,
+    "song_title": "Cumpleaños feliz",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "es-CO-SalomeNeural",
+    "google_tts_voice": "es-US-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "¡Feliz cumpleaños, {NAME}! Que la vida te regale mucha salud, paz y alegría hoy y siempre.",
+    "lyrics_lines": [
+      {
+        "native": "Cumpleaños feliz,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday,"
+      },
+      {
+        "native": "te deseamos a ti,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "we wish it to you,"
+      },
+      {
+        "native": "cumpleaños {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "happy birthday, dear friend,",
+        "generic_native": "cumpleaños feliz,"
+      },
+      {
+        "native": "que los cumplas feliz.",
+        "romanized": "",
+        "beats": 6,
+        "translation": "may you have a happy one."
+      }
+    ],
+    "youtube_title_template": "Feliz Cumpleaños {NAME} 🎂 Canción Tradicional (Colombia)",
+    "youtube_tags": [
+      "feliz cumpleaños {NAME}",
+      "cumpleaños colombia",
+      "cumpleaños feliz"
+    ],
+    "youtube": {
+      "hl": "es-419",
+      "language_en": "Spanish (Colombia)",
+      "lyrics_label": "Letra",
+      "intro_native": "¡Feliz cumpleaños! «Cumpleaños feliz», como se canta en Colombia en cada celebración, con la letra en pantalla. ¡Compártela con quien cumple años hoy! 🎂",
+      "search_native": [
+        "cumpleaños feliz",
+        "cumpleaños feliz colombia",
+        "canción de cumpleaños",
+        "cumpleaños feliz letra"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "María",
+        "romanized": "María",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "José",
+        "romanized": "José",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Luz",
+        "romanized": "Luz",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Luis",
+        "romanized": "Luis",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Ana",
+        "romanized": "Ana",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Juan",
+        "romanized": "Juan",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Sofía",
+        "romanized": "Sofía",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "David",
+        "romanized": "David",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Antonella",
+        "romanized": "Antonella",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Andrés",
+        "romanized": "Andrés",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "Registraduría 2025 newborns; population via press (confidence: medium)"
+  },
+  {
+    "id": "es-CL",
+    "language": "Español",
+    "country": "Chile",
+    "rtl": false,
+    "song_title": "Cumpleaños feliz",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "es-CL-CatalinaNeural",
+    "google_tts_voice": "es-US-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "¡Muy feliz cumpleaños, {NAME}! Que pases un día precioso celebrando junto a quienes más quieres.",
+    "lyrics_lines": [
+      {
+        "native": "Cumpleaños feliz,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "te deseamos a ti,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "cumpleaños {NAME},",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "que los cumplas feliz.",
+        "romanized": "",
+        "beats": 6
+      }
+    ],
+    "youtube_title_template": "Feliz Cumpleaños {NAME} 🎂 Canción Tradicional (Chile)",
+    "youtube_tags": [
+      "feliz cumpleaños {NAME}",
+      "cumpleaños chile",
+      "que los cumplas feliz"
+    ]
+  },
+  {
+    "id": "es-VE",
+    "language": "Español",
+    "country": "Venezuela (versión clásica segura)",
+    "rtl": false,
+    "song_title": "Cumpleaños feliz",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "es-VE-PaolaNeural",
+    "google_tts_voice": "es-US-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "¡Feliz cumpleaños, {NAME}! Te deseamos un año maravilloso colmado de bendiciones y alegrías.",
+    "lyrics_lines": [
+      {
+        "native": "Cumpleaños feliz,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "te deseamos a ti,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "cumpleaños {NAME},",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "cumpleaños feliz.",
+        "romanized": "",
+        "beats": 6
+      }
+    ],
+    "youtube_title_template": "Feliz Cumpleaños {NAME} 🎂 Dedicatoria Especial (Venezuela)",
+    "youtube_tags": [
+      "feliz cumpleaños {NAME}",
+      "cumpleaños venezuela",
+      "felicidades {NAME}"
+    ]
+  },
+  {
+    "id": "en-US",
+    "language": "English",
+    "country": "United States",
+    "rtl": false,
+    "song_title": "Happy Birthday to You",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "en-US-AriaNeural",
+    "google_tts_voice": "en-US-Neural2-F",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Happy Birthday, {NAME}! Wishing you a bright, joyful day surrounded by warmth and love.",
+    "lyrics_lines": [
+      {
+        "native": "Happy birthday to you,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Happy birthday to you,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Happy birthday dear {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "generic_native": "Happy birthday, dear friend,"
+      },
+      {
+        "native": "Happy birthday to you!",
+        "romanized": "",
+        "beats": 6
+      }
+    ],
+    "youtube_title_template": "Happy Birthday {NAME} 🎂 Traditional Birthday Song",
+    "youtube_tags": [
+      "happy birthday {NAME}",
+      "birthday song {NAME}",
+      "happy birthday to you"
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "en",
+      "language_en": "English",
+      "lyrics_label": "Lyrics",
+      "intro_native": "Happy Birthday to You, the classic birthday song, beautifully sung with on-screen lyrics. Share it with someone celebrating today! 🎂",
+      "search_native": [
+        "happy birthday song",
+        "happy birthday song with lyrics",
+        "birthday song",
+        "happy birthday to you lyrics"
+      ]
+    },
+    "popular_names": [
+      {
+        "native": "Mary",
+        "romanized": "Mary",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "James",
+        "romanized": "James",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Patricia",
+        "romanized": "Patricia",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "John",
+        "romanized": "John",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Jennifer",
+        "romanized": "Jennifer",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Robert",
+        "romanized": "Robert",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Olivia",
+        "romanized": "Olivia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Liam",
+        "romanized": "Liam",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Charlotte",
+        "romanized": "Charlotte",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "SSA 2025 + SSA 100-year ranking (confidence: high)"
+  },
+  {
+    "id": "en-GB",
+    "language": "English",
+    "country": "United Kingdom",
+    "rtl": false,
+    "song_title": "Happy Birthday to You",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "en-GB-SoniaNeural",
+    "google_tts_voice": "en-GB-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "A very happy birthday to you, {NAME}! May your day be filled with smiles and lovely memories.",
+    "lyrics_lines": [
+      {
+        "native": "Happy birthday to you,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Happy birthday to you,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Happy birthday dear {NAME},",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Happy birthday to you!",
+        "romanized": "",
+        "beats": 6
+      }
+    ],
+    "youtube_title_template": "Happy Birthday {NAME} 🎂 Classic British Greeting",
+    "youtube_tags": [
+      "happy birthday {NAME}",
+      "happy birthday uk",
+      "birthday wishes {NAME}"
+    ]
+  },
+  {
+    "id": "pt-BR",
+    "language": "Português",
+    "country": "Brasil",
+    "rtl": false,
+    "song_title": "Parabéns pra você",
+    "copyright_status": "copyright_restricted",
+    "melody_id": "parabens_traditional",
+    "azure_tts_voice": "pt-BR-FranciscaNeural",
+    "google_tts_voice": "pt-BR-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Feliz aniversário, {NAME}! Muitas felicidades e muitos anos de vida junto de quem você ama.",
+    "lyrics_lines": [
+      {
+        "native": "Parabéns pra você,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Nesta data querida,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Muitas felicidades,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Muitos anos de vida, {NAME}!",
+        "romanized": "",
+        "beats": 6
+      }
+    ],
+    "youtube_title_template": "Parabéns pra você {NAME} 🎂 Feliz Aniversário (Brasil)",
+    "youtube_tags": [
+      "parabens {NAME}",
+      "feliz aniversario {NAME}",
+      "parabens pra voce"
+    ]
+  },
+  {
+    "id": "pt-PT",
+    "language": "Português",
+    "country": "Portugal",
+    "rtl": false,
+    "song_title": "Parabéns a você",
+    "copyright_status": "copyright_restricted",
+    "melody_id": "parabens_traditional",
+    "azure_tts_voice": "pt-PT-RaquelNeural",
+    "google_tts_voice": "pt-PT-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Muitos parabéns, {NAME}! Desejamos-te um dia muito feliz cheio de alegria e saúde.",
+    "lyrics_lines": [
+      {
+        "native": "Parabéns a você,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Nesta data querida,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Muitas felicidades,",
+        "romanized": "",
+        "beats": 6
+      },
+      {
+        "native": "Muitos anos de vida, {NAME}!",
+        "romanized": "",
+        "beats": 6
+      }
+    ],
+    "youtube_title_template": "Parabéns {NAME} 🎂 Feliz Aniversário (Portugal)",
+    "youtube_tags": [
+      "parabens {NAME}",
+      "feliz aniversario portugal",
+      "parabens a voce"
+    ]
+  },
+  {
+    "id": "fr-FR",
+    "language": "Français",
+    "country": "France",
+    "rtl": false,
+    "song_title": "Joyeux anniversaire",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "fr-FR-DeniseNeural",
+    "google_tts_voice": "fr-FR-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Joyeux anniversaire, {NAME} ! Que cette journée soit remplie de joie et de beaux moments.",
+    "lyrics_lines": [
+      {
+        "native": "Joyeux anniversaire,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday,"
+      },
+      {
+        "native": "Joyeux anniversaire,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday,"
+      },
+      {
+        "native": "Joyeux anniversaire, {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "Joyeux anniversaire,"
+      },
+      {
+        "native": "Joyeux anniversaire !",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday!"
+      }
+    ],
+    "youtube_title_template": "Joyeux Anniversaire {NAME} 🎂 Chanson Traditionnelle (France)",
+    "youtube_tags": [
+      "joyeux anniversaire {NAME}",
+      "chanson anniversaire",
+      "happy birthday french"
+    ],
+    "youtube": {
+      "hl": "fr",
+      "language_en": "French",
+      "lyrics_label": "Paroles",
+      "intro_native": "Joyeux anniversaire ! La chanson que l'on chante en France à chaque anniversaire, avec les paroles à l'écran. Partagez-la avec quelqu'un qui fête son anniversaire aujourd'hui ! 🎂",
+      "search_native": [
+        "joyeux anniversaire",
+        "joyeux anniversaire chanson",
+        "chanson d'anniversaire",
+        "joyeux anniversaire paroles"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Isabelle",
+        "romanized": "Isabelle",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Michel",
+        "romanized": "Michel",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Nathalie",
+        "romanized": "Nathalie",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Gabriel",
+        "romanized": "Gabriel",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Christine",
+        "romanized": "Christine",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Louise",
+        "romanized": "Louise",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Léo",
+        "romanized": "Léo",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Jade",
+        "romanized": "Jade",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Raphaël",
+        "romanized": "Raphaël",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "INSEE births 2025; population via press (confidence: medium)"
+  },
+  {
+    "id": "fr-CA",
+    "language": "Français",
+    "country": "Québec, Canada",
+    "rtl": false,
+    "song_title": "Bonne fête à toi",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "fr-CA-SylvieNeural",
+    "google_tts_voice": "fr-CA-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Bonne fête, {NAME} ! On te souhaite une merveilleuse journée remplie de bonheur et de rires.",
+    "lyrics_lines": [
+      {
+        "native": "Bonne fête à toi,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "Bonne fête à toi,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "Bonne fête cher {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "Bonne fête à toi,",
+        "native_female": "Bonne fête chère {NAME},"
+      },
+      {
+        "native": "Bonne fête à toi !",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
+      }
+    ],
+    "youtube_title_template": "Bonne Fête {NAME} 🎂 Chanson d'Anniversaire (Québec / Canada)",
+    "youtube_tags": [
+      "bonne fete {NAME}",
+      "anniversaire quebec",
+      "joyeux anniversaire canada"
+    ],
+    "youtube": {
+      "hl": "fr-CA",
+      "language_en": "French (Québec)",
+      "lyrics_label": "Paroles",
+      "intro_native": "Bonne fête! « Bonne fête à toi », la chanson que l'on chante au Québec à chaque anniversaire, avec les paroles à l'écran. Partage-la avec quelqu'un qui fête son anniversaire aujourd'hui! 🎂",
+      "search_native": [
+        "bonne fête à toi",
+        "chanson bonne fête",
+        "bonne fête québec",
+        "chanson de fête"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Sylvie",
+        "romanized": "Sylvie",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Michel",
+        "romanized": "Michel",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Manon",
+        "romanized": "Manon",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Daniel",
+        "romanized": "Daniel",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Johanne",
+        "romanized": "Johanne",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Alain",
+        "romanized": "Alain",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Emma",
+        "romanized": "Emma",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Olivia",
+        "romanized": "Olivia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Léo",
+        "romanized": "Léo",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "Retraite Québec 2025 (newborns + new retirees) (confidence: high)"
+  },
+  {
+    "id": "de-DE",
+    "language": "Deutsch",
+    "country": "Deutschland",
+    "rtl": false,
+    "song_title": "Zum Geburtstag viel Glück",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "de-DE-KatjaNeural",
+    "google_tts_voice": "de-DE-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Alles Gute zum Geburtstag, {NAME}! Wir wünschen dir einen wunderbaren Tag voller Freude.",
+    "lyrics_lines": [
+      {
+        "native": "Zum Geburtstag viel Glück,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Lots of luck on your birthday,"
+      },
+      {
+        "native": "Zum Geburtstag viel Glück,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Lots of luck on your birthday,"
+      },
+      {
+        "native": "Zum Geburtstag, {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "Zum Geburtstag viel Glück,"
+      },
+      {
+        "native": "Zum Geburtstag viel Glück!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Lots of luck on your birthday!"
+      }
+    ],
+    "youtube_title_template": "Alles Gute zum Geburtstag {NAME} 🎂 Geburtstagslied (Deutsch)",
+    "youtube_tags": [
+      "alles gute zum geburtstag {NAME}",
+      "zum geburtstag viel glück",
+      "happy birthday german"
+    ],
+    "youtube": {
+      "hl": "de",
+      "language_en": "German",
+      "lyrics_label": "Liedtext",
+      "intro_native": "Alles Gute zum Geburtstag! „Zum Geburtstag viel Glück“, das Lied, das in Deutschland bei jeder Geburtstagsfeier gesungen wird, mit Liedtext im Bild. Teile es mit jemandem, der heute Geburtstag hat! 🎂",
+      "search_native": [
+        "zum geburtstag viel glück",
+        "geburtstagslied",
+        "alles gute zum geburtstag lied",
+        "geburtstagslied text"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Maria",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Michael",
+        "romanized": "Michael",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Sophia",
+        "romanized": "Sophia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Emma",
+        "romanized": "Emma",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Matheo",
+        "romanized": "Matheo",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Emilia",
+        "romanized": "Emilia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Theo",
+        "romanized": "Theo",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Mia",
+        "romanized": "Mia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Leo",
+        "romanized": "Leo",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "GfdS 2025 newborns; Munich residents (only #1) (confidence: medium)"
+  },
+  {
+    "id": "it-IT",
+    "language": "Italiano",
+    "country": "Italia",
+    "rtl": false,
+    "song_title": "Tanti auguri a te",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "it-IT-ElsaNeural",
+    "google_tts_voice": "it-IT-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Tanti auguri di buon compleanno, {NAME}! Che sia una giornata splendida.",
+    "lyrics_lines": [
+      {
+        "native": "Tanti auguri a te,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Best wishes to you,"
+      },
+      {
+        "native": "Tanti auguri a te,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Best wishes to you,"
+      },
+      {
+        "native": "Tanti auguri a {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Best wishes, dear friend,",
+        "generic_native": "tanti auguri a te,"
+      },
+      {
+        "native": "Tanti auguri a te!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Best wishes to you!"
+      }
+    ],
+    "youtube_title_template": "Tanti Auguri {NAME} 🎂 Buon Compleanno (Italiano)",
+    "youtube_tags": [
+      "tanti auguri {NAME}",
+      "buon compleanno {NAME}",
+      "tanti auguri a te"
+    ],
+    "youtube": {
+      "hl": "it",
+      "language_en": "Italian",
+      "lyrics_label": "Testo",
+      "intro_native": "Buon compleanno! «Tanti auguri a te», la canzone che si canta in Italia a ogni compleanno, con il testo sullo schermo. Condividila con chi festeggia oggi! 🎂",
+      "search_native": [
+        "tanti auguri a te",
+        "tanti auguri canzone",
+        "canzone di compleanno",
+        "buon compleanno canzone"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Maria",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Giuseppe",
+        "romanized": "Giuseppe",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Anna",
+        "romanized": "Anna",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Giovanni",
+        "romanized": "Giovanni",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Giuseppina",
+        "romanized": "Giuseppina",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Antonio",
+        "romanized": "Antonio",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Sofia",
+        "romanized": "Sofia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Leonardo",
+        "romanized": "Leonardo",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Aurora",
+        "romanized": "Aurora",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Edoardo",
+        "romanized": "Edoardo",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "ISTAT 2024-25 (confidence: high)"
+  },
+  {
+    "id": "nl-NL",
+    "language": "Nederlands",
+    "country": "Nederland",
+    "rtl": false,
+    "song_title": "Lang zal ze leven",
+    "copyright_status": "public_domain",
+    "melody_id": "lang_zal_ze_leven",
+    "azure_tts_voice": "nl-NL-FennaNeural",
+    "google_tts_voice": "nl-NL-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Van harte gefeliciteerd met je verjaardag, {NAME}! Een prachtige dag toegewenst.",
+    "lyrics_lines": [
+      {
+        "native": "Lang zal {NAME} leven,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Long may they live,",
+        "generic_native": "Lang zal ze leven,"
+      },
+      {
+        "native": "lang zal ze leven,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "long may they live,"
+      },
+      {
+        "native": "lang zal ze leven in de gloria,",
+        "romanized": "",
+        "beats": 8,
+        "translation": "long may they live in glory,"
+      },
+      {
+        "native": "in de gloria, in de gloria!",
+        "romanized": "",
+        "beats": 8,
+        "translation": "in glory, in glory!"
+      },
+      {
+        "native": "Hieperdepiep, hoera!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Hip hip, hooray!"
+      },
+      {
+        "native": "Hieperdepiep, hoera!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Hip hip, hooray!"
+      },
+      {
+        "native": "Hieperdepiep, hoera!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Hip hip, hooray!"
+      }
+    ],
+    "youtube_title_template": "Gefeliciteerd {NAME} 🎂 Lang zal je leven (Nederlands)",
+    "youtube_tags": [
+      "gefeliciteerd {NAME}",
+      "lang zal je leven",
+      "verjaardagslied {NAME}"
+    ],
+    "youtube": {
+      "hl": "nl",
+      "language_en": "Dutch",
+      "lyrics_label": "Songtekst",
+      "intro_native": "Gefeliciteerd! „Lang zal ze leven”, het lied dat in Nederland op elke verjaardag wordt gezongen, met de songtekst in beeld. Deel het met iemand die vandaag jarig is! 🎂",
+      "search_native": [
+        "lang zal ze leven",
+        "lang zal ze leven tekst",
+        "verjaardagslied",
+        "hieperdepiep hoera"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Maria",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Johannes",
+        "romanized": "Johannes",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Johanna",
+        "romanized": "Johanna",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Jan",
+        "romanized": "Jan",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Anna",
+        "romanized": "Anna",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Cornelis",
+        "romanized": "Cornelis",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Emma",
+        "romanized": "Emma",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Olivia",
+        "romanized": "Olivia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Luca",
+        "romanized": "Luca",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "Meertens/BRP + SVB 2024 (confidence: high)"
+  },
+  {
+    "id": "sv-SE",
+    "language": "Svenska",
+    "country": "Sverige",
+    "rtl": false,
+    "song_title": "Ja, må du leva",
+    "copyright_status": "public_domain",
+    "melody_id": "ja_ma_han_leva",
+    "azure_tts_voice": "sv-SE-SofieNeural",
+    "google_tts_voice": "sv-SE-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Grattis på födelsedagen, {NAME}! Vi önskar dig en underbar dag fylld av glädje.",
+    "lyrics_lines": [
+      {
+        "native": "Ja, må {NAME} leva,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Yes, may you live,",
+        "generic_native": "Ja, må du leva,"
+      },
+      {
+        "native": "ja, må du leva,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "yes, may you live,"
+      },
+      {
+        "native": "ja, må du leva uti hundrade år!",
+        "romanized": "",
+        "beats": 8,
+        "translation": "yes, may you live for a hundred years!"
+      },
+      {
+        "native": "Javisst ska du leva,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Of course you shall live,"
+      },
+      {
+        "native": "javisst ska du leva,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "of course you shall live,"
+      },
+      {
+        "native": "javisst ska du leva uti hundrade år!",
+        "romanized": "",
+        "beats": 8,
+        "translation": "of course you shall live for a hundred years!"
+      }
+    ],
+    "youtube_title_template": "Grattis {NAME} 🎂 Ja må du leva (Svenska)",
+    "youtube_tags": [
+      "grattis {NAME}",
+      "ja må du leva",
+      "födelsedagssång"
+    ],
+    "youtube": {
+      "hl": "sv",
+      "language_en": "Swedish",
+      "lyrics_label": "Text",
+      "intro_native": "Grattis på födelsedagen! ”Ja, må du leva”, sången som sjungs i Sverige på varje födelsedag, med texten i bild. Dela den med någon som fyller år i dag! 🎂",
+      "search_native": [
+        "ja må du leva",
+        "ja må du leva text",
+        "födelsedagssång",
+        "grattis på födelsedagen sång"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Anna",
+        "romanized": "Anna",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Lars",
+        "romanized": "Lars",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Eva",
+        "romanized": "Eva",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Erik",
+        "romanized": "Erik",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Maria",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Karl",
+        "romanized": "Karl",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Vera",
+        "romanized": "Vera",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Astrid",
+        "romanized": "Astrid",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Hugo",
+        "romanized": "Hugo",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "Skatteverket 2025 newborns; SCB 2020 (confidence: medium)"
+  },
+  {
+    "id": "pl-PL",
+    "language": "Polski",
+    "country": "Polska",
+    "rtl": false,
+    "song_title": "Sto lat",
+    "copyright_status": "public_domain",
+    "melody_id": "sto_lat_traditional",
+    "azure_tts_voice": "pl-PL-ZofiaNeural",
+    "google_tts_voice": "pl-PL-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Wszystkiego najlepszego z okazji urodzin, {NAME}! Sto lat w zdrowiu i radości!",
+    "lyrics_lines": [
+      {
+        "native": "Sto lat, sto lat,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "A hundred years, a hundred years,"
+      },
+      {
+        "native": "niech żyje, żyje nam!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "may they live, live for us!"
+      },
+      {
+        "native": "Sto lat, sto lat,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "A hundred years, a hundred years,"
+      },
+      {
+        "native": "niech żyje, żyje nam!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "may they live, live for us!"
+      },
+      {
+        "native": "Jeszcze raz, jeszcze raz,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Once again, once again,"
+      },
+      {
+        "native": "niech żyje, żyje nam!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "may they live, live for us!"
+      },
+      {
+        "native": "Niech żyje nam {NAME}!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "May they live for us!",
+        "generic_native": "Niech żyje nam!"
+      }
+    ],
+    "youtube_title_template": "Sto Lat {NAME} 🎂 Wszystkiego Najlepszego (Polski)",
+    "youtube_tags": [
+      "sto lat {NAME}",
+      "urodziny {NAME}",
+      "happy birthday polish"
+    ],
+    "youtube": {
+      "hl": "pl",
+      "language_en": "Polish",
+      "lyrics_label": "Tekst",
+      "intro_native": "Wszystkiego najlepszego! „Sto lat”, tradycyjna piosenka śpiewana w Polsce na każdych urodzinach, z tekstem na ekranie. Udostępnij ją komuś, kto dziś obchodzi urodziny! 🎂",
+      "search_native": [
+        "sto lat",
+        "sto lat piosenka",
+        "sto lat tekst",
+        "piosenka urodzinowa"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Anno",
+        "romanized": "Anna",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Anna"
+      },
+      {
+        "native": "Piotrze",
+        "romanized": "Piotr",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Piotr"
+      },
+      {
+        "native": "Katarzyno",
+        "romanized": "Katarzyna",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Katarzyna"
+      },
+      {
+        "native": "Krzysztofie",
+        "romanized": "Krzysztof",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Krzysztof"
+      },
+      {
+        "native": "Mario",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Maria"
+      },
+      {
+        "native": "Andrzeju",
+        "romanized": "Andrzej",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Andrzej"
+      },
+      {
+        "native": "Zofio",
+        "romanized": "Zofia",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "Zofia"
+      },
+      {
+        "native": "Nikodemie",
+        "romanized": "Nikodem",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Nikodem"
+      },
+      {
+        "native": "Zuzanno",
+        "romanized": "Zuzanna",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "Zuzanna"
+      },
+      {
+        "native": "Antoni",
+        "romanized": "Antoni",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "PESEL (gov.pl) + newborns H2 2025 (confidence: high)"
+  },
+  {
+    "id": "ru-RU",
+    "language": "Русский",
+    "country": "Россия",
+    "rtl": false,
+    "song_title": "С днём рождения тебя",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "ru-RU-SvetlanaNeural",
+    "google_tts_voice": "ru-RU-Wavenet-A",
+    "tts_rate": "-6%",
+    "greeting_spoken": "С днём рождения, {NAME}! Желаем счастья, здоровья и светлых улыбок!",
+    "lyrics_lines": [
+      {
+        "native": "С днём рождения тебя,",
+        "romanized": "S dnyom rozhdeniya tebya,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "С днём рождения тебя,",
+        "romanized": "S dnyom rozhdeniya tebya,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "С днём рождения, {NAME},",
+        "romanized": "S dnyom rozhdeniya, {NAME},",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "С днём рождения тебя,",
+        "generic_romanized": "S dnyom rozhdeniya tebya,"
+      },
+      {
+        "native": "С днём рождения тебя!",
+        "romanized": "S dnyom rozhdeniya tebya!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
+      }
+    ],
+    "youtube_title_template": "С Днём Рождения {NAME} 🎂 Поздравление и Песня (Русский)",
+    "youtube_tags": [
+      "с днем рождения {NAME}",
+      "поздравление {NAME}",
+      "happy birthday russian"
+    ],
+    "youtube": {
+      "hl": "ru",
+      "language_en": "Russian",
+      "romanization": "Transliteration",
+      "lyrics_label": "Текст песни",
+      "intro_native": "С днём рождения! Песня, которую поют в России на каждом дне рождения, с текстом на экране. Поделитесь ею с тем, у кого сегодня день рождения! 🎂",
+      "search_native": [
+        "с днём рождения тебя",
+        "песня с днём рождения",
+        "с днем рождения песня",
+        "поздравление с днем рождения песня"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Елена",
+        "romanized": "Elena",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Александр",
+        "romanized": "Alexander",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Наталья",
+        "romanized": "Natalya",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Сергей",
+        "romanized": "Sergey",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Татьяна",
+        "romanized": "Tatyana",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Владимир",
+        "romanized": "Vladimir",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "София",
+        "romanized": "Sofia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Михаил",
+        "romanized": "Mikhail",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Ева",
+        "romanized": "Eva",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Артём",
+        "romanized": "Artem",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "ZAGS 2025 newborns; population general knowledge (confidence: low)"
+  },
+  {
+    "id": "uk-UA",
+    "language": "Українська",
+    "country": "Україна",
+    "rtl": false,
+    "song_title": "Многая літа",
+    "copyright_status": "public_domain",
+    "melody_id": "mnohaya_lita_traditional",
+    "azure_tts_voice": "uk-UA-PolinaNeural",
+    "google_tts_voice": "uk-UA-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "З днем народження, {NAME}! Бажаємо миру, здоров'я та щасливих років життя!",
+    "lyrics_lines": [
+      {
+        "native": "Многая літа, літа,",
+        "romanized": "Mnohaya lita, lita,",
+        "beats": 6,
+        "translation": "Many years, many years,"
+      },
+      {
+        "native": "многая літа!",
+        "romanized": "mnohaya lita!",
+        "beats": 6,
+        "translation": "many years!"
+      },
+      {
+        "native": "На здоров'я, {NAME},",
+        "romanized": "Na zdorovya, {NAME},",
+        "beats": 6,
+        "translation": "To your health,",
+        "generic_native": "На здоров'я,",
+        "generic_romanized": "Na zdorovya,"
+      },
+      {
+        "native": "многая, многая літа!",
+        "romanized": "mnohaya, mnohaya lita!",
+        "beats": 6,
+        "translation": "many, many years!"
+      }
+    ],
+    "youtube_title_template": "З Днем Народження {NAME} 🎂 Многая літа (Українська)",
+    "youtube_tags": [
+      "з днем народження {NAME}",
+      "многая літа",
+      "happy birthday ukrainian"
+    ],
+    "youtube": {
+      "hl": "uk",
+      "language_en": "Ukrainian",
+      "romanization": "Transliteration",
+      "lyrics_label": "Слова",
+      "intro_native": "З днем народження! «Многая літа», традиційна пісня, яку співають в Україні на свята та дні народження, зі словами на екрані. Поділіться нею з тим, у кого сьогодні свято! 🎂",
+      "search_native": [
+        "многая літа",
+        "многая літа пісня",
+        "з днем народження пісня",
+        "пісня на день народження"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) the traditional Ukrainian chant \"Mnohaya lita\" (Многая літа) as it is sung at Ukrainian celebrations and birthdays, solemn yet joyful, in tune and on rhythm, warm, festive and elegant, like a solo singer."
+    },
+    "popular_names": [
+      {
+        "native": "Олено",
+        "romanized": "Olena",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Олена"
+      },
+      {
+        "native": "Олександре",
+        "romanized": "Oleksandr",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Олександр"
+      },
+      {
+        "native": "Наталіє",
+        "romanized": "Nataliia",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Наталія"
+      },
+      {
+        "native": "Сергію",
+        "romanized": "Serhii",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Сергій"
+      },
+      {
+        "native": "Тетяно",
+        "romanized": "Tetiana",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Тетяна"
+      },
+      {
+        "native": "Володимире",
+        "romanized": "Volodymyr",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Володимир"
+      },
+      {
+        "native": "Софіє",
+        "romanized": "Sofiia",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "Софія"
+      },
+      {
+        "native": "Марку",
+        "romanized": "Mark",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Марк"
+      },
+      {
+        "native": "Еміліє",
+        "romanized": "Emiliia",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "Емілія"
+      },
+      {
+        "native": "Тимофію",
+        "romanized": "Tymofii",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Тимофій"
+      }
+    ],
+    "popular_names_source": "Ministry of Justice H1 2025 newborns; population general knowledge (confidence: low)"
+  },
+  {
+    "id": "el-GR",
+    "language": "Ελληνικά",
+    "country": "Ελλάδα",
+    "rtl": false,
+    "song_title": "Να ζήσεις και χρόνια πολλά",
+    "copyright_status": "public_domain",
+    "melody_id": "na_ziseis_traditional",
+    "azure_tts_voice": "el-GR-AthinaNeural",
+    "google_tts_voice": "el-GR-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Χρόνια πολλά, {NAME}! Σου ευχόμαστε υγεία, χαρά και κάθε ευτυχία.",
+    "lyrics_lines": [
+      {
+        "native": "Να ζήσεις {NAME} και χρόνια πολλά,",
+        "romanized": "Na zíseis {NAME} kai chrónia pollá,",
+        "beats": 8,
+        "translation": "May you live for many years,",
+        "generic_native": "Να ζήσεις και χρόνια πολλά,",
+        "generic_romanized": "Na zíseis kai chrónia pollá,"
+      },
+      {
+        "native": "μεγάλος να γίνεις με άσπρα μαλλιά!",
+        "romanized": "megálos na gíneis me áspra malliá!",
+        "beats": 8,
+        "translation": "may you grow old with white hair!",
+        "native_female": "μεγάλη να γίνεις με άσπρα μαλλιά!",
+        "romanized_female": "megáli na gíneis me áspra malliá!"
+      },
+      {
+        "native": "Παντού να σκορπίζεις της γνώσης το φως,",
+        "romanized": "Pantoú na skorpízeis tis gnósis to fos,",
+        "beats": 8,
+        "translation": "may you spread the light of knowledge everywhere,"
+      },
+      {
+        "native": "και όλοι να λένε: να ένας σοφός!",
+        "romanized": "kai óloi na léne: na énas sofós!",
+        "beats": 8,
+        "translation": "and may everyone say: there goes a wise one!",
+        "native_female": "και όλοι να λένε: να μία σοφή!",
+        "romanized_female": "kai óloi na léne: na mía sofí!"
+      }
+    ],
+    "youtube_title_template": "Χρόνια Πολλά {NAME} 🎂 Να ζήσεις (Ελληνικά)",
+    "youtube_tags": [
+      "χρονια πολλα {NAME}",
+      "να ζησεις",
+      "happy birthday greek"
+    ],
+    "youtube": {
+      "hl": "el",
+      "language_en": "Greek",
+      "romanization": "Transliteration",
+      "lyrics_label": "Στίχοι",
+      "intro_native": "Χρόνια πολλά! «Να ζήσεις και χρόνια πολλά», το τραγούδι που τραγουδάμε στην Ελλάδα σε κάθε γενέθλια, με τους στίχους στην οθόνη. Μοιράσου το με κάποιον που γιορτάζει σήμερα! 🎂",
+      "search_native": [
+        "να ζήσεις και χρόνια πολλά",
+        "τραγούδι γενεθλίων",
+        "χρόνια πολλά τραγούδι",
+        "να ζήσεις στίχοι"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) the traditional Greek birthday song \"Na zíseis kai chrónia pollá\" with its own traditional Greek melody (NOT the Happy Birthday to You melody), exactly as it is sung at birthdays in Greece, in tune and on rhythm, warm, festive and elegant, like a solo singer."
+    },
+    "popular_names": [
+      {
+        "native": "Μαρία",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Γιώργο",
+        "romanized": "Giorgos",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Γιώργος"
+      },
+      {
+        "native": "Ελένη",
+        "romanized": "Eleni",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Γιάννη",
+        "romanized": "Giannis",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Γιάννης"
+      },
+      {
+        "native": "Κατερίνα",
+        "romanized": "Katerina",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Κωνσταντίνε",
+        "romanized": "Konstantinos",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Κωνσταντίνος"
+      },
+      {
+        "native": "Ιωάννα",
+        "romanized": "Ioanna",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Αλέξανδρε",
+        "romanized": "Alexandros",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Αλέξανδρος"
+      },
+      {
+        "native": "Βασιλική",
+        "romanized": "Vasiliki",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Άγγελε",
+        "romanized": "Angelos",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Άγγελος"
+      }
+    ],
+    "popular_names_source": "ELSTAT census 2021 (confidence: medium)"
+  },
+  {
+    "id": "tr-TR",
+    "language": "Türkçe",
+    "country": "Türkiye",
+    "rtl": false,
+    "song_title": "İyi ki doğdun",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "tr-TR-EmelNeural",
+    "google_tts_voice": "tr-TR-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "İyi ki doğdun, {NAME}! Sağlık, mutluluk ve sevgi dolu bir yıl dileriz.",
+    "lyrics_lines": [
+      {
+        "native": "İyi ki doğdun {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "So glad you were born,",
+        "generic_native": "İyi ki doğdun,"
+      },
+      {
+        "native": "İyi ki doğdun {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "So glad you were born,",
+        "generic_native": "İyi ki doğdun,"
+      },
+      {
+        "native": "İyi ki doğdun {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "So glad you were born,",
+        "generic_native": "İyi ki doğdun, iyi ki doğdun,"
+      },
+      {
+        "native": "Mutlu yıllar sana!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy years to you!"
+      }
+    ],
+    "youtube_title_template": "İyi ki Doğdun {NAME} 🎂 Doğum Günü Şarkısı (Türkçe)",
+    "youtube_tags": [
+      "iyi ki dogdun {NAME}",
+      "mutlu yıllar {NAME}",
+      "dogum gunu sarkisi"
+    ],
+    "youtube": {
+      "hl": "tr",
+      "language_en": "Turkish",
+      "lyrics_label": "Şarkı sözleri",
+      "intro_native": "İyi ki doğdun! Türkiye'de her doğum gününde söylenen şarkı, ekranda sözleriyle. Bugün doğum günü olan birine gönder! 🎂",
+      "search_native": [
+        "iyi ki doğdun",
+        "iyi ki doğdun şarkısı",
+        "doğum günü şarkısı",
+        "mutlu yıllar sana"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Fatma",
+        "romanized": "Fatma",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Mehmet",
+        "romanized": "Mehmet",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Ayşe",
+        "romanized": "Ayşe",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Mustafa",
+        "romanized": "Mustafa",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Emine",
+        "romanized": "Emine",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Ahmet",
+        "romanized": "Ahmet",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Alya",
+        "romanized": "Alya",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Alparslan",
+        "romanized": "Alparslan",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Defne",
+        "romanized": "Defne",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Göktuğ",
+        "romanized": "Göktuğ",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "TÜİK 2025 (confidence: high)"
+  },
+  {
+    "id": "ar-SA",
+    "language": "العربية",
+    "country": "العالم العربي",
+    "rtl": true,
+    "song_title": "عيد ميلاد سعيد (Eid Milad Saeed)",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "ar-SA-ZariyahNeural",
+    "google_tts_voice": "ar-XA-Wavenet-A",
+    "tts_rate": "-6%",
+    "greeting_spoken": "عيد ميلاد سعيد يا {NAME}! نتمنى يوماً مليئاً بالفرح والسعادة.",
+    "lyrics_lines": [
+      {
+        "native": "عيد ميلاد سعيد،",
+        "romanized": "ʿĪd mīlād saʿīd,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "عيد ميلاد سعيد،",
+        "romanized": "ʿĪd mīlād saʿīd,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "عيد ميلاد سعيد يا {NAME}،",
+        "romanized": "ʿĪd mīlād saʿīd yā {NAME},",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "عيد ميلاد سعيد،",
+        "generic_romanized": "ʿĪd mīlād saʿīd,"
+      },
+      {
+        "native": "عيد ميلاد سعيد!",
+        "romanized": "ʿĪd mīlād saʿīd!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
+      }
+    ],
+    "youtube_title_template": "عيد ميلاد سعيد {NAME} 🎂 أغنية عيد الميلاد (Arabic)",
+    "youtube_tags": [
+      "عيد ميلاد سعيد {NAME}",
+      "happy birthday arabic",
+      "عيد ميلاد {NAME}"
+    ],
+    "youtube": {
+      "hl": "ar",
+      "language_en": "Arabic",
+      "romanization": "Transliteration",
+      "lyrics_label": "الكلمات",
+      "intro_native": "عيد ميلاد سعيد! أغنية عيد الميلاد كما تُغنّى في العالم العربي، مع الكلمات على الشاشة. شاركها مع من يحتفل بعيد ميلاده اليوم! 🎂",
+      "search_native": [
+        "عيد ميلاد سعيد",
+        "اغنية عيد ميلاد",
+        "اغنية عيد ميلاد سعيد",
+        "happy birthday arabic"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "نورة",
+        "romanized": "Noura",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "محمد",
+        "romanized": "Muhammad",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "فاطمة",
+        "romanized": "Fatimah",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "عبدالله",
+        "romanized": "Abdullah",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "سارة",
+        "romanized": "Sarah",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "عبدالعزيز",
+        "romanized": "Abdulaziz",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "ملك",
+        "romanized": "Malak",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "سلمان",
+        "romanized": "Salman",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "ديم",
+        "romanized": "Deem",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "فهد",
+        "romanized": "Fahd",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "Civil Affairs newborns 1441H via press (confidence: low)"
+  },
+  {
+    "id": "ar-EG",
+    "language": "العربية",
+    "country": "مصر (لهجة مصرية)",
+    "rtl": true,
+    "song_title": "عيد ميلاد سعيد (النسخة الكلاسيكية الآمنة)",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "ar-EG-SalmaNeural",
+    "google_tts_voice": "ar-XA-Wavenet-A",
+    "tts_rate": "-6%",
+    "greeting_spoken": "عيد ميلاد سعيد يا {NAME}! يوم جميل وسط الأهل والأحباب، وكل سنة والجميع بخير.",
+    "lyrics_lines": [
+      {
+        "native": "عيد ميلاد سعيد،",
+        "romanized": "Eid milad saeed,",
+        "beats": 6
+      },
+      {
+        "native": "عيد ميلاد سعيد،",
+        "romanized": "Eid milad saeed,",
+        "beats": 6
+      },
+      {
+        "native": "كل سنة وانت بخير يا {NAME}،",
+        "romanized": "Kol sana w enta b-kheir ya {NAME},",
+        "beats": 6
+      },
+      {
+        "native": "عيد ميلاد سعيد!",
+        "romanized": "Eid milad saeed!",
+        "beats": 6
+      }
+    ],
+    "youtube_title_template": "كل سنة وانت طيب {NAME} 🎂 عيد ميلاد سعيد (مصر)",
+    "youtube_tags": [
+      "عيد ميلاد {NAME}",
+      "كل سنة وانت طيب {NAME}",
+      "happy birthday egypt"
+    ]
+  },
+  {
+    "id": "he-IL",
+    "language": "עברית",
+    "country": "ישראל",
+    "rtl": true,
+    "song_title": "יום הולדת שמח (Yom Huledet Sameach)",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "he-IL-HilaNeural",
+    "google_tts_voice": "he-IL-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "יום הולדת שמח, {NAME}! שתהיה שנה של בריאות, שמחה ואור.",
+    "lyrics_lines": [
+      {
+        "native": "יום הולדת שמח,",
+        "romanized": "Yom huledet sameach,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "יום הולדת שמח,",
+        "romanized": "Yom huledet sameach,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "יום הולדת ל{NAME},",
+        "romanized": "Yom huledet le-{NAME},",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "יום הולדת שמח,",
+        "generic_romanized": "Yom huledet sameach,"
+      },
+      {
+        "native": "יום הולדת שמח!",
+        "romanized": "Yom huledet sameach!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
+      }
+    ],
+    "youtube_title_template": "יום הולדת שמח {NAME} 🎂 שיר יום הולדת (Hebrew)",
+    "youtube_tags": [
+      "יום הולדת שמח {NAME}",
+      "happy birthday hebrew",
+      "שיר יום הולדת"
+    ],
+    "youtube": {
+      "hl": "iw",
+      "language_en": "Hebrew",
+      "romanization": "Transliteration",
+      "lyrics_label": "מילים",
+      "intro_native": "יום הולדת שמח! שיר יום ההולדת כפי שמושרים אותו בישראל, עם המילים על המסך. שתפו אותו עם מי שחוגג היום! 🎂",
+      "search_native": [
+        "יום הולדת שמח",
+        "שיר יום הולדת",
+        "שירי יום הולדת",
+        "happy birthday hebrew"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "שרה",
+        "romanized": "Sarah",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "דוד",
+        "romanized": "David",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "רחל",
+        "romanized": "Rachel",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "יוסף",
+        "romanized": "Yosef",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "מרים",
+        "romanized": "Miriam",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "משה",
+        "romanized": "Moshe",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "אביגיל",
+        "romanized": "Avigail",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "אריאל",
+        "romanized": "Ariel",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "איילה",
+        "romanized": "Ayala",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "לביא",
+        "romanized": "Lavi",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "Population Authority since 1948 + CBS 2024 (confidence: medium)"
+  },
+  {
+    "id": "zh-CN",
+    "language": "中文 (普通话)",
+    "country": "中国",
+    "rtl": false,
+    "song_title": "祝你生日快乐 (Zhù nǐ shēngrì kuàilè)",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "zh-CN-XiaoxiaoNeural",
+    "google_tts_voice": "cmn-CN-Wavenet-A",
+    "tts_rate": "-8%",
+    "greeting_spoken": "亲爱的{NAME}，祝你生日快乐！愿你每天都充满幸福与微笑。",
+    "lyrics_lines": [
+      {
+        "native": "祝你生日快乐，",
+        "romanized": "Zhù nǐ shēngrì kuàilè,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "祝你生日快乐，",
+        "romanized": "Zhù nǐ shēngrì kuàilè,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "祝你生日快乐，{NAME}，",
+        "romanized": "Zhù nǐ shēngrì kuàilè, {NAME},",
+        "beats": 6,
+        "generic_native": "祝你生日快乐，",
+        "generic_romanized": "Zhù nǐ shēngrì kuàilè,",
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "祝你生日快乐！",
+        "romanized": "Zhù nǐ shēngrì kuàilè!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
+      }
+    ],
+    "youtube_title_template": "生日快乐 {NAME} 🎂 祝你生日快乐 (Happy Birthday in Chinese)",
+    "youtube_tags": [
+      "生日快乐 {NAME}",
+      "祝你生日快乐",
+      "happy birthday chinese {NAME}"
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "zh-CN",
+      "language_en": "Chinese (Mandarin)",
+      "romanization": "Pinyin",
+      "lyrics_label": "歌词",
+      "intro_native": "祝你生日快乐！这是中国人过生日时最常唱的生日歌，配有中文歌词和拼音。把它分享给今天过生日的人吧！🎂",
+      "search_native": [
+        "祝你生日快乐",
+        "生日快乐歌",
+        "生日歌",
+        "祝你生日快乐歌词"
+      ]
+    },
+    "popular_names": [
+      {
+        "native": "秀英",
+        "romanized": "Xiuying",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "伟",
+        "romanized": "Wei",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "静",
+        "romanized": "Jing",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "磊",
+        "romanized": "Lei",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "丽",
+        "romanized": "Li",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "军",
+        "romanized": "Jun",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "欣怡",
+        "romanized": "Xinyi",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "浩宇",
+        "romanized": "Haoyu",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "汐玥",
+        "romanized": "Xiyue",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "子轩",
+        "romanized": "Zixuan",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "MPS 2021 report + regional police 2024 (confidence: low)"
+  },
+  {
+    "id": "zh-HK",
+    "language": "中文 (廣東話)",
+    "country": "香港",
+    "rtl": false,
+    "song_title": "祝你生日快樂 (Cantonese)",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "zh-HK-HiuGaaiNeural",
+    "google_tts_voice": "yue-HK-Standard-A",
+    "tts_rate": "-8%",
+    "greeting_spoken": "{NAME}，祝你生日快樂！日日開心笑口常開。",
+    "lyrics_lines": [
+      {
+        "native": "祝你生日快樂，",
+        "romanized": "zuk1 nei5 saang1 jat6 faai3 lok6,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "祝你生日快樂，",
+        "romanized": "zuk1 nei5 saang1 jat6 faai3 lok6,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "祝你生日快樂，{NAME}，",
+        "romanized": "zuk1 nei5 saang1 jat6 faai3 lok6, {NAME},",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "祝你生日快樂，",
+        "generic_romanized": "zuk1 nei5 saang1 jat6 faai3 lok6,"
+      },
+      {
+        "native": "祝你生日快樂！",
+        "romanized": "zuk1 nei5 saang1 jat6 faai3 lok6!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
+      }
+    ],
+    "youtube_title_template": "生日快樂 {NAME} 🎂 廣東話生日歌 (Cantonese Birthday)",
+    "youtube_tags": [
+      "生日快樂 {NAME}",
+      "廣東話生日歌",
+      "happy birthday cantonese"
+    ],
+    "youtube": {
+      "hl": "zh-HK",
+      "language_en": "Cantonese",
+      "romanization": "Jyutping",
+      "lyrics_label": "歌詞",
+      "intro_native": "生日快樂！香港人慶祝生日時唱的生日歌，用廣東話演唱，附有歌詞及粵拼。分享給今天生日的人吧！🎂",
+      "search_native": [
+        "祝你生日快樂",
+        "生日歌 廣東話",
+        "廣東話生日歌",
+        "生日快樂歌"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) in CANTONESE (not Mandarin), using the traditional Happy Birthday melody exactly as it is sung at birthdays in Hong Kong, in tune and on rhythm, warm, festive and elegant, like a solo singer."
+    },
+    "popular_names": [],
+    "popular_names_source": "no data (general knowledge) (confidence: none)"
+  },
+  {
+    "id": "ja-JP",
+    "language": "日本語",
+    "country": "日本",
+    "rtl": false,
+    "song_title": "お誕生日おめでとう (Otanjōbi omedetō)",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "ja-JP-NanamiNeural",
+    "google_tts_voice": "ja-JP-Neural2-B",
+    "tts_rate": "-6%",
+    "greeting_spoken": "{NAME}さん、お誕生日おめでとうございます！笑顔あふれる素敵な一年になりますように。",
+    "lyrics_lines": [
+      {
+        "native": "ハッピーバースデートゥーユー",
+        "romanized": "Happī bāsudē tū yū",
+        "beats": 6,
+        "translation": "Happy birthday to you"
+      },
+      {
+        "native": "ハッピーバースデートゥーユー",
+        "romanized": "Happī bāsudē tū yū",
+        "beats": 6,
+        "translation": "Happy birthday to you"
+      },
+      {
+        "native": "ハッピーバースデー ディア {NAME}",
+        "romanized": "Happī bāsudē dia {NAME}",
+        "beats": 6,
+        "generic_native": "ハッピーバースデー ディア フレンド",
+        "generic_romanized": "Happī bāsudē dia furendo",
+        "translation": "Happy birthday, dear friend"
+      },
+      {
+        "native": "ハッピーバースデートゥーユー",
+        "romanized": "Happī bāsudē tū yū",
+        "beats": 6,
+        "translation": "Happy birthday to you"
+      }
+    ],
+    "youtube_title_template": "{NAME} お誕生日おめでとう 🎂 Happy Birthday in Japanese",
+    "youtube_tags": [
+      "お誕生日おめでとう {NAME}",
+      "ハッピーバースデー",
+      "happy birthday japanese"
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "ja",
+      "language_en": "Japanese",
+      "romanization": "Rōmaji",
+      "lyrics_label": "歌詞",
+      "intro_native": "お誕生日おめでとう！日本の誕生日パーティーで歌われる「ハッピーバースデートゥーユー」を歌詞付きでお届けします。今日がお誕生日の大切な人にシェアしてください！🎂",
+      "search_native": [
+        "お誕生日おめでとう",
+        "誕生日の歌",
+        "ハッピーバースデー 歌",
+        "バースデーソング"
+      ]
+    },
+    "popular_names": [
+      {
+        "native": "恵子",
+        "romanized": "Keiko",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "誠",
+        "romanized": "Makoto",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "洋子",
+        "romanized": "Yoko",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "清",
+        "romanized": "Kiyoshi",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "幸子",
+        "romanized": "Sachiko",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "博",
+        "romanized": "Hiroshi",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "翠",
+        "romanized": "Midori",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "湊",
+        "romanized": "Minato",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "陽葵",
+        "romanized": "Himari",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "蓮",
+        "romanized": "Ren",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "Meiji Yasuda 2025 (private); population general knowledge (confidence: low)"
+  },
+  {
+    "id": "ko-KR",
+    "language": "한국어",
+    "country": "대한민국",
+    "rtl": false,
+    "song_title": "생일 축하합니다 (Saeng-il chuk-ha ham-ni-da)",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "ko-KR-SunHiNeural",
+    "google_tts_voice": "ko-KR-Neural2-A",
+    "tts_rate": "-6%",
+    "greeting_spoken": "{NAME}님, 생일 축하합니다! 오늘 하루 행복과 사랑이 가득하기를 바랍니다.",
+    "lyrics_lines": [
+      {
+        "native": "생일 축하합니다,",
+        "romanized": "Saengil chukahamnida,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "생일 축하합니다,",
+        "romanized": "Saengil chukahamnida,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "사랑하는 {NAME}의,",
+        "romanized": "Saranghaneun {NAME}ui,",
+        "beats": 6,
+        "translation": "Dear beloved one,",
+        "generic_native": "사랑하는 당신의,",
+        "generic_romanized": "Saranghaneun dangsinui,"
+      },
+      {
+        "native": "생일 축하합니다!",
+        "romanized": "Saengil chukahamnida!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
+      }
+    ],
+    "youtube_title_template": "{NAME} 생일 축하합니다 🎂 Happy Birthday in Korean",
+    "youtube_tags": [
+      "생일 축하합니다 {NAME}",
+      "생일 축하 노래",
+      "happy birthday korean"
+    ],
+    "youtube": {
+      "hl": "ko",
+      "language_en": "Korean",
+      "romanization": "Romanization",
+      "lyrics_label": "가사",
+      "intro_native": "생일 축하합니다! 한국의 생일 파티에서 부르는 생일 축하 노래를 가사와 함께 들려드립니다. 오늘 생일인 소중한 사람에게 공유해 주세요! 🎂",
+      "search_native": [
+        "생일 축하합니다",
+        "생일축하노래",
+        "생일 노래",
+        "생일 축하 노래 가사"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "영숙아",
+        "romanized": "Yeongsuk",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "영숙"
+      },
+      {
+        "native": "영수야",
+        "romanized": "Yeongsu",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "영수"
+      },
+      {
+        "native": "지영아",
+        "romanized": "Jiyeong",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "지영"
+      },
+      {
+        "native": "정훈아",
+        "romanized": "Jeonghun",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "정훈"
+      },
+      {
+        "native": "미영아",
+        "romanized": "Miyeong",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "미영"
+      },
+      {
+        "native": "성민아",
+        "romanized": "Seongmin",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "성민"
+      },
+      {
+        "native": "서윤아",
+        "romanized": "Seoyun",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "서윤"
+      },
+      {
+        "native": "도윤아",
+        "romanized": "Doyun",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "도윤"
+      },
+      {
+        "native": "이서야",
+        "romanized": "Iseo",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "이서"
+      },
+      {
+        "native": "이준아",
+        "romanized": "Ijun",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "이준"
+      }
+    ],
+    "popular_names_source": "Supreme Court registry 2025 (#1 only); population general knowledge (confidence: low)"
+  },
+  {
+    "id": "hi-IN",
+    "language": "हिन्दी",
+    "country": "भारत (India)",
+    "rtl": false,
+    "song_title": "जन्मदिन मुबारक हो (Janamdin Mubarak)",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "hi-IN-SwaraNeural",
+    "google_tts_voice": "hi-IN-Neural2-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "{NAME}, जन्मदिन की हार्दिक शुभकामनाएँ! आपका जीवन खुशियों और स्वास्थ्य से भरा रहे।",
+    "lyrics_lines": [
+      {
+        "native": "जन्मदिन मुबारक हो,",
+        "romanized": "Janamdin mubarak ho,",
+        "beats": 6
+      },
+      {
+        "native": "जन्मदिन मुबारक हो,",
+        "romanized": "Janamdin mubarak ho,",
+        "beats": 6
+      },
+      {
+        "native": "प्यारे {NAME} को,",
+        "romanized": "Pyaare {NAME} ko,",
+        "beats": 6
+      },
+      {
+        "native": "जन्मदिन मुबारक हो!",
+        "romanized": "Janamdin mubarak ho!",
+        "beats": 6
+      }
+    ],
+    "youtube_title_template": "Happy Birthday {NAME} 🎂 जन्मदिन मुबारक हो (Hindi)",
+    "youtube_tags": [
+      "janamdin mubarak {NAME}",
+      "happy birthday hindi",
+      "जन्मदिन शुभकामनाएं"
+    ]
+  },
+  {
+    "id": "id-ID",
+    "language": "Bahasa Indonesia",
+    "country": "Indonesia",
+    "rtl": false,
+    "song_title": "Panjang Umurnya",
+    "copyright_status": "public_domain",
+    "melody_id": "lang_zal_ze_leven",
+    "azure_tts_voice": "id-ID-GadisNeural",
+    "google_tts_voice": "id-ID-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Selamat ulang tahun, {NAME}! Semoga panjang umur, sehat selalu, dan penuh kebahagiaan.",
+    "lyrics_lines": [
+      {
+        "native": "Panjang umur {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Long may they live,",
+        "generic_native": "Panjang umurnya,"
+      },
+      {
+        "native": "panjang umurnya,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "long may they live,"
+      },
+      {
+        "native": "panjang umurnya serta mulia,",
+        "romanized": "",
+        "beats": 8,
+        "translation": "long may they live, with honor,"
+      },
+      {
+        "native": "serta mulia, serta mulia!",
+        "romanized": "",
+        "beats": 8,
+        "translation": "with honor, with honor!"
+      }
+    ],
+    "youtube_title_template": "Selamat Ulang Tahun {NAME} 🎂 Panjang Umurnya (Indonesia)",
+    "youtube_tags": [
+      "selamat ulang tahun {NAME}",
+      "panjang umurnya",
+      "lagu ulang tahun"
+    ],
+    "youtube": {
+      "hl": "id",
+      "language_en": "Indonesian",
+      "lyrics_label": "Lirik",
+      "intro_native": "Selamat ulang tahun! «Panjang Umurnya», lagu yang dinyanyikan di Indonesia di setiap perayaan ulang tahun, lengkap dengan lirik di layar. Bagikan kepada yang berulang tahun hari ini! 🎂",
+      "search_native": [
+        "panjang umurnya",
+        "lagu panjang umurnya",
+        "lagu ulang tahun",
+        "selamat ulang tahun lagu"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) the Indonesian birthday song \"Panjang Umurnya\" with its own traditional melody, exactly as it is sung at birthday parties in Indonesia, in tune and on rhythm, warm, festive and elegant, like a solo singer."
+    },
+    "popular_names": [
+      {
+        "native": "Nurhayati",
+        "romanized": "Nurhayati",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Sutrisno",
+        "romanized": "Sutrisno",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Sulastri",
+        "romanized": "Sulastri",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Junaidi",
+        "romanized": "Junaidi",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Siti",
+        "romanized": "Siti",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Ahmad",
+        "romanized": "Ahmad",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Aisyah",
+        "romanized": "Aisyah",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Fatih",
+        "romanized": "Fatih",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Zahra",
+        "romanized": "Zahra",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Arkana",
+        "romanized": "Arkana",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "Dukcapil via press 2025-26 (confidence: medium)"
+  },
+  {
+    "id": "th-TH",
+    "language": "ไทย",
+    "country": "ประเทศไทย",
+    "rtl": false,
+    "song_title": "สุขสันต์วันเกิด (Suk-san Wan-gued)",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "th-TH-PremwadeeNeural",
+    "google_tts_voice": "th-TH-Standard-A",
+    "tts_rate": "-6%",
+    "greeting_spoken": "สุขสันต์วันเกิดนะคะ {NAME}! ขอให้มีความสุขมากๆ และสุขภาพแข็งแรงตลอดปีค่ะ",
+    "lyrics_lines": [
+      {
+        "native": "สุขสันต์วันเกิด",
+        "romanized": "Suk san wan koet,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "สุขสันต์วันเกิด",
+        "romanized": "Suk san wan koet,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "สุขสันต์วันเกิด {NAME}",
+        "romanized": "Suk san wan koet {NAME},",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "สุขสันต์วันเกิด",
+        "generic_romanized": "Suk san wan koet,"
+      },
+      {
+        "native": "สุขสันต์วันเกิด",
+        "romanized": "Suk san wan koet!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
+      }
+    ],
+    "youtube_title_template": "สุขสันต์วันเกิด {NAME} 🎂 Happy Birthday in Thai",
+    "youtube_tags": [
+      "สุขสันต์วันเกิด {NAME}",
+      "happy birthday thai",
+      "เพลงวันเกิด"
+    ],
+    "youtube": {
+      "hl": "th",
+      "language_en": "Thai",
+      "romanization": "Romanization",
+      "lyrics_label": "เนื้อเพลง",
+      "intro_native": "สุขสันต์วันเกิด! เพลงวันเกิดที่คนไทยร้องในงานวันเกิด พร้อมเนื้อเพลงบนจอ ส่งให้คนที่มีวันเกิดวันนี้กันเลย! 🎂",
+      "search_native": [
+        "สุขสันต์วันเกิด",
+        "เพลงวันเกิด",
+        "เพลงสุขสันต์วันเกิด",
+        "happy birthday thai"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "ฟ้า",
+        "romanized": "Fa",
+        "gender": "f",
+        "basis": "nickname"
+      },
+      {
+        "native": "ภูมิ",
+        "romanized": "Phum",
+        "gender": "m",
+        "basis": "nickname"
+      },
+      {
+        "native": "น้ำ",
+        "romanized": "Nam",
+        "gender": "f",
+        "basis": "nickname"
+      },
+      {
+        "native": "ต้น",
+        "romanized": "Ton",
+        "gender": "m",
+        "basis": "nickname"
+      }
+    ],
+    "popular_names_source": "DOPA counts via press (formal); nicknames unverified (confidence: low)"
+  },
+  {
+    "id": "vi-VN",
+    "language": "Tiếng Việt",
+    "country": "Việt Nam",
+    "rtl": false,
+    "song_title": "Chúc Mừng Sinh Nhật",
+    "copyright_status": "public_domain",
+    "melody_id": "happy_birthday_classic",
+    "azure_tts_voice": "vi-VN-HoaiMyNeural",
+    "google_tts_voice": "vi-VN-Wavenet-A",
+    "tts_rate": "-5%",
+    "greeting_spoken": "Chúc mừng sinh nhật {NAME}! Chúc bạn một ngày thật vui vẻ và tràn đầy hạnh phúc.",
+    "lyrics_lines": [
+      {
+        "native": "Chúc mừng sinh nhật,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "Chúc mừng sinh nhật,",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
+      },
+      {
+        "native": "Chúc mừng sinh nhật {NAME},",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "Chúc mừng sinh nhật bạn,"
+      },
+      {
+        "native": "Chúc mừng sinh nhật!",
+        "romanized": "",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
+      }
+    ],
+    "youtube_title_template": "Chúc Mừng Sinh Nhật {NAME} 🎂 Bài Hát Sinh Nhật (Tiếng Việt)",
+    "youtube_tags": [
+      "chuc mung sinh nhat {NAME}",
+      "happy birthday vietnamese",
+      "hat mung sinh nhat"
+    ],
+    "youtube": {
+      "hl": "vi",
+      "language_en": "Vietnamese",
+      "lyrics_label": "Lời bài hát",
+      "intro_native": "Chúc mừng sinh nhật! Bài hát mừng sinh nhật được hát tại Việt Nam trong mỗi buổi tiệc, kèm lời bài hát trên màn hình. Hãy gửi cho người có sinh nhật hôm nay nhé! 🎂",
+      "search_native": [
+        "chúc mừng sinh nhật",
+        "bài hát chúc mừng sinh nhật",
+        "nhạc sinh nhật",
+        "happy birthday tiếng việt"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    },
+    "popular_names": [
+      {
+        "native": "Hương",
+        "romanized": "Hương",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Hùng",
+        "romanized": "Hùng",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Lan",
+        "romanized": "Lan",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Dũng",
+        "romanized": "Dũng",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Hoa",
+        "romanized": "Hoa",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Minh",
+        "romanized": "Minh",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Linh",
+        "romanized": "Linh",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Khang",
+        "romanized": "Khang",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Anh",
+        "romanized": "Anh",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Bảo",
+        "romanized": "Bảo",
+        "gender": "m",
+        "basis": "newborns"
+      }
+    ],
+    "popular_names_source": "no official data (confidence: low)"
+  }
+]

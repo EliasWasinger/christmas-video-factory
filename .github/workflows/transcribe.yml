@@ -1,0 +1,35 @@
+name: Transcribe sung melody
+
+# Turns a cached sung track into a MELODIES entry when no trusted score exists.
+on:
+  workflow_dispatch:
+    inputs:
+      language_id:
+        description: "Catalog id, e.g. el-GR"
+        required: true
+        type: string
+      slug:
+        description: "Track slug (default: generic)"
+        default: "generic"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install "librosa>=0.10.2,<0.12"
+      - name: Transcribe
+        env:
+          LANG_ID: ${{ inputs.language_id }}
+          SLUG: ${{ inputs.slug }}
+        run: python scripts/transcribe_melody.py "$LANG_ID" "$SLUG" | tee -a "$GITHUB_STEP_SUMMARY"

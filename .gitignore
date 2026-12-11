@@ -1,0 +1,13 @@
+node_modules/
+out/
+__pycache__/
+*.pyc
+.env
+client_secret.json
+# OAuth client files and tokens (secrets live in GitHub Secrets only)
+client_secret*.json
+*token*.json
+credentials*.json
+# Local review downloads and editor/agent config
+review/
+.claude/

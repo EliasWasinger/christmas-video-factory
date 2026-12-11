@@ -1,0 +1,29 @@
+name: Notify owner
+
+# Re-posts an issue's body as a comment from github-actions[bot] that mentions the owner,
+# so GitHub emails it (GitHub never notifies you about your own actions).
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Issue number to forward by email"
+        required: true
+        type: string
+
+permissions:
+  issues: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Comment as the bot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ inputs.issue }}
+        run: |
+          gh issue view "$ISSUE" -R "$GITHUB_REPOSITORY" --json title,body -q '"## " + .title + "\n\n" + .body' > body.md
+          sed -i 's/^@EliasWasinger,\? *//' body.md
+          { echo "@EliasWasinger"; echo; cat body.md; } > comment.md
+          gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body-file comment.md
