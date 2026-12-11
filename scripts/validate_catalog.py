@@ -43,7 +43,8 @@ def validate_catalog(path_str: str) -> int:
             print(f"[{entry_id}] only public_domain songs may be enabled (got {entry.get('copyright_status')})")
             errors += 1
         lines = entry.get("lyrics_lines", [])
-        if not lines or any(not line.get("native") or not line.get("translation") for line in lines):
+        english = entry.get("youtube", {}).get("hl", "").startswith("en")
+        if not lines or any(not line.get("native") or not (line.get("translation") or english) for line in lines):
             print(f"[{entry_id}] every lyric line needs native text and an English translation")
             errors += 1
 

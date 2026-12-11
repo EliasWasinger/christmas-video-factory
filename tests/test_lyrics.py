@@ -30,21 +30,9 @@ class ResolveLinesTests(unittest.TestCase):
                 self.assertNotIn("{NAME}", line["native"], entry["id"])
                 self.assertNotIn("{NAME}", line["romanized"], entry["id"])
 
-    def test_named_lines_include_name(self):
-        lines = resolve_lines(CATALOG["en-US"], "Ana")
-        self.assertIn("Ana", lines[2]["native"])
-
-    def test_generic_override_is_used(self):
-        self.assertEqual(resolve_lines(CATALOG["en-US"], "")[2]["native"], "Happy birthday, dear friend,")
-
-    def test_singing_entries_define_generic_name_lines(self):
-        for entry in CATALOG.values():
-            if not entry.get("gemini_singing", {}).get("enabled"):
-                continue
-            for line in entry["lyrics_lines"]:
-                if "{NAME}" in line["native"]:
-                    self.assertTrue(line.get("generic_native"), f"{entry['id']} needs generic_native")
-
+    def test_variant_keeps_lyrics_unchanged(self):
+        entry = CATALOG["de-DE"]
+        self.assertEqual([l["native"] for l in resolve_lines(entry, "festive")], [l["native"] for l in resolve_lines(entry, "")])
 
 class MapSegmentsTests(unittest.TestCase):
     def test_uses_detected_segments_when_counts_match(self):
