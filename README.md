@@ -1,4 +1,4 @@
-# Christmas Songs Around the World
+# Christmas World Songs
 
 An automated YouTube channel. Each country gets its traditional public-domain Christmas song, sung by AI (Gemini TTS) in the original language. Every song has a key-matched synthesized backing, karaoke lyrics with English translation, and two versions: a warm solo and a festive party version.
 
