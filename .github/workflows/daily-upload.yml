@@ -23,6 +23,7 @@ on:
 permissions:
   contents: write
   issues: write # daily report issue; GitHub emails it to the repo owner
+  actions: read # Actions-minutes estimate in the report
 
 concurrency:
   group: daily-upload
@@ -68,6 +69,11 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python scripts/channel_stats.py
+      - name: Actions minutes estimate
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/actions_minutes.mjs
       - name: Save queue progress
         if: always()
         run: |
