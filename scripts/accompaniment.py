@@ -15,6 +15,7 @@ so no Content ID claims. Melodies are traditional / public domain.
 
 from __future__ import annotations
 
+import math
 import re
 import struct
 import subprocess
@@ -294,3 +295,125 @@ def render_backing(events: dict, mid_path: Path, wav_path: Path, soundfont: str)
     _write_midi(mid_path, tracks)
     subprocess.run(["fluidsynth", "-ni", "-g", "0.6", "-r", "44100", "-F", str(wav_path), soundfont, str(mid_path)],
                    check=True, capture_output=True)
+
+
+# ---------------------------------------------------------------------------
+# Full arrangement on a fixed grid (vocal already aligned by vocal_grid.py)
+# ---------------------------------------------------------------------------
+
+BAND_PROGRAMS = {
+    # key: (channel, GM program)
+    "lead": (0, 0), "double": (1, 9), "pad": (2, 48), "bass": (3, 33), "comp": (4, 0),
+    "arp": (5, 46), "warm": (6, 52), "drums": (9, 0),
+}
+GENTLE_PROGRAMS = {**BAND_PROGRAMS, "lead": (0, 73), "double": (1, 8), "bass": (3, 32)}
+
+
+def band_style(melody_id: str, spec: dict) -> str:
+    bar, _ = METER.get(melody_id, (2.0, 0.0))
+    return "festive" if spec["bpm"] >= 104 and bar in (2, 4) else "gentle"
+
+
+def plan_band(entry: dict, sung_hist: list[float], n_lines: int):
+    """Arrangement for a grid-aligned vocal. Returns (lead_sec, events, note, programs, line_beats).
+
+    Timeline: instrumental intro (first line(s) of the melody) -> vocal on beat 0 at lead_sec
+    -> instrumental outro (last line) -> final chord. Everything at the score's tempo.
+    """
+    melody_id = entry["melody_id"]
+    spec = MELODIES[melody_id]
+    notes = [(note_to_midi(n), float(d)) for n, d in spec["notes"]]
+    shift = best_transposition(pc_histogram(notes), sung_hist)
+    if shift > 6:
+        shift -= 12
+    notes = [(m + shift, d) for m, d in notes]
+    tonic, mode = detect_key(pc_histogram(notes))
+    bar, pickup = METER.get(melody_id, (2.0, 0.0))
+    chords = harmonize(notes, tonic, mode, bar, pickup)
+    spb = 60.0 / spec["bpm"]
+    total = sum(d for _, d in notes)
+    lb = line_beat_spans(entry, n_lines, total)
+    if lb is None:
+        raise ValueError("lyric line beats do not match the score")
+    style = band_style(melody_id, spec)
+    intro_beats = next((e for _, e in lb if e >= 8), min(total, 12.0))
+    outro_start = lb[-1][0]
+    t_intro = 0.4
+    lead = t_intro + intro_beats * spb
+    ev = {k: [] for k in BAND_PROGRAMS}
+
+    def section(b0: float, b1: float, t0: float, melody: str):
+        """melody: 'lead' (instrumental), 'double' (soft doubling under the voice)."""
+        at = lambda b: t0 + (b - b0) * spb  # noqa: E731
+        c = 0.0
+        for m, d in notes:
+            if b0 - 1e-6 <= c < b1 - 1e-6:
+                if melody == "lead":
+                    ev["lead"].append((at(c), at(c + d * 0.92), m, 88))
+                    ev["double"].append((at(c), at(c + d * 0.7), m + 12, 46))
+                else:
+                    ev["double"].append((at(c), at(c + d * 0.8), m + 12, 30))
+            c += d
+        for cs, ce, root, pcs in chords:
+            s, e = max(cs, b0), min(ce, b1)
+            if e <= s + 1e-6:
+                continue
+            ev["pad"].append((at(s), at(e), _voicing(pcs, 55)[0], 30))
+            for p in _voicing(pcs, 55)[1:]:
+                ev["pad"].append((at(s), at(e), p, 30))
+            beats = [s + i for i in range(int(math.ceil(e - s - 1e-6)))]
+            for i, b in enumerate(beats):
+                in_bar = (b - pickup) % bar
+                if style == "festive":
+                    # bass: root on strong beats, fifth on the others; piano stabs on the off-beats
+                    note = 36 + root + (0 if in_bar % 2 == 0 else 7)
+                    ev["bass"].append((at(b), at(b + 0.9), note, 70))
+                    for p in _voicing(pcs, 60):
+                        ev["comp"].append((at(b + 0.5), at(b + 0.85), p, 46))
+                    # drums: kick 1 & 3, snare 2 & 4, hats + sleigh bells on eighths
+                    ev["drums"].append((at(b), at(b + 0.2), 36 if in_bar % 2 == 0 else 38, 70 if in_bar % 2 == 0 else 52))
+                    for h in (0.0, 0.5):
+                        ev["drums"].append((at(b + h), at(b + h + 0.1), 42, 34 if h else 42))
+                        ev["drums"].append((at(b + h), at(b + h + 0.2), 83, 58 if h == 0 else 40))
+                    if in_bar % 2 == 1:
+                        ev["drums"].append((at(b), at(b + 0.2), 54, 40))
+                else:
+                    # gentle: harp arpeggio in eighths over two octaves, warm choir pad, bass per bar
+                    arp = _voicing(pcs, 55) + [p + 12 for p in _voicing(pcs, 55)]
+                    for h in (0.0, 0.5):
+                        k = int(((b - s) * 2 + h * 2)) % len(arp)
+                        ev["arp"].append((at(b + h), at(b + h + 1.2), arp[k], 44 if h == 0 else 34))
+                    if in_bar < 1e-6 or i == 0:
+                        ev["bass"].append((at(b), at(min(e, b + bar)), 36 + root, 52))
+            if style == "gentle":
+                for p in _voicing(pcs, 60):
+                    ev["warm"].append((at(s), at(e), p, 22))
+
+    section(0.0, intro_beats, t_intro, "lead")
+    section(0.0, total, lead, "double")
+    t_outro = lead + total * spb
+    section(outro_start, total, t_outro, "lead")
+    end_t = t_outro + (total - outro_start) * spb
+    _, _, root, pcs = chords[-1]
+    for p in _voicing(pcs, 55) + _voicing(pcs, 67):
+        ev["pad"].append((end_t, end_t + 3.5, p, 46))
+    ev["bass"].append((end_t, end_t + 3.5, 36 + root, 60))
+    ev["lead"].append((end_t, end_t + 3.0, 60 + root if 60 + root < 72 else 48 + root, 70))
+    if style == "festive":
+        ev["drums"].append((end_t, end_t + 2.5, 49, 70))
+        ev["drums"].append((end_t, end_t + 0.3, 36, 80))
+    programs = BAND_PROGRAMS if style == "festive" else GENTLE_PROGRAMS
+    note = f"{melody_id} band ({style}), shifted {shift:+d} st, key {tonic} {mode}, {spec['bpm']} bpm"
+    return lead, ev, note, programs, [(s * spb, e * spb) for s, e in lb]
+
+
+def render_events(events: dict, programs: dict, mid_path: Path, wav_path: Path, soundfont: str) -> None:
+    tracks = []
+    for key, (ch, prog) in programs.items():
+        tr = _Track(ch, prog)
+        for t0, t1, m, v in events.get(key, []):
+            tr.note(t0, t1, max(0, min(127, m)), v)
+        tracks.append(tr)
+    _write_midi(mid_path, tracks)
+    subprocess.run(["fluidsynth", "-ni", "-g", "0.7", "-R", "1", "-C", "1", "-r", "44100", "-F", str(wav_path),
+                    soundfont, str(mid_path)], check=True, capture_output=True)

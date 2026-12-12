@@ -235,6 +235,15 @@ def build_sung_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict
     backing_note = "a cappella"
     if os.environ.get("ACCOMPANIMENT", "on").lower() != "off":
         try:
+            grid = _build_on_grid(song, entry, lines, raw_segments, work_dir, final_m4a)
+        except Exception as exc:  # fall back to the free-tempo backing
+            print(f"[audio] grid alignment unavailable ({exc}); using free-tempo backing")
+            grid = None
+        if grid:
+            lead, backing_note, spans = grid
+            return _write_timings(lines, spans, lead, final_m4a, backing_note, work_dir)
+    if os.environ.get("ACCOMPANIMENT", "on").lower() != "off":
+        try:
             lead, backing_note = _mix_with_backing(song, entry, raw_spans, len(lines), work_dir, final_m4a)
         except Exception as exc:  # never lose a video because of the backing
             print(f"[audio] WARNING: backing failed ({exc}); falling back to a cappella")
@@ -248,6 +257,10 @@ def build_sung_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict
         ])
     print(f"[audio] Backing: {backing_note}")
     spans = [(round(s + lead, 3), round(e + lead, 3)) for s, e in raw_spans]
+    return _write_timings(lines, spans, lead, final_m4a, backing_note, work_dir)
+
+
+def _write_timings(lines, spans, lead, final_m4a: Path, backing_note: str, work_dir: Path) -> dict:
     lyric_timings = [
         {"native": l["native"], "romanized": l["romanized"], "translation": l["translation"], "start": s, "end": e}
         for l, (s, e) in zip(lines, spans)
@@ -286,3 +299,59 @@ def _mix_with_backing(song: Path, entry: dict, raw_spans, n_lines: int, work_dir
     _run(["ffmpeg", "-y", "-i", str(backing_wav), "-i", str(song), "-filter_complex", fc,
           "-map", "[aout]", "-c:a", "aac", "-b:a", "192k", str(final_m4a)])
     return lead, note
+
+
+def _build_on_grid(song: Path, entry: dict, lines, raw_segments, work_dir: Path, final_m4a: Path):
+    """Score-backed carols: snap every sung line (and choir layer) to the beat grid and
+    mix with a full band arrangement. Returns (lead, note, absolute line spans) or None."""
+    from accompaniment import plan_band, render_events, sung_pc_histogram
+    from midi_builder import MELODIES
+    from vocal_grid import VOCAL_CHAIN, group_segments, quantize_vocal, write_reverb_ir
+
+    if entry.get("melody_id") not in MELODIES:
+        return None
+    vocal_wav = work_dir / "vocal.wav"
+    _run(["ffmpeg", "-y", "-i", str(song), "-ac", "1", "-ar", "22050", str(vocal_wav)])
+    lead, events, note, programs, line_secs = plan_band(entry, sung_pc_histogram(vocal_wav), len(lines))
+    slots = [e - s for s, e in line_secs]
+    beats = [float(l["beats"]) for l in entry["lyrics_lines"]]
+    takes = [song] + sorted(song.parent.glob(f"{song.stem}.layer*.opus"))
+    aligned = []
+    for i, take in enumerate(takes):
+        segs = raw_segments if i == 0 else _detect_voiced_segments(take)
+        groups = group_segments(segs, beats)
+        if groups is None:
+            if i == 0:
+                raise ValueError(f"{len(segs)} sung phrases for {len(beats)} lines")
+            print(f"[audio] skipping choir layer {take.name}: phrases do not match lines")
+            continue
+        out = work_dir / f"vocal_grid{i}.wav"
+        quantize_vocal(take, groups, slots, out)
+        aligned.append(out)
+    backing_wav = work_dir / "backing.wav"
+    render_events(events, programs, work_dir / "backing.mid", backing_wav, _find_soundfont())
+    ir = work_dir / "hall_ir.wav"
+    write_reverb_ir(ir)
+
+    lead_ms = int(lead * 1000)
+    n = len(aligned)
+    pans = [0.0] if n == 1 else [(-0.7 + 1.4 * k / (n - 1)) for k in range(n)]
+    inputs = ["-i", str(backing_wav)] + sum((["-i", str(a)] for a in aligned), []) + ["-i", str(ir)]
+    fc = []
+    for k, pan in enumerate(pans):
+        l, r = (1 - max(0.0, pan)), (1 + min(0.0, pan))
+        fc.append(f"[{k + 1}:a]{VOCAL_CHAIN},aformat=channel_layouts=stereo,"
+                  f"pan=stereo|c0={l:.2f}*c0|c1={r:.2f}*c1[v{k}]")
+    vocal_mix = "".join(f"[v{k}]" for k in range(n))
+    fc.append(f"{vocal_mix}amix=inputs={n}:normalize=0,volume={1.0 if n == 1 else 0.62},"
+              f"adelay={lead_ms}|{lead_ms},asplit=3[vd][vr][sc]")
+    fc.append(f"[vr][{n + 1}:a]afir=dry=0:wet=10:length=1,volume={0.32 if n == 1 else 0.42}[wet]")
+    fc.append("[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.95[acc]")
+    fc.append("[acc][sc]sidechaincompress=threshold=0.06:ratio=2:attack=40:release=300[duck]")
+    fc.append("[duck][vd][wet]amix=inputs=3:duration=longest:normalize=0,"
+              "loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+    _run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", "[aout]",
+          "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(final_m4a)])
+    spans = [(round(lead + s, 3), round(lead + e, 3)) for s, e in line_secs]
+    print(f"[audio] Backing: {note}; voices={n}")
+    return lead, f"{note}; voices={n}", spans
