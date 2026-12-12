@@ -43,6 +43,7 @@ class PlanBandTests(unittest.TestCase):
             hist[pc] = 10.0
         lead, ev, note, programs, line_secs = plan_band(entry, hist, len(entry["lyrics_lines"]))
         self.assertIn("festive", note)
+        self.assertIn("major", note)
         self.assertGreater(len(ev["drums"]), 100)
         self.assertEqual(len(line_secs), len(entry["lyrics_lines"]))
         self.assertGreater(lead, 4.0)

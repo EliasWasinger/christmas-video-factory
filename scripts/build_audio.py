@@ -301,6 +301,17 @@ def _mix_with_backing(song: Path, entry: dict, raw_spans, n_lines: int, work_dir
     return lead, note
 
 
+def _segments_for_lines(audio: Path, n_lines: int, first=None):
+    """Voiced spans, retrying with shorter/shallower pauses until there are enough
+    phrases to cover every lyric line (singers often do not pause between lines)."""
+    segs = first or []
+    for noise, gap in ((-35, 0.35), (-32, 0.22), (-30, 0.15), (-27, 0.1), (-24, 0.07), (-21, 0.05)):
+        if len(segs) >= n_lines:
+            break
+        segs = _detect_voiced_segments(audio, noise_db=noise, min_silence=gap)
+    return segs
+
+
 def _build_on_grid(song: Path, entry: dict, lines, raw_segments, work_dir: Path, final_m4a: Path):
     """Score-backed carols: snap every sung line (and choir layer) to the beat grid and
     mix with a full band arrangement. Returns (lead, note, absolute line spans) or None."""
@@ -318,7 +329,7 @@ def _build_on_grid(song: Path, entry: dict, lines, raw_segments, work_dir: Path,
     takes = [song] + sorted(song.parent.glob(f"{song.stem}.layer*.opus"))
     aligned = []
     for i, take in enumerate(takes):
-        segs = raw_segments if i == 0 else _detect_voiced_segments(take)
+        segs = _segments_for_lines(take, len(beats), raw_segments if i == 0 else None)
         groups = group_segments(segs, beats)
         if groups is None:
             if i == 0:

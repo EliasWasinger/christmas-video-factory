@@ -73,6 +73,12 @@ def detect_key(hist: list[float]) -> tuple[int, str]:
     return best[1], best[2]
 
 
+def score_key(notes: list[tuple[int, float]], spec: dict) -> tuple[int, str]:
+    """Carols end on the tonic; mode comes from the score spec (default major).
+    Profile-based detection misreads melodies that dwell on the third (e.g. Jingle Bells)."""
+    return notes[-1][0] % 12, spec.get("mode", "major")
+
+
 def harmonize(notes: list[tuple[int, float]], tonic: int, mode: str, bar: float = 2.0, pickup: float = 0.0):
     """Return [(start_beat, end_beat, root_pc, (pcs))] covering the melody."""
     triads = [((tonic + r) % 12, tuple((tonic + p) % 12 for p in pcs))
@@ -210,7 +216,7 @@ def plan_backing(entry: dict, sung_hist: list[float], phrase_spans: list[tuple[f
         if shift > 6:
             shift -= 12
         notes = [(m + shift, d) for m, d in notes]
-        tonic, mode = detect_key(pc_histogram(notes))
+        tonic, mode = score_key(notes, spec)
         bar, pickup = METER.get(melody_id, (2.0, 0.0))
         chords = harmonize(notes, tonic, mode, bar, pickup)
         spb = 60.0 / spec["bpm"]
@@ -327,7 +333,7 @@ def plan_band(entry: dict, sung_hist: list[float], n_lines: int):
     if shift > 6:
         shift -= 12
     notes = [(m + shift, d) for m, d in notes]
-    tonic, mode = detect_key(pc_histogram(notes))
+    tonic, mode = score_key(notes, spec)
     bar, pickup = METER.get(melody_id, (2.0, 0.0))
     chords = harmonize(notes, tonic, mode, bar, pickup)
     spb = 60.0 / spec["bpm"]
