@@ -31,7 +31,7 @@ MAJOR_TRIADS = [(0, (0, 4, 7)), (5, (5, 9, 0)), (7, (7, 11, 2)), (9, (9, 0, 4)),
 MINOR_TRIADS = [(0, (0, 3, 7)), (5, (5, 8, 0)), (7, (7, 11, 2)), (8, (8, 0, 3)), (3, (3, 7, 10))]
 
 # Bar length / pickup per melody (beats). Default: 2-beat harmonic rhythm, no pickup.
-METER = {"happy_birthday_classic": (3, 1), "parabens_traditional": (3, 1), "silent_night": (3, 0), "jingle_bells": (4, 0)}
+METER = {"happy_birthday_classic": (3, 1), "parabens_traditional": (3, 1), "silent_night": (3, 0), "jingle_bells": (4, 0), "il_est_ne": (2, 0), "tu_scendi": (3, 0.5), "bog_sie_rodzi": (3, 0), "campana_sobre_campana": (2, 0)}
 
 _PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 
@@ -259,7 +259,9 @@ def plan_backing(entry: dict, sung_hist: list[float], phrase_spans: list[tuple[f
     # Unknown melody: harmonic bed in the singer's key (I-IV-V-I per line)
     tonic, mode = detect_key(sung_hist)
     tri = MAJOR_TRIADS if mode == "major" else MINOR_TRIADS
-    prog = [tri[0], tri[1], tri[2], tri[0]]
+    # Vary the progression per song so carols without a score do not all sound alike.
+    pattern = [(0, 1, 2, 0), (0, 3, 1, 2), (0, 4, 2, 0), (0, 1, 0, 2)][sum(map(ord, entry.get("id", ""))) % 4]
+    prog = [tri[i] for i in pattern]
     lead = 0.6 + 8.0 + 0.4
     for i, (r, pcs) in enumerate(prog):  # intro: arpeggiated progression, 2 s each
         t0 = 0.6 + 2.0 * i
