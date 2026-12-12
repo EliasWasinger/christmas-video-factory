@@ -7,7 +7,6 @@
     "max_uploads_per_day": 10
   },
   "pending": [
-    "en-US",
     "fr-FR",
     "fr-CA",
     "de-DE",
@@ -18,7 +17,8 @@
     "es-AR",
     "es-ES",
     "es-MX",
-    "es-CO"
+    "es-CO",
+    "en-US"
   ],
   "named_uploaded": [],
   "videos": {
@@ -37,6 +37,10 @@
     "es-CO": {
       "16x9": "gGNTUBznGPI",
       "9x16": "soK7usjDuDM"
+    },
+    "en-US": {
+      "16x9": "2KVT4I9G-Dg",
+      "9x16": "IZmIyx5x4VE"
     }
   }
 }
