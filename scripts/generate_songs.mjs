@@ -41,10 +41,14 @@ for (const id of fs.existsSync("assets/songs") ? fs.readdirSync("assets/songs") 
 
 // Work list: generic tracks first; popular names start only once every generic track exists,
 // round-robin across languages so each language gets its first name before any gets a second one.
-const jobs = entries.map((e) => ({ entry: e, name: "" }));
+// SONG_NAMES given: only those variants ("generic" selects the plain track), so a forced
+// regeneration of one variant never overwrites the hand-picked generic take.
+const jobs = explicitNames.length
+  ? (explicitNames.includes("generic") ? entries.map((e) => ({ entry: e, name: "" })) : [])
+  : entries.map((e) => ({ entry: e, name: "" }));
 const genericsDone = entries.every((e) => trackExists(e.id, "generic"));
 if (explicitNames.length) {
-  for (const e of entries) for (const n of explicitNames) jobs.push({ entry: e, name: n });
+  for (const e of entries) for (const n of explicitNames.filter((x) => x !== "generic")) jobs.push({ entry: e, name: n });
 } else if (genericsDone && ((st) => st?.names_generate || st?.names_enabled)(JSON.parse(fs.readFileSync("data/upload_queue.json", "utf8")).settings)) {
   const depth = Math.max(0, ...entries.map((e) => (e.popular_names || []).length));
   for (let i = 0; i < depth; i++) for (const e of entries) if (e.popular_names?.[i]) jobs.push({ entry: e, name: e.popular_names[i].native });
