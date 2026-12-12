@@ -71,6 +71,11 @@
         "native": "festive",
         "romanized": "Festive",
         "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
+        "gender": ""
       }
     ]
   },
@@ -145,6 +150,11 @@
         "native": "festive",
         "romanized": "Festive",
         "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
+        "gender": ""
       }
     ]
   },
@@ -203,6 +213,11 @@
       {
         "native": "festive",
         "romanized": "Festive",
+        "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
         "gender": ""
       }
     ]
@@ -282,6 +297,11 @@
         "native": "festive",
         "romanized": "Festive",
         "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
+        "gender": ""
       }
     ]
   },
@@ -302,42 +322,50 @@
       {
         "native": "Dashing through the snow in a one-horse open sleigh,",
         "romanized": "",
-        "translation": ""
+        "translation": "",
+        "beats": 16
       },
       {
         "native": "O'er the fields we go, laughing all the way;",
         "romanized": "",
-        "translation": ""
+        "translation": "",
+        "beats": 16
       },
       {
         "native": "Bells on bobtail ring, making spirits bright,",
         "romanized": "",
-        "translation": ""
+        "translation": "",
+        "beats": 16
       },
       {
         "native": "What fun it is to ride and sing a sleighing song tonight!",
         "romanized": "",
-        "translation": ""
+        "translation": "",
+        "beats": 16
       },
       {
         "native": "Jingle bells, jingle bells, jingle all the way!",
         "romanized": "",
-        "translation": ""
+        "translation": "",
+        "beats": 16
       },
       {
         "native": "Oh! what fun it is to ride in a one-horse open sleigh!",
         "romanized": "",
-        "translation": ""
+        "translation": "",
+        "beats": 16
       },
       {
         "native": "Jingle bells, jingle bells, jingle all the way!",
         "romanized": "",
-        "translation": ""
+        "translation": "",
+        "beats": 16
       },
       {
         "native": "Oh! what fun it is to ride in a one-horse open sleigh!",
         "romanized": "",
-        "translation": ""
+        "translation": "",
+        "beats": 16
       }
     ],
     "youtube": {
@@ -354,12 +382,18 @@
     },
     "gemini_singing": {
       "enabled": true,
-      "voice": "Kore"
+      "voice": "Kore",
+      "style": "Sing (do not speak) the 1857 song \"Jingle Bells\" with its exact original melody and rhythm, in 4/4 at a steady, bouncy sleigh-ride tempo of about 116 beats per minute, like the classic sing-along everybody knows. Verse: \"Dashing through the snow\" starts low and climbs, each line ending on a long held note. Chorus: \"Jingle bells, jingle bells\" is the famous repeated note (same pitch: short-short-long, short-short-long), then \"jingle all the way\" rises and falls; \"Oh what fun it is to ride\" stays on one higher note before stepping down. Keep every syllable on the beat, no rubato, no improvisation, no extra notes."
     },
     "popular_names": [
       {
         "native": "festive",
         "romanized": "Festive",
+        "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
         "gender": ""
       }
     ]
@@ -440,6 +474,11 @@
         "native": "festive",
         "romanized": "Festive",
         "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
+        "gender": ""
       }
     ]
   },
@@ -519,6 +558,11 @@
         "native": "festive",
         "romanized": "Festive",
         "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
+        "gender": ""
       }
     ]
   },
@@ -593,6 +637,11 @@
       {
         "native": "festive",
         "romanized": "Festive",
+        "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
         "gender": ""
       }
     ]
@@ -673,6 +722,11 @@
         "native": "festive",
         "romanized": "Festive",
         "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
+        "gender": ""
       }
     ]
   },
@@ -751,6 +805,11 @@
       {
         "native": "festive",
         "romanized": "Festive",
+        "gender": ""
+      },
+      {
+        "native": "kids",
+        "romanized": "Kids",
         "gender": ""
       }
     ]

@@ -28,6 +28,16 @@ on:
         required: false
         default: "10"
         type: string
+      takes:
+        description: "Takes per track; the one closest to the catalog melody is kept (needs song_ids)"
+        required: false
+        default: "1"
+        type: string
+      force:
+        description: "Regenerate tracks that already exist (only for the listed song_ids)"
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: "15 9 * * *" # daily, after the free-tier quota resets; only runs on the default branch
 
@@ -48,7 +58,7 @@ jobs:
         with:
           node-version: "20"
       - name: Install FFmpeg (Opus encoding)
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg rubberband-cli
       - name: Generate missing sung tracks
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -56,7 +66,18 @@ jobs:
           SONG_IDS: ${{ inputs.song_ids }}
           SONG_NAMES: ${{ inputs.song_names }}
           MAX_REQUESTS: ${{ inputs.max_requests || '10' }}
+          TAKES: ${{ inputs.takes || '1' }}
+          FORCE: ${{ inputs.force || false }}
         run: node scripts/generate_songs.mjs
+      - uses: actions/setup-python@v5
+        if: ${{ inputs.takes && inputs.takes != '1' }}
+        with:
+          python-version: "3.11"
+      - name: Keep the take closest to the melody
+        if: ${{ inputs.takes && inputs.takes != '1' }}
+        run: |
+          pip install "librosa>=0.10.2,<0.12"
+          python scripts/pick_take.py
       - name: Use the lite model's separate free quota for what is still missing
         if: ${{ github.event_name == 'schedule' }}
         env:

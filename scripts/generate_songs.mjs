@@ -80,10 +80,24 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Each country's own public-domain Christmas song, in two performance styles.
 const VARIANT_STYLE = {
-  "": { voice: "Kore", mood: "a warm, joyful female solo voice, festive and elegant, like Christmas Eve at home with the family" },
-  festive: { voice: "Leda", mood: "a bright, cheerful, upbeat female voice, lively and playful, slightly faster, like a happy family Christmas party" },
+  "": { voice: "Kore", mood: "a happy, radiant, smiling female solo voice, warm and festive, full of Christmas joy, like singing for the family around the tree on Christmas Eve" },
+  festive: { voice: "Leda", mood: "a very cheerful, bubbly, upbeat female voice, lively and playful, bright and bouncy, like the best moment of a happy family Christmas party" },
+  kids: { voice: "Leda", mood: "a joyful children's choir of young kids singing together in unison, bright, innocent and enthusiastic, like a school Christmas concert", choir: true },
 };
 function variantOf(name) { return VARIANT_STYLE[name] || VARIANT_STYLE[""]; }
+const TAKES = Math.max(1, Number(process.env.TAKES || 1));
+const FORCE = process.env.FORCE === "true";
+
+// Children's choir: raise pitch with shifted formants (smaller voices) and layer detuned,
+// slightly delayed copies so one AI take sounds like several kids singing in unison.
+function choirize(wavFile) {
+  const tmp = wavFile.replace(/\.wav$/, ".choir.wav");
+  const graph = "[0:a]rubberband=pitch=1.12:formant=shifted,asplit=3[a][b][c];" +
+    "[b]rubberband=pitch=1.008,adelay=22|22[b2];[c]rubberband=pitch=0.993,adelay=37|37[c2];" +
+    "[a][b2][c2]amix=inputs=3:normalize=0,volume=0.55,aecho=0.8:0.6:45:0.15,chorus=0.6:0.9:45|60:0.35|0.3:0.3|0.4:2|1.5[out]";
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", wavFile, "-filter_complex", graph, "-map", "[out]", tmp]);
+  fs.renameSync(tmp, wavFile);
+}
 function singingStyle(entry, name = "") {
   const v = variantOf(name);
   if (entry.gemini_singing.style) return `${entry.gemini_singing.style} Performance: ${v.mood}.`;
@@ -121,20 +135,25 @@ async function sing(entry, text, name = "") {
 let used = 0, created = 0;
 for (const { entry, name } of jobs) {
   const slug = songSlug(name);
-  if (trackExists(entry.id, slug)) continue;
-  if (used >= MAX_REQUESTS) { console.log(`[budget] reached ${MAX_REQUESTS} requests`); break; }
-  used++;
-  const wav = path.join(songDir(entry.id), `${slug}.wav`);
-  try {
-    const audio = await sing(entry, songText(entry, name), name);
-    fs.mkdirSync(path.dirname(wav), { recursive: true });
-    fs.writeFileSync(wav, audio);
-    created++;
-    console.log(`[ok] ${toOpus(wav)}`);
-  } catch (e) {
-    console.log(`[fail] ${entry.id}/${slug}: ${e.message}`);
-    if (e.quota) break;
+  if (trackExists(entry.id, slug) && !(FORCE && ids.length)) continue;
+  let quotaHit = false;
+  for (let take = 1; take <= TAKES; take++) {
+    if (used >= MAX_REQUESTS) { console.log(`[budget] reached ${MAX_REQUESTS} requests`); quotaHit = true; break; }
+    used++;
+    const wav = path.join(songDir(entry.id), TAKES > 1 ? `${slug}.take${take}.wav` : `${slug}.wav`);
+    try {
+      const audio = await sing(entry, songText(entry, name), name);
+      fs.mkdirSync(path.dirname(wav), { recursive: true });
+      fs.writeFileSync(wav, audio);
+      if (variantOf(name).choir) choirize(wav);
+      created++;
+      console.log(`[ok] ${toOpus(wav)}`);
+    } catch (e) {
+      console.log(`[fail] ${entry.id}/${slug}: ${e.message}`);
+      if (e.quota) { quotaHit = true; break; }
+    }
+    await sleep(22000); // free tier: 3 requests per minute
   }
-  await sleep(22000); // free tier: 3 requests per minute
+  if (quotaHit) break;
 }
 console.log(`[songs] created=${created} requests=${used} model=${MODEL}`);
