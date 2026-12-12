@@ -47,7 +47,7 @@
     tg.addColorStop(0, "#2a170c"); tg.addColorStop(0.5, "#5a3620"); tg.addColorStop(1, "#24140a");
     b.fillStyle = tg; b.fillRect(cx - 15 * S, base - 30 * S, 30 * S, 62 * S);
 
-    const dark = [10, 38, 24], mid = [26, 84, 52], light = [92, 150, 96], frost = [160, 196, 150];
+    const dark = [96, 104, 96], mid = [206, 204, 194], light = [255, 252, 244], frost = [255, 236, 200]; // white flocked tree
     function tuft(ctx, x, y, z, side) {
       const n = 6 + Math.floor(R() * 4), len = (7 + R() * 9) * S;
       const shade = Math.min(1, Math.max(0, z * 0.85 + side * 0.18 + (R() - 0.5) * 0.25));
@@ -83,7 +83,7 @@
         const hw = treeHalfWidth(y, T) * 0.92;
         pts.push([cx - hw + 2 * hw * k, top + y * T.h * 0.86 + Math.sin(k * Math.PI) * 18 * S]);
       }
-      for (const [w, col] of [[7 * S, "rgba(90,60,15,0.55)"], [5 * S, "#B8892E"], [2.2 * S, "#F3DC97"]]) {
+      for (const [w, col] of [[20 * S, "rgba(120,96,60,0.18)"], [16 * S, "rgba(232,214,178,0.42)"], [2 * S, "rgba(255,240,205,0.85)"]]) {
         b.strokeStyle = col; b.lineWidth = w; b.lineCap = "round"; b.beginPath();
         pts.forEach(([x, y], i) => (i ? b.lineTo(x, y) : b.moveTo(x, y))); b.stroke();
       }
@@ -91,8 +91,8 @@
     // fairy-light strings: positions along gentle spirals
     for (let g = 0; g < 7; g++) {
       const y0 = 0.12 + g * 0.125;
-      for (let s = 0; s < 12 + g * 3; s++) {
-        const k = (s + R() * 0.6) / (12 + g * 3), y = y0 + 0.06 * k + (R() - 0.5) * 0.02;
+      for (let s = 0; s < 34 + g * 8; s++) {
+        const k = (s + R() * 0.6) / (34 + g * 8), y = y0 + 0.06 * k + (R() - 0.5) * 0.02;
         const hw = treeHalfWidth(y, T) * 0.9;
         lights.push({ x: cx - hw + 2 * hw * k, y: top + y * T.h * 0.86 + Math.sin(k * Math.PI) * 10 * S, p: R() * TAU, s: 0.8 + R() * 1.8, warm: R() });
       }
@@ -100,8 +100,8 @@
     for (let i = cut; i < tufts.length; i++) if (R() < 0.55) tuft(f, tufts[i].x, tufts[i].y, tufts[i].z + 0.1, tufts[i].side);
 
     // glass baubles
-    const palette = [[142, 20, 38], [201, 160, 74], [120, 14, 30], [232, 220, 196], [176, 128, 52], [30, 70, 60]];
-    for (let i = 0; i < 34; i++) {
+    const palette = [[214, 190, 140], [196, 196, 202], [246, 242, 232], [200, 165, 95], [230, 214, 182], [168, 168, 176]];
+    for (let i = 0; i < 70; i++) {
       const y = 0.16 + R() * 0.8, hw = treeHalfWidth(y, T) * 0.78;
       const x = cx + (R() * 2 - 1) * hw, yy = top + y * T.h * 0.86, r = (8 + R() * 8 + y * 5) * S;
       if (balls.some((o) => Math.hypot(o.x - x, o.y - yy) < (o.r + r) * 1.15)) continue;
@@ -110,7 +110,7 @@
       f.save();
       f.shadowColor = "rgba(0,0,0,0.45)"; f.shadowBlur = 6 * S; f.shadowOffsetY = 3 * S;
       const g = f.createRadialGradient(x - r * 0.35, yy - r * 0.4, r * 0.1, x, yy, r);
-      g.addColorStop(0, rgb(mix(c, [255, 255, 255], 0.55))); g.addColorStop(0.35, rgb(c)); g.addColorStop(1, rgb(mix(c, [0, 0, 0], 0.65)));
+      g.addColorStop(0, rgb(mix(c, [255, 255, 255], 0.55))); g.addColorStop(0.35, rgb(c)); g.addColorStop(1, rgb(mix(c, [60, 40, 20], 0.45)));
       f.fillStyle = g; f.beginPath(); f.arc(x, yy, r, 0, TAU); f.fill();
       f.restore();
       f.fillStyle = "rgba(255,255,255,0.75)"; f.beginPath(); f.ellipse(x - r * 0.38, yy - r * 0.42, r * 0.22, r * 0.12, -0.6, 0, TAU); f.fill();
@@ -120,26 +120,14 @@
       f.fillStyle = cg; f.fillRect(x - r * 0.24, yy - r - 3 * S, r * 0.48, 4 * S);
     }
 
-    // presents
-    const gifts = [
-      { dx: -0.36, w: 0.25, h: 0.12, c: [112, 16, 32], rib: "#E9CF86" },
-      { dx: 0.18, w: 0.22, h: 0.15, c: [18, 64, 46], rib: "#E9CF86" },
-      { dx: -0.06, w: 0.17, h: 0.085, c: [236, 226, 204], rib: "#9E1B2E" },
-      { dx: 0.38, w: 0.14, h: 0.08, c: [168, 124, 48], rib: "#7A1222" },
-    ];
+    // white faux-fur tree skirt
     const gb = base + 34 * S;
-    for (const p of gifts) {
-      const w = p.w * T.w, h = p.h * T.w, x = cx + p.dx * T.w - w / 2, y = gb - h;
-      f.save(); f.shadowColor = "rgba(0,0,0,0.5)"; f.shadowBlur = 14 * S; f.shadowOffsetY = 4 * S;
-      const g = f.createLinearGradient(x, y, x + w, y + h);
-      g.addColorStop(0, rgb(mix(p.c, [255, 255, 255], 0.15))); g.addColorStop(1, rgb(mix(p.c, [0, 0, 0], 0.45)));
-      f.fillStyle = g; f.fillRect(x, y, w, h); f.restore();
-      f.fillStyle = rgb(mix(p.c, [255, 255, 255], 0.25)); f.fillRect(x - 2 * S, y - 6 * S, w + 4 * S, 8 * S); // lid
-      f.fillStyle = p.rib; f.fillRect(x + w / 2 - 4 * S, y - 6 * S, 8 * S, h + 6 * S);
-      f.fillRect(x - 2 * S, y + h * 0.35, w + 4 * S, 6 * S);
-      f.strokeStyle = p.rib; f.lineWidth = 4 * S;
-      f.beginPath(); f.ellipse(x + w / 2 - 9 * S, y - 10 * S, 10 * S, 6 * S, 0.5, 0, TAU); f.stroke();
-      f.beginPath(); f.ellipse(x + w / 2 + 9 * S, y - 10 * S, 10 * S, 6 * S, -0.5, 0, TAU); f.stroke();
+    for (let k = 0; k < 1400; k++) {
+      const ang = R() * TAU, rad = Math.sqrt(R());
+      const x = cx + Math.cos(ang) * rad * T.w * 0.5, y = gb - 8 * S + Math.sin(ang) * rad * 16 * S;
+      const v = 205 + R() * 50;
+      f.fillStyle = `rgba(${v},${v - 4},${v - 12},${0.5 + R() * 0.5})`;
+      f.beginPath(); f.arc(x, y, (1.6 + R() * 2.8) * S, 0, TAU); f.fill();
     }
     return { back, front, lights, x: T.cx - W / 2, y: L.floorY - (gb - 0) - 2 * S, starX: cx, starY: top - 4 * S, S };
   }
@@ -211,17 +199,17 @@
 
     // greenery garland along the shelf (needles), then berries
     const lights = [];
-    const dark = [12, 44, 28], light = [80, 138, 86];
+    const dark = [150, 156, 146], light = [255, 252, 244];
     for (let i = 0; i < 2600; i++) {
       const k = R(), sag = Math.sin(k * Math.PI * 3) * 0.5 + 0.5;
       const x = x0 - 18 * S + k * (w + 36 * S), y = y0 + 2 * S + sag * 26 * S + (R() - 0.5) * 22 * S;
       const z = R(), col = mix(dark, light, z), len = (6 + R() * 7) * S, a = R() * TAU;
       g.strokeStyle = rgb(col, 0.95); g.lineWidth = 1.2 * S; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke();
     }
-    for (let i = 0; i < 26; i++) {
-      const k = i / 25, sag = Math.sin(k * Math.PI * 3) * 0.5 + 0.5;
+    for (let i = 0; i < 60; i++) {
+      const k = i / 59, sag = Math.sin(k * Math.PI * 3) * 0.5 + 0.5;
       const x = x0 - 10 * S + k * (w + 20 * S), y = y0 + 8 * S + sag * 26 * S;
-      if (i % 3 === 0) { g.fillStyle = "#8E1426"; g.beginPath(); g.arc(x + 6 * S, y + 4 * S, 4 * S, 0, TAU); g.arc(x + 11 * S, y + 7 * S, 3.4 * S, 0, TAU); g.fill(); }
+      if (i % 7 === 0) { g.fillStyle = "#D6BE8C"; g.beginPath(); g.arc(x + 6 * S, y + 4 * S, 4 * S, 0, TAU); g.arc(x + 11 * S, y + 7 * S, 3.4 * S, 0, TAU); g.fill(); }
       lights.push({ x: x + (R() - 0.5) * 8 * S, y: y + (R() - 0.5) * 12 * S, p: R() * TAU, s: 1 + R() * 1.6, warm: 1 });
     }
     // brass candlesticks + candles on the shelf
@@ -240,12 +228,12 @@
       candles.push({ x: cx, y: cy - 110 * S });
     }
     // velvet stockings with fur cuffs
-    const cols = [[128, 16, 34], [18, 70, 48], [128, 16, 34]];
+    const cols = [[226, 218, 200], [236, 230, 214], [226, 218, 200]];
     cols.forEach((col, i) => {
       const sx = x0 + w * (0.3 + i * 0.2), sy = y0 + 28 * S, sw = 30 * S, sh = 70 * S;
       g.save(); g.shadowColor = "rgba(0,0,0,0.45)"; g.shadowBlur = 8 * S; g.shadowOffsetY = 4 * S;
       const vg = g.createLinearGradient(sx - sw / 2, 0, sx + sw / 2, 0);
-      vg.addColorStop(0, rgb(mix(col, [0, 0, 0], 0.5))); vg.addColorStop(0.45, rgb(mix(col, [255, 255, 255], 0.12))); vg.addColorStop(1, rgb(mix(col, [0, 0, 0], 0.55)));
+      vg.addColorStop(0, rgb(mix(col, [90, 70, 50], 0.3))); vg.addColorStop(0.45, rgb(mix(col, [255, 255, 255], 0.3))); vg.addColorStop(1, rgb(mix(col, [90, 70, 50], 0.35)));
       g.fillStyle = vg; g.beginPath();
       g.moveTo(sx - sw / 2, sy); g.lineTo(sx + sw / 2, sy); g.lineTo(sx + sw / 2, sy + sh);
       g.quadraticCurveTo(sx + sw / 2, sy + sh + 22 * S, sx + sw / 2 - 26 * S, sy + sh + 22 * S);
@@ -284,8 +272,8 @@
     ctx.save(); ctx.globalCompositeOperation = "lighter";
     for (const l of list) {
       const tw = 0.55 + 0.45 * Math.sin(t * l.s + l.p);
-      const col = l.warm > 0.85 ? [255, 170, 120] : [255, 226, 160];
-      glow(ctx, ox + l.x, oy + l.y, 11 * S, col, 0.55 * tw);
+      const col = l.warm > 0.85 ? [255, 196, 120] : [255, 222, 160];
+      glow(ctx, ox + l.x, oy + l.y, 15 * S, col, 0.6 * tw);
       ctx.fillStyle = `rgba(255,248,225,${0.65 + 0.35 * tw})`; ctx.beginPath(); ctx.arc(ox + l.x, oy + l.y, 1.9 * S, 0, TAU); ctx.fill();
     }
     ctx.restore();
@@ -329,17 +317,26 @@
     drawLights(ctx, tree.lights.filter((_, i) => i % 3 !== 0), tree.x, tree.y, S, t);
     ctx.drawImage(tree.front, tree.x, tree.y);
     drawLights(ctx, tree.lights.filter((_, i) => i % 3 === 0), tree.x, tree.y, S, t);
+    // warm inner glow: the whole tree is lit from inside by its lights
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    const gcx = L.tree.cx, gcy = fy - L.tree.h * 0.42;
+    const ig = ctx.createRadialGradient(gcx, gcy, 0, gcx, gcy, L.tree.h * 0.55);
+    ig.addColorStop(0, "rgba(255,196,120,0.30)"); ig.addColorStop(0.6, "rgba(255,180,100,0.12)"); ig.addColorStop(1, "rgba(255,170,90,0)");
+    ctx.fillStyle = ig; ctx.beginPath(); ctx.ellipse(gcx, gcy, L.tree.w * 0.6, L.tree.h * 0.55, 0, 0, TAU); ctx.fill();
+    ctx.restore();
     // star topper
     const sx = tree.x + tree.starX, sy = tree.y + tree.starY;
     ctx.save(); ctx.globalCompositeOperation = "lighter";
     glow(ctx, sx, sy, (60 + 8 * Math.sin(t * 2.2)) * S, [255, 225, 150], 0.5);
     ctx.restore();
-    ctx.save(); ctx.translate(sx, sy);
-    const sg = ctx.createLinearGradient(-20 * S, -20 * S, 20 * S, 20 * S);
-    sg.addColorStop(0, "#fff3c4"); sg.addColorStop(0.5, "#d9b45a"); sg.addColorStop(1, "#8a6420");
-    ctx.fillStyle = sg; ctx.beginPath();
-    for (let k = 0; k < 10; k++) { const r = (k % 2 ? 9 : 24) * S, a = -Math.PI / 2 + k * Math.PI / 5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
-    ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(sx, sy); // champagne starburst
+    for (let k = 0; k < 36; k++) {
+      const a = k * TAU / 36 + 0.05 * Math.sin(k * 7.1), len = (k % 3 ? 22 : 34) * S;
+      ctx.strokeStyle = k % 2 ? "rgba(255,236,190,0.9)" : "rgba(214,178,104,0.95)"; ctx.lineWidth = 1.6 * S;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len); ctx.stroke();
+      ctx.fillStyle = "rgba(255,246,220,0.95)"; ctx.beginPath(); ctx.arc(Math.cos(a) * len, Math.sin(a) * len, 1.8 * S, 0, TAU); ctx.fill();
+    }
+    ctx.fillStyle = "#fff4d6"; ctx.beginPath(); ctx.arc(0, 0, 5 * S, 0, TAU); ctx.fill(); ctx.restore();
 
     // fireplace
     ctx.drawImage(fire.canvas, fire.x, fire.y);
