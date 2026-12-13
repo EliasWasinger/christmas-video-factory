@@ -58,7 +58,8 @@ def build_title(entry: dict, name: str, short: bool) -> str:
     lang = _language_short(entry)
     v = _variant(name)
     if short:
-        return _fit(f"{song} {v['emoji']} Christmas Song in {lang} #Shorts", f"{song} {v['emoji']} #Shorts")
+        kind = "Christmas Karaoke" if name == "karaoke" else "Christmas Song"
+        return _fit(f"{song} {v['emoji']} {kind} in {lang} #Shorts", f"{song} {v['emoji']} #Shorts")
     if _is_english(entry):
         return _fit(f"{song} {v['emoji']} {v['label']}", f"{song} {v['emoji']} Christmas Song")
     english = f" ({en})" if en and en.lower() != song.lower() else ""
