@@ -301,6 +301,15 @@ def _mix_with_backing(song: Path, entry: dict, raw_spans, n_lines: int, work_dir
     return lead, note
 
 
+def _mean_volume_db(path: Path) -> float:
+    proc = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+                          capture_output=True, text=True)
+    for line in proc.stderr.splitlines():
+        if "mean_volume:" in line:
+            return float(line.split("mean_volume:")[1].split()[0])
+    return -91.0
+
+
 def _segments_for_lines(audio: Path, n_lines: int, first=None):
     """Voiced spans, retrying with shorter/shallower pauses until there are enough
     phrases to cover every lyric line (singers often do not pause between lines)."""
@@ -317,19 +326,23 @@ def _build_on_grid(song: Path, entry: dict, lines, raw_segments, work_dir: Path,
     mix with a full band arrangement. Returns (lead, note, absolute line spans) or None."""
     from accompaniment import plan_band, render_events, sung_pc_histogram
     from midi_builder import MELODIES
-    from vocal_grid import VOCAL_CHAIN, group_segments, quantize_vocal, write_reverb_ir
+    from vocal_grid import VOCAL_CHAIN, band_bpm, group_segments, quantize_vocal, write_reverb_ir
 
     if entry.get("melody_id") not in MELODIES:
         return None
     vocal_wav = work_dir / "vocal.wav"
     _run(["ffmpeg", "-y", "-i", str(song), "-ac", "1", "-ar", "22050", str(vocal_wav)])
-    lead, events, note, programs, line_secs = plan_band(entry, sung_pc_histogram(vocal_wav), len(lines))
-    slots = [e - s for s, e in line_secs]
     beats = [float(l["beats"]) for l in entry["lyrics_lines"]]
+    main_segs = _segments_for_lines(song, len(beats), raw_segments)
+    if len(main_segs) < len(beats):
+        raise ValueError(f"{len(main_segs)} sung phrases for {len(beats)} lines")
+    bpm = band_bpm(MELODIES[entry["melody_id"]]["bpm"], sum(beats), main_segs[-1][1] - main_segs[0][0])
+    lead, events, note, programs, line_secs = plan_band(entry, sung_pc_histogram(vocal_wav), len(lines), bpm)
+    slots = [e - s for s, e in line_secs]
     takes = [song] + sorted(song.parent.glob(f"{song.stem}.layer*.opus"))
     aligned = []
     for i, take in enumerate(takes):
-        segs = _segments_for_lines(take, len(beats), raw_segments if i == 0 else None)
+        segs = main_segs if i == 0 else _segments_for_lines(take, len(beats))
         groups = group_segments(segs, beats)
         if groups is None:
             if i == 0:
@@ -338,6 +351,12 @@ def _build_on_grid(song: Path, entry: dict, lines, raw_segments, work_dir: Path,
             continue
         out = work_dir / f"vocal_grid{i}.wav"
         quantize_vocal(take, groups, slots, out)
+        level = _mean_volume_db(out)
+        print(f"[audio] vocal layer {i} level {level:.1f} dB")
+        if level < -40:  # never ship an instrumental by accident
+            if i == 0:
+                raise ValueError(f"aligned vocal is silent ({level:.1f} dB)")
+            continue
         aligned.append(out)
     backing_wav = work_dir / "backing.wav"
     render_events(events, programs, work_dir / "backing.mid", backing_wav, _find_soundfont())

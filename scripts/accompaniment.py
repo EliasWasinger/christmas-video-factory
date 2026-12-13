@@ -320,7 +320,7 @@ def band_style(melody_id: str, spec: dict) -> str:
     return "festive" if spec["bpm"] >= 104 and bar in (2, 4) else "gentle"
 
 
-def plan_band(entry: dict, sung_hist: list[float], n_lines: int):
+def plan_band(entry: dict, sung_hist: list[float], n_lines: int, bpm: float | None = None):
     """Arrangement for a grid-aligned vocal. Returns (lead_sec, events, note, programs, line_beats).
 
     Timeline: instrumental intro (first line(s) of the melody) -> vocal on beat 0 at lead_sec
@@ -336,7 +336,8 @@ def plan_band(entry: dict, sung_hist: list[float], n_lines: int):
     tonic, mode = score_key(notes, spec)
     bar, pickup = METER.get(melody_id, (2.0, 0.0))
     chords = harmonize(notes, tonic, mode, bar, pickup)
-    spb = 60.0 / spec["bpm"]
+    bpm = bpm or spec["bpm"]
+    spb = 60.0 / bpm
     total = sum(d for _, d in notes)
     lb = line_beat_spans(entry, n_lines, total)
     if lb is None:
@@ -358,7 +359,8 @@ def plan_band(entry: dict, sung_hist: list[float], n_lines: int):
                     ev["lead"].append((at(c), at(c + d * 0.92), m, 88))
                     ev["double"].append((at(c), at(c + d * 0.7), m + 12, 46))
                 else:
-                    ev["double"].append((at(c), at(c + d * 0.8), m + 12, 30))
+                    ev["lead"].append((at(c), at(c + d * 0.85), m, 54))
+                    ev["double"].append((at(c), at(c + d * 0.6), m + 12, 40))
             c += d
         for cs, ce, root, pcs in chords:
             s, e = max(cs, b0), min(ce, b1)
@@ -409,7 +411,7 @@ def plan_band(entry: dict, sung_hist: list[float], n_lines: int):
         ev["drums"].append((end_t, end_t + 2.5, 49, 70))
         ev["drums"].append((end_t, end_t + 0.3, 36, 80))
     programs = BAND_PROGRAMS if style == "festive" else GENTLE_PROGRAMS
-    note = f"{melody_id} band ({style}), shifted {shift:+d} st, key {tonic} {mode}, {spec['bpm']} bpm"
+    note = f"{melody_id} band ({style}), shifted {shift:+d} st, key {tonic} {mode}, {bpm:.0f} bpm"
     return lead, ev, note, programs, [(s * spb, e * spb) for s, e in lb]
 
 

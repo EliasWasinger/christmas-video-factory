@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from accompaniment import plan_band  # noqa: E402
-from vocal_grid import FILL, group_segments, stretch_ratio  # noqa: E402
+from vocal_grid import FILL, band_bpm, group_segments, stretch_ratio  # noqa: E402
 
 CATALOG = {e["id"]: e for e in json.loads((ROOT / "data" / "languages.json").read_text(encoding="utf-8"))}
 
@@ -33,6 +33,13 @@ class StretchTests(unittest.TestCase):
     def test_clamped(self):
         self.assertAlmostEqual(stretch_ratio(1.0, 100.0), 1 / 1.6)
         self.assertAlmostEqual(stretch_ratio(100.0, 1.0), 1 / 0.6)
+
+
+class BandBpmTests(unittest.TestCase):
+    def test_between_score_and_singer(self):
+        bpm = band_bpm(116, 128, 39.6)  # Gemini sang Jingle Bells much faster
+        self.assertGreater(bpm, 116)
+        self.assertLessEqual(bpm, 116 * 1.35)
 
 
 class PlanBandTests(unittest.TestCase):

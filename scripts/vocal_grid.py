@@ -52,6 +52,14 @@ def group_segments(segments: list[tuple[float, float]], weights: list[float]):
     return list(reversed(groups))
 
 
+def band_bpm(score_bpm: float, total_beats: float, sung_span: float) -> float:
+    """Tempo for the band: halfway (geometric) between the score and the singer, so the
+    vocal is stretched as little as possible while the song keeps its character."""
+    singer = total_beats * 60.0 * FILL / max(sung_span, 1e-3)
+    bpm = math.sqrt(score_bpm * singer)
+    return max(score_bpm * 0.85, min(score_bpm * 1.35, bpm))
+
+
 def stretch_ratio(sung: float, slot: float) -> float:
     """Tempo factor for ffmpeg (>1 = faster) so the phrase fills FILL of its slot."""
     target = slot * FILL
@@ -79,7 +87,7 @@ def quantize_vocal(song: Path, groups, slots: list[float], out_wav: Path) -> Non
         f = stretch_ratio(e - s, slot)
         parts.append(
             f"[0:a]atrim=start={max(0.0, s - 0.04):.3f}:end={e + 0.08:.3f},asetpts=PTS-STARTPTS,"
-            f"{_tempo_filter(f)},afade=t=out:st=0:d=0.001,apad=whole_dur={slot:.4f},atrim=end={slot:.4f}[p{i}]"
+            f"{_tempo_filter(f)},afade=t=in:d=0.02,apad=whole_dur={slot:.4f},atrim=end={slot:.4f}[p{i}]"
         )
     concat = "".join(f"[p{i}]" for i in range(len(groups))) + f"concat=n={len(groups)}:v=0:a=1[out]"
     graph = ";".join(parts) + ";" + concat
