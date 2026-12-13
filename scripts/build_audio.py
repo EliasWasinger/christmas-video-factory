@@ -217,6 +217,8 @@ def build_sung_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict
     from lyrics import map_segments_to_lines, resolve_lines, song_slug
 
     work_dir.mkdir(parents=True, exist_ok=True)
+    if name == "karaoke":
+        return build_karaoke_audio_and_timings(entry, work_dir)
     base = SONGS_DIR / entry["id"] / song_slug(name)
     song = next((base.with_suffix(ext) for ext in (".opus", ".wav") if base.with_suffix(ext).exists()), base.with_suffix(".opus"))
     if not song.exists():
@@ -258,6 +260,34 @@ def build_sung_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict
     print(f"[audio] Backing: {backing_note}")
     spans = [(round(s + lead, 3), round(e + lead, 3)) for s, e in raw_spans]
     return _write_timings(lines, spans, lead, final_m4a, backing_note, work_dir)
+
+
+def build_karaoke_audio_and_timings(entry: dict, work_dir: Path) -> dict:
+    """Instrumental sing-along: the band at the score's own tempo and key, with the melody
+    played clearly by piano + glockenspiel so viewers can sing it. No AI vocal at all."""
+    from accompaniment import pc_histogram, plan_band, render_events
+    from lyrics import resolve_lines
+    from accompaniment import note_to_midi
+    from midi_builder import MELODIES
+
+    work_dir.mkdir(parents=True, exist_ok=True)
+    if entry.get("melody_id") not in MELODIES:
+        raise ValueError(f"karaoke needs a score; {entry['id']} has none")
+    spec = MELODIES[entry["melody_id"]]
+    lines = resolve_lines(entry, "")
+    own_key = pc_histogram([(note_to_midi(n), float(d)) for n, d in spec["notes"]])
+    lead, events, note, programs, line_secs, _ = plan_band(entry, own_key, len(lines), spec["bpm"])
+    # under the (absent) voice the melody is a soft doubling; bring it forward as the guide
+    events["lead"] = [(a, b, m, max(v, 82)) for a, b, m, v in events["lead"]]
+    events["double"] = [(a, b, m, max(v, 48)) for a, b, m, v in events["double"]]
+    backing = work_dir / "backing.wav"
+    render_events(events, programs, work_dir / "backing.mid", backing, _find_soundfont())
+    final_m4a = work_dir / "final_audio.m4a"
+    _run(["ffmpeg", "-y", "-i", str(backing), "-af", "aresample=44100,loudnorm=I=-14:TP=-1.5:LRA=11",
+          "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(final_m4a)])
+    spans = [(round(lead + s, 3), round(lead + e, 3)) for s, e in line_secs]
+    print(f"[audio] Karaoke: {note}; instrumental at {spec['bpm']} bpm")
+    return _write_timings(lines, spans, lead, final_m4a, f"karaoke: {note}", work_dir)
 
 
 def _write_timings(lines, spans, lead, final_m4a: Path, backing_note: str, work_dir: Path) -> dict:

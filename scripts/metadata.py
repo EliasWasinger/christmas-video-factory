@@ -14,12 +14,17 @@ AI_DISCLOSURE = (
     "ℹ️ The vocals were generated with AI (Google Gemini text-to-speech) and are disclosed as altered or "
     "synthetic content. The song is traditional / public domain; music arranged and synthesized for this video."
 )
+KARAOKE_NOTE = (
+    "ℹ️ Instrumental karaoke: no vocals, the melody is played so you can sing along. The song is traditional / "
+    "public domain; music arranged and synthesized for this video."
+)
 SUBSCRIBE_LINE = "🔔 Subscribe for Christmas songs from every country, sung in their original language with lyrics."
 
 VARIANTS = {
     "": {"label": "Sung Christmas Carol with Lyrics", "short": "Christmas Song", "emoji": "🎄"},
     "festive": {"label": "Festive Party Version with Lyrics", "short": "Festive Christmas Song", "emoji": "🎉"},
     "kids": {"label": "Children's Choir with Lyrics", "short": "Kids Christmas Choir", "emoji": "⭐"},
+    "karaoke": {"label": "Karaoke Instrumental with Lyrics", "short": "Christmas Karaoke", "emoji": "🎤"},
 }
 
 
@@ -88,7 +93,8 @@ def build_description(entry: dict, name: str, lines: list[dict], short: bool) ->
     parts.append(f"🎵 {song} · {entry['country']}\n{yt.get('lyrics_label', 'Lyrics')}:\n{native_lyrics}")
 
     if not _is_english(entry):
-        mood = {"festive": "a joyful, festive party version", "kids": "a children's choir version"}.get(name, "a warm, elegant solo version")
+        mood = {"festive": "a joyful, festive party version", "kids": "a children's choir version",
+                "karaoke": "an instrumental karaoke version (no vocals) for you to sing"}.get(name, "a warm, elegant solo version")
         english = [
             f"{DIVIDER}\n🇬🇧 English",
             f"Christmas song in {lang}: “{song}”" + (f" ({en})" if en else "")
@@ -108,7 +114,7 @@ def build_description(entry: dict, name: str, lines: list[dict], short: bool) ->
     if credits:
         parts.append(f"Credits: {credits}")
     parts.append(SUBSCRIBE_LINE)
-    parts.append(AI_DISCLOSURE)
+    parts.append(KARAOKE_NOTE if name == "karaoke" else AI_DISCLOSURE)
     parts.append(_hashtags(entry, short))
     return "\n\n".join(parts)[:5000]
 
@@ -127,6 +133,8 @@ def build_tags(entry: dict, name: str, short: bool) -> list[str]:
         candidates += ["festive christmas song", "christmas party song"]
     if name == "kids":
         candidates += ["children's choir christmas", "kids christmas songs"]
+    if name == "karaoke":
+        candidates += ["christmas karaoke", f"{en or song} karaoke", "instrumental with lyrics", "sing along"]
     if not _is_english(entry):
         candidates += [
             f"christmas song in {lang}",

@@ -9,7 +9,7 @@ on:
         description: "Catalog id, e.g. en-US"
         required: true
       name:
-        description: "Variant: empty = generic, or festive / kids"
+        description: "Variant: empty = generic, or festive / kids / karaoke"
         required: false
         default: ""
       tune:

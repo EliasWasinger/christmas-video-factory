@@ -1,8 +1,9 @@
 """Daily publisher driven by data/upload_queue.json.
 
 1. Countries first: up to settings.generic_per_run languages from "pending" (generic sung video + Short).
-2. Only when no country is pending: up to settings.named_per_run popular-name versions, round-robin
-   across published languages, using names whose sung track already exists.
+2. Only when no country is pending: an instrumental karaoke version of each published carol that has
+   a score (settings.karaoke_enabled, default true; no sung track needed), then up to
+   settings.named_per_run popular-name versions, round-robin across published languages.
 A failure stops the batch (upload limit, quota, transient error); the item stays queued for the next run.
 Video IDs are recorded and docs/STATUS.md is regenerated after every run."""
 
@@ -118,6 +119,7 @@ def write_report(queue: dict, published: list[str], failures: list[str]) -> None
         "## Queue",
         f"- Countries published: {len(queue['uploaded'])}, pending: {len(queue['pending'])} ({', '.join(queue['pending'][:8])}{'…' if len(queue['pending']) > 8 else ''})",
         f"- Name versions published: {len(queue['named_uploaded'])} (enabled: {queue['settings'].get('names_enabled', False)})",
+        f"- Karaoke versions published: {len(queue.get('karaoke_uploaded', []))}",
     ]
     REPORT.parent.mkdir(exist_ok=True)
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -126,6 +128,7 @@ def write_report(queue: dict, published: list[str], failures: list[str]) -> None
 def main() -> None:
     queue = json.loads(QUEUE.read_text(encoding="utf-8"))
     queue.setdefault("named_uploaded", [])
+    queue.setdefault("karaoke_uploaded", [])
     queue.setdefault("videos", {})
     queue.setdefault("settings", {"generic_per_run": 3, "named_per_run": 2, "names_enabled": False})
     published: list[str] = []
@@ -169,7 +172,26 @@ def main() -> None:
     elif not settings.get("names_enabled"):
         print("[queue] All countries published; name versions are disabled (settings.names_enabled=false).")
     else:
-        for lang, name in next_named(queue, catalog):
+        from midi_builder import MELODIES
+
+        if settings.get("karaoke_enabled", True):
+            for lang in queue["uploaded"]:
+                if budget < per_item or stop:
+                    break
+                if lang in queue["karaoke_uploaded"] or catalog.get(lang, {}).get("melody_id") not in MELODIES:
+                    continue
+                ids = publish(lang, "karaoke")
+                if ids is None:
+                    print(f"[queue] {lang}:karaoke failed; stopping this batch")
+                    failures.append(f"{lang}:karaoke: upload failed, see the workflow log")
+                    stop = True
+                    break
+                budget -= per_item
+                queue["karaoke_uploaded"].append(lang)
+                queue["videos"][f"{lang}:karaoke"] = ids
+                published.append(f"{lang}:karaoke")
+                save()
+        for lang, name in ([] if stop else next_named(queue, catalog)):
             if budget < per_item:
                 break
             if not has_track(lang, name):
