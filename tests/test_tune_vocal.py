@@ -2,14 +2,19 @@ import sys
 import unittest
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # the lightweight validate job has no numpy
+    np = None
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from tune_vocal import HOP, line_notes, note_deviations, target_contour  # noqa: E402
+if np is not None:
+    from tune_vocal import HOP, line_notes, note_deviations, target_contour  # noqa: E402
 
 
+@unittest.skipIf(np is None, "numpy not installed")
 class TuneVocalTests(unittest.TestCase):
     NOTES = [(64, 1.0), (64, 1.0), (64, 2.0), (67, 1.0), (60, 1.0), (62, 2.0)]
 
