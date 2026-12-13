@@ -337,7 +337,91 @@ def _build_on_grid(song: Path, entry: dict, lines, raw_segments, work_dir: Path,
     if len(main_segs) < len(beats):
         raise ValueError(f"{len(main_segs)} sung phrases for {len(beats)} lines")
     bpm = band_bpm(MELODIES[entry["melody_id"]]["bpm"], sum(beats), main_segs[-1][1] - main_segs[0][0])
-    lead, events, note, programs, line_secs = plan_band(entry, sung_pc_histogram(vocal_wav), len(lines), bpm)
+    lead, events, note, programs, line_secs, score = plan_band(entry, sung_pc_histogram(vocal_wav), len(lines), bpm)
+    slots = [e - s for s, e in line_secs]
+    layers = [song] + sorted(song.parent.glob(f"{song.stem}.layer*.opus"))
+    alts = sorted(song.parent.glob(f"{song.stem}.alt*.opus"))
+    voices = None  # [(wav, pan, gain)]
+    if os.environ.get("TUNE", "on").lower() != "off":
+        try:
+            voices = _tuned_voices(song, alts, layers[1:], main_segs, beats, slots, line_secs, score, entry, work_dir)
+        except Exception as exc:  # keep the simpler grid alignment as a safety net
+            print(f"[audio] tuning unavailable ({exc}); using plain grid alignment")
+    if not voices:
+        voices = []
+        for i, take in enumerate(layers):
+            segs = main_segs if i == 0 else _segments_for_lines(take, len(beats))
+            groups = group_segments(segs, beats)
+            if groups is None:
+                if i == 0:
+                    raise ValueError(f"{len(segs)} sung phrases for {len(beats)} lines")
+                print(f"[audio] skipping choir layer {take.name}: phrases do not match lines")
+                continue
+            out = work_dir / f"vocal_grid{i}.wav"
+            quantize_vocal(take, groups, slots, out)
+            voices.append((out, 0.0, 1.0))
+        if len(voices) > 1:
+            voices = [(w, -0.7 + 1.4 * k / (len(voices) - 1), 0.62) for k, (w, _, _) in enumerate(voices)]
+    aligned = []
+    for i, (wav, pan, gain) in enumerate(voices):
+        level = _mean_volume_db(wav)
+        print(f"[audio] vocal layer {i} level {level:.1f} dB")
+        if level < -40:  # never ship an instrumental by accident
+            if i == 0:
+                raise ValueError(f"aligned vocal is silent ({level:.1f} dB)")
+            continue
+        aligned.append((wav, pan, gain))
+    backing_wav = work_dir / "backing.wav"
+    render_backing(events, work_dir / "backing.mid", backing_wav, _find_soundfont())
+    lead_ms = int(lead * 1000)
+    fc = (
+        f"[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.55[acc];"
+        f"[1:a]aresample=44100,aformat=channel_layouts=stereo,adelay={lead_ms}|{lead_ms},asplit[v][sc];"
+        f"[acc][sc]sidechaincompress=threshold=0.04:ratio=3:attack=30:release=350[duck];"
+        f"[duck][v]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
+    )
+    _run(["ffmpeg", "-y", "-i", str(backing_wav), "-i", str(song), "-filter_complex", fc,
+          "-map", "[aout]", "-c:a", "aac", "-b:a", "192k", str(final_m4a)])
+    return lead, note
+
+
+def _mean_volume_db(path: Path) -> float:
+    proc = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+                          capture_output=True, text=True)
+    for line in proc.stderr.splitlines():
+        if "mean_volume:" in line:
+            return float(line.split("mean_volume:")[1].split()[0])
+    return -91.0
+
+
+def _segments_for_lines(audio: Path, n_lines: int, first=None):
+    """Voiced spans, retrying with shorter/shallower pauses until there are enough
+    phrases to cover every lyric line (singers often do not pause between lines)."""
+    segs = first or []
+    for noise, gap in ((-35, 0.35), (-32, 0.22), (-30, 0.15), (-27, 0.1), (-24, 0.07), (-21, 0.05)):
+        if len(segs) >= n_lines:
+            break
+        segs = _detect_voiced_segments(audio, noise_db=noise, min_silence=gap)
+    return segs
+
+
+def _build_on_grid(song: Path, entry: dict, lines, raw_segments, work_dir: Path, final_m4a: Path):
+    """Score-backed carols: snap every sung line (and choir layer) to the beat grid and
+    mix with a full band arrangement. Returns (lead, note, absolute line spans) or None."""
+    from accompaniment import plan_band, render_events, sung_pc_histogram
+    from midi_builder import MELODIES
+    from vocal_grid import VOCAL_CHAIN, band_bpm, group_segments, quantize_vocal, write_reverb_ir
+
+    if entry.get("melody_id") not in MELODIES:
+        return None
+    vocal_wav = work_dir / "vocal.wav"
+    _run(["ffmpeg", "-y", "-i", str(song), "-ac", "1", "-ar", "22050", str(vocal_wav)])
+    beats = [float(l["beats"]) for l in entry["lyrics_lines"]]
+    main_segs = _segments_for_lines(song, len(beats), raw_segments)
+    if len(main_segs) < len(beats):
+        raise ValueError(f"{len(main_segs)} sung phrases for {len(beats)} lines")
+    bpm = band_bpm(MELODIES[entry["melody_id"]]["bpm"], sum(beats), main_segs[-1][1] - main_segs[0][0])
+    lead, events, note, programs, line_secs, score = plan_band(entry, sung_pc_histogram(vocal_wav), len(lines), bpm)
     slots = [e - s for s, e in line_secs]
     takes = [song] + sorted(song.parent.glob(f"{song.stem}.layer*.opus"))
     aligned = []
@@ -365,15 +449,14 @@ def _build_on_grid(song: Path, entry: dict, lines, raw_segments, work_dir: Path,
 
     lead_ms = int(lead * 1000)
     n = len(aligned)
-    pans = [0.0] if n == 1 else [(-0.7 + 1.4 * k / (n - 1)) for k in range(n)]
-    inputs = ["-i", str(backing_wav)] + sum((["-i", str(a)] for a in aligned), []) + ["-i", str(ir)]
+    inputs = ["-i", str(backing_wav)] + sum((["-i", str(a)] for a, _, _ in aligned), []) + ["-i", str(ir)]
     fc = []
-    for k, pan in enumerate(pans):
-        l, r = (1 - max(0.0, pan)), (1 + min(0.0, pan))
+    for k, (_, pan, gain) in enumerate(aligned):
+        l, r = (1 - max(0.0, pan)) * gain, (1 + min(0.0, pan)) * gain
         fc.append(f"[{k + 1}:a]{VOCAL_CHAIN},aformat=channel_layouts=stereo,"
                   f"pan=stereo|c0={l:.2f}*c0|c1={r:.2f}*c1[v{k}]")
     vocal_mix = "".join(f"[v{k}]" for k in range(n))
-    fc.append(f"{vocal_mix}amix=inputs={n}:normalize=0,volume={1.0 if n == 1 else 0.62},"
+    fc.append(f"{vocal_mix}amix=inputs={n}:normalize=0,"
               f"adelay={lead_ms}|{lead_ms},asplit=3[vd][vr][sc]")
     fc.append(f"[vr][{n + 1}:a]afir=dry=0:wet=10:length=1,volume={0.32 if n == 1 else 0.42}[wet]")
     fc.append("[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.95[acc]")
@@ -385,3 +468,67 @@ def _build_on_grid(song: Path, entry: dict, lines, raw_segments, work_dir: Path,
     spans = [(round(lead + s, 3), round(lead + e, 3)) for s, e in line_secs]
     print(f"[audio] Backing: {note}; voices={n}")
     return lead, f"{note}; voices={n}", spans
+
+
+def _tuned_voices(song: Path, alts, layers, main_segs, beats, slots, line_secs, score, entry, work_dir: Path):
+    """Melodyne-style correction (scripts/tune_vocal.py) of every line of every take.
+    Lead = per line, the take that needed the least correction; repeated lines (choruses)
+    get the second-best take as a quieter double. Choir layers are tuned and kept whole."""
+    import parselmouth
+    import soundfile as sf
+    from tune_vocal import line_notes, place, tune_line
+    from vocal_grid import group_segments
+
+    sr = 44100
+    spb = score["spb"]
+
+    def tuned_lines(take: Path, segs):
+        groups = group_segments(segs, beats)
+        if groups is None:
+            return None
+        wav = work_dir / f"{take.stem}.src.wav"
+        _run(["ffmpeg", "-y", "-i", str(take), "-ac", "1", "-ar", str(sr), str(wav)])
+        snd = parselmouth.Sound(str(wav))
+        out = []
+        for (s, e), (b0, b1), slot in zip(groups, score["line_beats"], slots):
+            part = snd.extract_part(from_time=max(0.0, s - 0.03), to_time=min(snd.xmax, e + 0.06), preserve_times=False)
+            out.append(tune_line(part, line_notes(score["notes"], b0, b1), spb, slot * 0.96))
+        return out
+
+    candidates = []
+    for i, take in enumerate([song] + list(alts)):
+        segs = main_segs if i == 0 else _segments_for_lines(take, len(beats))
+        lines = tuned_lines(take, segs)
+        if lines:
+            candidates.append(lines)
+            print(f"[audio] tuned {take.name}: avg deviation before {sum(d for _, d in lines) / len(lines):.2f} st")
+    if not candidates:
+        return None
+    total = line_secs[-1][1] + 1.0
+    texts = [l.get("native", "") for l in entry["lyrics_lines"]]
+    lead_parts, double_parts, picks = [], [], []
+    for k, ((start, _), slot) in enumerate(zip(line_secs, slots)):
+        ranked = sorted(range(len(candidates)), key=lambda c: candidates[c][k][1])
+        picks.append(ranked[0])
+        lead_parts.append((candidates[ranked[0]][k][0], start, slot))
+        if len(ranked) > 1 and texts.count(texts[k]) > 1:
+            double_parts.append((candidates[ranked[1]][k][0], start, slot))
+    print(f"[audio] lead line picks (take index per line): {picks}")
+    voices = []
+    lead_wav = work_dir / "vocal_tuned.wav"
+    sf.write(str(lead_wav), place(lead_parts, total, sr), sr)
+    voices.append((lead_wav, 0.0, 1.0))
+    if double_parts:
+        dbl = work_dir / "vocal_double.wav"
+        sf.write(str(dbl), place(double_parts, total, sr), sr)
+        voices.append((dbl, 0.45, 0.42))
+    for j, layer in enumerate(layers):
+        lines = tuned_lines(layer, _segments_for_lines(layer, len(beats)))
+        if not lines:
+            continue
+        w = work_dir / f"vocal_layer{j + 2}.wav"
+        sf.write(str(w), place([(snd, st, sl) for (snd, _), (st, _), sl in zip(lines, line_secs, slots)], total, sr), sr)
+        voices.append((w, -0.6 if j % 2 == 0 else 0.6, 0.55))
+    if len(voices) > 1 and not double_parts:
+        voices[0] = (voices[0][0], 0.0, 0.8)
+    return voices

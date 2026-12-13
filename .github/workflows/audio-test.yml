@@ -1,0 +1,58 @@
+name: Audio test (no video)
+
+# Builds only the final mix for one carol/variant (about 3 minutes instead of a full
+# render) and uploads the mix plus every stem, so the sound can be reviewed cheaply.
+on:
+  workflow_dispatch:
+    inputs:
+      language_id:
+        description: "Catalog id, e.g. en-US"
+        required: true
+      name:
+        description: "Variant: empty = generic, or festive / kids"
+        required: false
+        default: ""
+      tune:
+        description: "Melodyne-style correction (on/off)"
+        required: false
+        default: "on"
+
+permissions:
+  contents: read
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install FFmpeg and FluidSynth
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm
+      - run: pip install -r requirements.txt
+      - name: Build the mix
+        env:
+          LANG_ID: ${{ inputs.language_id }}
+          VARIANT: ${{ inputs.name }}
+          TUNE: ${{ inputs.tune }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from build_audio import build_sung_audio_and_timings
+          catalog = {e["id"]: e for e in json.loads(Path("data/languages.json").read_text(encoding="utf-8"))}
+          out = Path("out/audio-test")
+          t = build_sung_audio_and_timings(name=os.environ["VARIANT"], entry=catalog[os.environ["LANG_ID"]], work_dir=out)
+          print("[audio-test]", t["backing"], t["total_duration"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-test
+          path: |
+            out/audio-test/*.m4a
+            out/audio-test/*.wav
+          retention-days: 7

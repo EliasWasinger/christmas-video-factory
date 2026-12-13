@@ -48,7 +48,7 @@ class PlanBandTests(unittest.TestCase):
         hist = [0.0] * 12
         for pc in (7, 11, 2, 0, 4, 9):  # G major
             hist[pc] = 10.0
-        lead, ev, note, programs, line_secs = plan_band(entry, hist, len(entry["lyrics_lines"]))
+        lead, ev, note, programs, line_secs, score = plan_band(entry, hist, len(entry["lyrics_lines"]))
         self.assertIn("festive", note)
         self.assertIn("major", note)
         self.assertGreater(len(ev["drums"]), 100)

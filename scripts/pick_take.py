@@ -5,6 +5,7 @@ with the score in midi_builder.MELODIES (key- and tempo-invariant DTW on semiton
 keep the best as <slug>.opus and delete the other takes.
 """
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -70,8 +71,16 @@ def main() -> int:
         target = folder / f"{slug}.opus"
         target.unlink(missing_ok=True)
         best.rename(target)
-        for _, t in scored:
-            t.unlink(missing_ok=True)
+        keep = os.environ.get("KEEP_ALTS", "false").lower() == "true"
+        alt = 2
+        for _, t in sorted(scored, key=lambda x: x[0]):
+            if not t.exists():
+                continue
+            if keep:  # the renderer picks the best take per lyric line
+                t.rename(folder / f"{slug}.alt{alt}.opus")
+                alt += 1
+            else:
+                t.unlink(missing_ok=True)
         print(f"[takes] {folder.name}/{slug}: kept {best.name}")
     return 0
 

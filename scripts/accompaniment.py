@@ -412,7 +412,8 @@ def plan_band(entry: dict, sung_hist: list[float], n_lines: int, bpm: float | No
         ev["drums"].append((end_t, end_t + 0.3, 36, 80))
     programs = BAND_PROGRAMS if style == "festive" else GENTLE_PROGRAMS
     note = f"{melody_id} band ({style}), shifted {shift:+d} st, key {tonic} {mode}, {bpm:.0f} bpm"
-    return lead, ev, note, programs, [(s * spb, e * spb) for s, e in lb]
+    score = {"notes": notes, "line_beats": lb, "spb": spb}
+    return lead, ev, note, programs, [(s * spb, e * spb) for s, e in lb], score
 
 
 def render_events(events: dict, programs: dict, mid_path: Path, wav_path: Path, soundfont: str) -> None:

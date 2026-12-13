@@ -38,6 +38,11 @@ on:
         required: false
         default: false
         type: boolean
+      keep_alts:
+        description: "With takes > 1: keep the other takes as <slug>.altN.opus (best line per take at render)"
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: "15 9 * * *" # daily, after the free-tier quota resets; only runs on the default branch
 
@@ -67,6 +72,7 @@ jobs:
           SONG_NAMES: ${{ inputs.song_names }}
           MAX_REQUESTS: ${{ inputs.max_requests || '10' }}
           TAKES: ${{ inputs.takes || '1' }}
+          KEEP_ALTS: ${{ inputs.keep_alts || false }}
           FORCE: ${{ inputs.force || false }}
         run: node scripts/generate_songs.mjs
       - uses: actions/setup-python@v5
@@ -75,6 +81,8 @@ jobs:
           python-version: "3.11"
       - name: Keep the take closest to the melody
         if: ${{ inputs.takes && inputs.takes != '1' }}
+        env:
+          KEEP_ALTS: ${{ inputs.keep_alts || false }}
         run: |
           pip install "librosa>=0.10.2,<0.12"
           python scripts/pick_take.py
