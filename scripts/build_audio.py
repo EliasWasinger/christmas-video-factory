@@ -405,7 +405,7 @@ def _tuned_voices(song: Path, alts, layers, main_segs, beats, slots, line_secs, 
     get the second-best take as a quieter double. Choir layers are tuned and kept whole."""
     import parselmouth
     import soundfile as sf
-    from tune_vocal import line_notes, place, tune_line
+    from tune_vocal import line_notes, measure, place, tune_line
     from vocal_grid import group_segments
 
     sr = 44100
@@ -421,7 +421,9 @@ def _tuned_voices(song: Path, alts, layers, main_segs, beats, slots, line_secs, 
         out = []
         for (s, e), (b0, b1), slot in zip(groups, score["line_beats"], slots):
             part = snd.extract_part(from_time=max(0.0, s - 0.03), to_time=min(snd.xmax, e + 0.06), preserve_times=False)
-            out.append(tune_line(part, line_notes(score["notes"], b0, b1), spb, slot * 0.96))
+            ln = line_notes(score["notes"], b0, b1)
+            tuned, before = tune_line(part, ln, spb, slot * 0.96)
+            out.append((tuned, before, measure(tuned, ln, spb, slot * 0.96)))
         return out
 
     candidates = []
@@ -430,14 +432,15 @@ def _tuned_voices(song: Path, alts, layers, main_segs, beats, slots, line_secs, 
         lines = tuned_lines(take, segs)
         if lines:
             candidates.append(lines)
-            print(f"[audio] tuned {take.name}: avg deviation before {sum(d for _, d in lines) / len(lines):.2f} st")
+            print(f"[audio] tuned {take.name}: deviation {sum(l[1] for l in lines) / len(lines):.2f} -> "
+                  f"{sum(l[2] for l in lines) / len(lines):.2f} semitones")
     if not candidates:
         return None
     total = line_secs[-1][1] + 1.0
     texts = [l.get("native", "") for l in entry["lyrics_lines"]]
     lead_parts, double_parts, picks = [], [], []
     for k, ((start, _), slot) in enumerate(zip(line_secs, slots)):
-        ranked = sorted(range(len(candidates)), key=lambda c: candidates[c][k][1])
+        ranked = sorted(range(len(candidates)), key=lambda c: candidates[c][k][1])  # least corrected
         picks.append(ranked[0])
         lead_parts.append((candidates[ranked[0]][k][0], start, slot))
         if len(ranked) > 1 and texts.count(texts[k]) > 1:
@@ -456,7 +459,7 @@ def _tuned_voices(song: Path, alts, layers, main_segs, beats, slots, line_secs, 
         if not lines:
             continue
         w = work_dir / f"vocal_layer{j + 2}.wav"
-        sf.write(str(w), place([(snd, st, sl) for (snd, _), (st, _), sl in zip(lines, line_secs, slots)], total, sr), sr)
+        sf.write(str(w), place([(l[0], st, sl) for l, (st, _), sl in zip(lines, line_secs, slots)], total, sr), sr)
         voices.append((w, -0.6 if j % 2 == 0 else 0.6, 0.55))
     if len(voices) > 1 and not double_parts:
         voices[0] = (voices[0][0], 0.0, 0.8)

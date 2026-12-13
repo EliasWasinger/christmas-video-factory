@@ -129,6 +129,17 @@ def tune_line(sound, lnotes, spb: float, length: float):
     return out, before
 
 
+def measure(sound, lnotes, spb: float, length: float) -> float:
+    """Mean |deviation| (semitones) of a sung line from its score notes."""
+    pitch = sound.to_pitch_ac(time_step=HOP, pitch_floor=PITCH_FLOOR, pitch_ceiling=PITCH_CEIL)
+    f0 = pitch.selected_array["frequency"]
+    voiced = f0 > 0
+    sung = np.where(voiced, hz_to_midi(np.where(voiced, f0, 440.0)), 0.0)
+    target, idx, _ = target_contour(lnotes, spb, length)
+    devs = note_deviations(sung, voiced, align(sung, voiced, target), idx, target)
+    return float(np.mean([abs(d) for d in devs.values()])) if devs else 9.0
+
+
 def place(sounds_and_starts, total: float, sr: int) -> np.ndarray:
     """Mix (Sound, start_sec, max_len) into one mono buffer of `total` seconds."""
     buf = np.zeros(int(math.ceil(total * sr)) + 1)
