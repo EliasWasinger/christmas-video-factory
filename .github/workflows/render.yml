@@ -71,6 +71,7 @@ on:
 
 permissions:
   contents: read
+  issues: write # dry-run result comment -> GitHub email to the owner
 
 concurrency:
   group: christmas-${{ github.ref }}-${{ inputs.language_id || github.run_id }}
@@ -163,7 +164,8 @@ jobs:
           TTS_PROVIDER: ${{ inputs.tts_provider }}
           AUDIO_MODE: ${{ inputs.audio_mode }}
           INPUT_GENERIC: ${{ inputs.generic }}
-        run: python scripts/run_pipeline.py
+        run: python scripts/run_pipeline.py 2>&1 | tee summary.txt
+        shell: bash -o pipefail {0}
 
       - name: Upload rendered videos and thumbnails as workflow artifacts
         if: ${{ inputs.publish_video_ids == '' }}
@@ -172,3 +174,14 @@ jobs:
           name: rendered-christmas-videos
           path: out/
           retention-days: 7
+
+      - name: Email the test result
+        if: ${{ always() && inputs.dry_run && inputs.publish_video_ids == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "Test render ${{ inputs.language_id }} ${{ inputs.name || 'generic' }}"
+        run: bash scripts/notify_result.sh "$TITLE" summary.txt

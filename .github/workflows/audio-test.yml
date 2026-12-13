@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  issues: write # result comment -> GitHub email to the owner
 
 jobs:
   audio:
@@ -39,7 +40,7 @@ jobs:
           VARIANT: ${{ inputs.name }}
           TUNE: ${{ inputs.tune }}
         run: |
-          python - <<'PY'
+          python - <<'PY' 2>&1 | tee summary.txt
           import json, os, sys
           from pathlib import Path
           sys.path.insert(0, "scripts")
@@ -49,6 +50,7 @@ jobs:
           t = build_sung_audio_and_timings(name=os.environ["VARIANT"], entry=catalog[os.environ["LANG_ID"]], work_dir=out)
           print("[audio-test]", t["backing"], t["total_duration"])
           PY
+        shell: bash -o pipefail {0}
       - uses: actions/upload-artifact@v4
         with:
           name: audio-test
@@ -56,3 +58,13 @@ jobs:
             out/audio-test/*.m4a
             out/audio-test/*.wav
           retention-days: 7
+      - name: Email the result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "Audio test ${{ inputs.language_id }} ${{ inputs.name || 'generic' }}"
+        run: bash scripts/notify_result.sh "$TITLE" summary.txt
