@@ -172,19 +172,28 @@ def main() -> None:
     elif not settings.get("names_enabled"):
         print("[queue] All countries published; name versions are disabled (settings.names_enabled=false).")
     else:
+        from accompaniment import line_beat_spans
         from midi_builder import MELODIES
+
+        def karaoke_ready(lang: str) -> bool:
+            entry = catalog.get(lang, {})
+            spec = MELODIES.get(entry.get("melody_id"))
+            if not spec:
+                return False
+            total = sum(float(d) for _, d in spec["notes"])
+            return line_beat_spans(entry, len(entry["lyrics_lines"]), total) is not None
 
         if settings.get("karaoke_enabled", True):
             for lang in queue["uploaded"]:
                 if budget < per_item or stop:
                     break
-                if lang in queue["karaoke_uploaded"] or catalog.get(lang, {}).get("melody_id") not in MELODIES:
-                    continue
+                if lang in queue["karaoke_uploaded"] or not karaoke_ready(lang):
+                    continue  # needs a score and per-line beats that add up to it
                 ids = publish(lang, "karaoke")
                 if ids is None:
                     print(f"[queue] {lang}:karaoke failed; stopping this batch")
                     failures.append(f"{lang}:karaoke: upload failed, see the workflow log")
-                    stop = True
+                    stop = True  # quota/limit errors also land here; retry tomorrow
                     break
                 budget -= per_item
                 queue["karaoke_uploaded"].append(lang)
