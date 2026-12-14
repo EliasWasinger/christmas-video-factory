@@ -1,9 +1,9 @@
 # Channel status
 
-_Updated 2026-12-14 04:10 UTC by the Daily upload workflow._
+_Updated 2026-12-14 21:38 UTC by the Daily upload workflow._
 
 - Countries published: **10**, pending: **0**
-- Name versions published: **0** of 20
+- Name versions published: **2** of 20
 - Pace: 5 countries/day, then 5 name versions/day
 
 ## Countries
@@ -20,3 +20,10 @@ _Updated 2026-12-14 04:10 UTC by the Daily upload workflow._
 | de-DE | Stille Nacht, heilige Nacht | [16x9](https://youtu.be/SVRBzKNNJyk) · [9x16](https://youtu.be/wETQd8N2XV8) |
 | it-IT | Tu scendi dalle stelle | [16x9](https://youtu.be/ZUHn54qTcYg) · [9x16](https://youtu.be/dMp6mx8ickI) |
 | pl-PL | Bóg się rodzi | [16x9](https://youtu.be/T0CwqqY_y3k) · [9x16](https://youtu.be/EUiNluRQnK4) |
+
+## Name versions
+
+| Version | Videos |
+|---|---|
+| es-AR:festive | [16x9](https://youtu.be/uFIFwuSLpqM) · [9x16](https://youtu.be/9KMu3dJKRi4) |
+| es-ES:festive | [16x9](https://youtu.be/qJWunc9gsxc) · [9x16](https://youtu.be/iyTAsLNLd5w) |
