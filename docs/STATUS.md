@@ -1,9 +1,9 @@
 # Channel status
 
-_Updated 2026-12-14 21:38 UTC by the Daily upload workflow._
+_Updated 2026-12-15 10:53 UTC by the Daily upload workflow._
 
 - Countries published: **10**, pending: **0**
-- Name versions published: **2** of 20
+- Name versions published: **7** of 20
 - Pace: 5 countries/day, then 5 name versions/day
 
 ## Countries
@@ -27,3 +27,8 @@ _Updated 2026-12-14 21:38 UTC by the Daily upload workflow._
 |---|---|
 | es-AR:festive | [16x9](https://youtu.be/uFIFwuSLpqM) · [9x16](https://youtu.be/9KMu3dJKRi4) |
 | es-ES:festive | [16x9](https://youtu.be/qJWunc9gsxc) · [9x16](https://youtu.be/iyTAsLNLd5w) |
+| es-MX:festive | [16x9](https://youtu.be/10homLp1Sdo) · [9x16](https://youtu.be/iM8imqakgG8) |
+| es-CO:festive | [16x9](https://youtu.be/-7G3l--lyeo) · [9x16](https://youtu.be/EnFBEAFs678) |
+| en-US:festive | [16x9](https://youtu.be/Yrr0d76JHnE) · [9x16](https://youtu.be/3YepjJc4tqA) |
+| fr-FR:festive | [16x9](https://youtu.be/QR5wRd0-nr8) · [9x16](https://youtu.be/_uwatY4_zIM) |
+| fr-CA:festive | [16x9](https://youtu.be/QQVOES8lHIQ) · [9x16](https://youtu.be/_azJFjfwB2E) |

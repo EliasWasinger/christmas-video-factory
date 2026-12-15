@@ -22,7 +22,12 @@
   ],
   "named_uploaded": [
     "es-AR:festive",
-    "es-ES:festive"
+    "es-ES:festive",
+    "es-MX:festive",
+    "es-CO:festive",
+    "en-US:festive",
+    "fr-FR:festive",
+    "fr-CA:festive"
   ],
   "videos": {
     "es-AR": {
@@ -84,6 +89,26 @@
     "es-ES:festive": {
       "16x9": "qJWunc9gsxc",
       "9x16": "iyTAsLNLd5w"
+    },
+    "es-MX:festive": {
+      "16x9": "10homLp1Sdo",
+      "9x16": "iM8imqakgG8"
+    },
+    "es-CO:festive": {
+      "16x9": "-7G3l--lyeo",
+      "9x16": "EnFBEAFs678"
+    },
+    "en-US:festive": {
+      "16x9": "Yrr0d76JHnE",
+      "9x16": "3YepjJc4tqA"
+    },
+    "fr-FR:festive": {
+      "16x9": "QR5wRd0-nr8",
+      "9x16": "_uwatY4_zIM"
+    },
+    "fr-CA:festive": {
+      "16x9": "QQVOES8lHIQ",
+      "9x16": "_azJFjfwB2E"
     }
   },
   "karaoke_uploaded": [
