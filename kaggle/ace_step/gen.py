@@ -40,7 +40,7 @@ for s in job["strengths"]:
     p = GenerationParams(task_type="cover", src_audio={src!r}, caption=job["caption"], lyrics=job["lyrics"],
                          audio_cover_strength=s, vocal_language=job["language"], bpm=job["bpm"],
                          keyscale=job["key"], duration=job["duration"], inference_steps=8, shift=3.0, seed=job.get("seed", 42))
-    r = generate_music(dit, llm, p, GenerationConfig(batch_size=2, audio_format="wav"), save_dir={WORK!r} + "/raw")
+    r = generate_music(dit, llm, p, GenerationConfig(batch_size=1, audio_format="wav"), save_dir={WORK!r} + "/raw")
     if not r.success:
         print("[ace] FAILED", s, r.error, flush=True)
         continue
@@ -50,5 +50,5 @@ for s in job["strengths"]:
         print("[ace] wrote", out, "seed", a["params"].get("seed"), flush=True)
 """
 open(f"{ACE}/run_job.py", "w").write(runner)
-sh(f"cd {ACE} && .venv/bin/python run_job.py 2>&1 | tee {WORK}/ace_log.txt")
+sh(f"cd {ACE} && ACESTEP_DTYPE=float32 .venv/bin/python run_job.py 2>&1 | tee {WORK}/ace_log.txt")
 sh(f"rm -rf {WORK}/raw; ls -la {WORK}")
