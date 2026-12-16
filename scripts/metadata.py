@@ -25,6 +25,7 @@ VARIANTS = {
     "festive": {"label": "Festive Party Version with Lyrics", "short": "Festive Christmas Song", "emoji": "🎉"},
     "kids": {"label": "Children's Choir with Lyrics", "short": "Kids Christmas Choir", "emoji": "⭐"},
     "karaoke": {"label": "Karaoke Instrumental with Lyrics", "short": "Christmas Karaoke", "emoji": "🎤"},
+    "family": {"label": "Family Sing-Along", "short": "Christmas Sing-Along", "emoji": "🎶"},
 }
 
 
@@ -95,7 +96,8 @@ def build_description(entry: dict, name: str, lines: list[dict], short: bool) ->
 
     if not _is_english(entry):
         mood = {"festive": "a joyful, festive party version", "kids": "a children's choir version",
-                "karaoke": "an instrumental karaoke version (no vocals) for you to sing"}.get(name, "a warm, elegant solo version")
+                "karaoke": "an instrumental karaoke version (no vocals) for you to sing",
+                "family": "a warm family sing-along version"}.get(name, "a warm, elegant solo version")
         english = [
             f"{DIVIDER}\n🇬🇧 English",
             f"Christmas song in {lang}: “{song}”" + (f" ({en})" if en else "")

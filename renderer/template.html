@@ -207,7 +207,7 @@
       if (cfg.mode === "9x16") document.body.classList.add("shorts");
       if (["festive", "kids", "karaoke"].includes(cfg.name)) document.body.classList.add(cfg.name);
       document.getElementById("stage").setAttribute("dir", cfg.entry.rtl ? "rtl" : "ltr");
-      document.getElementById("eyebrow").textContent = `${cfg.entry.language} · ${cfg.entry.country}` + ({ festive: " · ✦ Festive ✦", kids: " · ⭐ Children's Choir ⭐", karaoke: " · 🎤 Karaoke · Sing along! 🎤" }[cfg.name] || "");
+      document.getElementById("eyebrow").textContent = `${cfg.entry.language} · ${cfg.entry.country}` + ({ festive: " · ✦ Festive ✦", kids: " · ⭐ Children's Choir ⭐", karaoke: " · 🎤 Karaoke · Sing along! 🎤", family: " · 🎶 Family Sing-Along 🎶" }[cfg.name] || "");
       const song = esc(cfg.entry.song_title.split("(")[0].trim());
       document.getElementById("title").innerHTML = song + (cfg.entry.english_title ? `<span class="recipient">${esc(cfg.entry.english_title)}</span>` : "");
       window.renderAtTime(cfg.previewTime ?? 0);

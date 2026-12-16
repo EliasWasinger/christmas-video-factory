@@ -19,9 +19,13 @@ on:
         type: choice
         options: [singalong, rockabilly]
         default: singalong
+      save:
+        description: "Save the first strength's take as assets/songs/<id>/family.opus (singalong only)"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ace-step
@@ -36,6 +40,7 @@ jobs:
       LANG_ID: ${{ inputs.language_id }}
       STRENGTHS: ${{ inputs.strengths }}
       STYLE: ${{ inputs.style }}
+      SAVE: ${{ inputs.save }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -107,3 +112,15 @@ jobs:
             out/ace/*.log
             kaggle_in/job.json
           retention-days: 7
+      - name: Save the take for the Family Sing-Along video
+        if: ${{ inputs.save && inputs.style == 'singalong' }}
+        run: |
+          first=$(printf '%s' "$STRENGTHS" | cut -d, -f1)
+          s=$(python -c "import sys; print(int(float(sys.argv[1]) * 100))" "$first")
+          mkdir -p "assets/songs/$LANG_ID"
+          ffmpeg -y -v error -i "out/ace/ace_s${s}_0.wav" -c:a libopus -b:a 128k "assets/songs/$LANG_ID/family.opus"
+          git add "assets/songs/$LANG_ID/family.opus"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: add ACE-Step family track for $LANG_ID [skip ci]"
+          git pull --rebase --autostash && git push

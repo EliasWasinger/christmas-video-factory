@@ -219,7 +219,9 @@ def build_sung_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict
     work_dir.mkdir(parents=True, exist_ok=True)
     if name == "karaoke":
         return build_karaoke_audio_and_timings(entry, work_dir)
-    base = SONGS_DIR / entry["id"] / song_slug(name)
+    if name == "family":
+        return build_ace_audio_and_timings(entry, work_dir)
+    base =SONGS_DIR / entry["id"] / song_slug(name)
     song = next((base.with_suffix(ext) for ext in (".opus", ".wav") if base.with_suffix(ext).exists()), base.with_suffix(".opus"))
     if not song.exists():
         raise FileNotFoundError(
@@ -288,6 +290,23 @@ def build_karaoke_audio_and_timings(entry: dict, work_dir: Path) -> dict:
     spans = [(round(lead + s, 3), round(lead + e, 3)) for s, e in line_secs]
     print(f"[audio] Karaoke: {note}; instrumental at {spec['bpm']} bpm")
     return _write_timings(lines, spans, lead, final_m4a, f"karaoke: {note}", work_dir)
+
+
+def build_ace_audio_and_timings(entry: dict, work_dir: Path) -> dict:
+    """"Family" variant: the ACE-Step 1.5 cover (assets/songs/<id>/family.opus, made by the
+    ace-step workflow from this same karaoke), so the lyric timings come from the karaoke grid."""
+    song = SONGS_DIR / entry["id"] / "family.opus"
+    if not song.exists():
+        raise FileNotFoundError(f"No ACE-Step track at {song}. Run the 'ACE-Step sung track' workflow with save=true.")
+    t = build_karaoke_audio_and_timings(entry, work_dir)
+    final_m4a = Path(t["audio_file"])
+    _run(["ffmpeg", "-y", "-i", str(song), "-af", "aresample=44100,loudnorm=I=-14:TP=-1.5:LRA=11",
+          "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(final_m4a)])
+    t["total_duration"] = round(_probe_duration(final_m4a), 3)
+    t["backing"] = "ace-step cover of " + t["backing"]
+    (work_dir / "timings.json").write_text(json.dumps(t, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[audio] Family (ACE-Step) track {song.name}, {t['total_duration']} s")
+    return t
 
 
 def _write_timings(lines, spans, lead, final_m4a: Path, backing_note: str, work_dir: Path) -> dict:
