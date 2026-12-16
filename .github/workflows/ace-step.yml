@@ -38,7 +38,7 @@ jobs:
           cache: "pip"
       - name: Install FFmpeg and FluidSynth
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm
-      - run: pip install -r requirements.txt "kaggle==2.2.5"
+      - run: pip install -r requirements.txt "kaggle==2.2.5" six
       - name: Build karaoke source and job
         run: |
           [[ "$LANG_ID" =~ ^[a-z]{2}-[A-Z]{2}$ ]] || { echo "bad language id"; exit 1; }
@@ -47,12 +47,16 @@ jobs:
       - name: Kaggle user
         id: who
         run: |
-          U=$(python - <<'PY'
+          kaggle config view 2>&1 | grep -v -i "key\|token" || true
+          U=$(kaggle config view 2>/dev/null | sed -n 's/^- username: *//p' | tr -d '[:space:]')
+          if [ -z "$U" ]; then
+            U=$(python - <<'PY' 2>/dev/null || true
           from kaggle.api.kaggle_api_extended import KaggleApi
           a = KaggleApi(); a.authenticate()
-          print(a.get_config_value("username") or getattr(a, "config_values", {}).get("username", ""))
+          print(a.get_config_value("username") or "")
           PY
           )
+          fi
           [ -n "$U" ] || { echo "could not resolve the Kaggle username"; exit 1; }
           echo "user=$U" >> "$GITHUB_OUTPUT"
       - name: Upload input dataset
