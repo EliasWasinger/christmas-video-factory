@@ -1,7 +1,7 @@
 """Daily publisher driven by data/upload_queue.json.
 
 1. Countries first: up to settings.generic_per_run languages from "pending" (generic sung video + Short).
-2. Only when no country is pending: an instrumental karaoke version of each published carol that has
+2. Only when no country is pending: the ACE-Step "family" sung version (settings.family_enabled), an instrumental karaoke version of each published carol that has
    a score (settings.karaoke_enabled, default true; no sung track needed), then up to
    settings.named_per_run popular-name versions, round-robin across published languages.
 A failure stops the batch (upload limit, quota, transient error); the item stays queued for the next run.
@@ -120,6 +120,7 @@ def write_report(queue: dict, published: list[str], failures: list[str]) -> None
         f"- Countries published: {len(queue['uploaded'])}, pending: {len(queue['pending'])} ({', '.join(queue['pending'][:8])}{'…' if len(queue['pending']) > 8 else ''})",
         f"- Name versions published: {len(queue['named_uploaded'])} (enabled: {queue['settings'].get('names_enabled', False)})",
         f"- Karaoke versions published: {len(queue.get('karaoke_uploaded', []))}",
+        f"- Family Sing-Along (ACE-Step) published: {len(queue.get('family_uploaded', []))} (enabled: {queue['settings'].get('family_enabled', False)})",
     ]
     REPORT.parent.mkdir(exist_ok=True)
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -168,9 +169,7 @@ def main() -> None:
     if stop:
         pass
     elif queue["pending"]:
-        print(f"[queue] {len(queue['pending'])} countries still pending; name versions start after them.")
-    elif not settings.get("names_enabled"):
-        print("[queue] All countries published; name versions are disabled (settings.names_enabled=false).")
+        print(f"[queue] {len(queue['pending'])} countries still pending; variants start after them.")
     else:
         from accompaniment import line_beat_spans
         from midi_builder import MELODIES
@@ -183,24 +182,33 @@ def main() -> None:
             total = sum(float(d) for _, d in spec["notes"])
             return line_beat_spans(entry, len(entry["lyrics_lines"]), total) is not None
 
-        if settings.get("karaoke_enabled", True):
+        # Score-based variants, independent of name versions:
+        # "family" = ACE-Step sung cover (needs assets/songs/<id>/family.opus), "karaoke" = instrumental.
+        passes = [("family", "family_uploaded", settings.get("family_enabled", False), has_track),
+                  ("karaoke", "karaoke_uploaded", settings.get("karaoke_enabled", True), lambda l, n: True)]
+        for variant, done_key, enabled, track_ok in passes:
+            if not enabled or stop:
+                continue
+            queue.setdefault(done_key, [])
             for lang in queue["uploaded"]:
-                if budget < per_item or stop:
+                if budget < per_item:
                     break
-                if lang in queue["karaoke_uploaded"] or not karaoke_ready(lang):
-                    continue  # needs a score and per-line beats that add up to it
-                ids = publish(lang, "karaoke")
+                if lang in queue[done_key] or not karaoke_ready(lang) or not track_ok(lang, variant):
+                    continue  # needs a score, per-line beats that add up to it, and (family) the ACE track
+                ids = publish(lang, variant)
                 if ids is None:
-                    print(f"[queue] {lang}:karaoke failed; stopping this batch")
-                    failures.append(f"{lang}:karaoke: upload failed, see the workflow log")
+                    print(f"[queue] {lang}:{variant} failed; stopping this batch")
+                    failures.append(f"{lang}:{variant}: upload failed, see the workflow log")
                     stop = True  # quota/limit errors also land here; retry tomorrow
                     break
                 budget -= per_item
-                queue["karaoke_uploaded"].append(lang)
-                queue["videos"][f"{lang}:karaoke"] = ids
-                published.append(f"{lang}:karaoke")
+                queue[done_key].append(lang)
+                queue["videos"][f"{lang}:{variant}"] = ids
+                published.append(f"{lang}:{variant}")
                 save()
-        for lang, name in ([] if stop else next_named(queue, catalog)):
+        if not settings.get("names_enabled"):
+            print("[queue] Name versions are disabled (settings.names_enabled=false).")
+        for lang, name in ([] if stop or not settings.get("names_enabled") else next_named(queue, catalog)):
             if budget < per_item:
                 break
             if not has_track(lang, name):
