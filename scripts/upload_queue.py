@@ -46,6 +46,26 @@ def publish(lang: str, name: str) -> dict | None:
     return json.loads(ids_file.read_text(encoding="utf-8")) if ids_file.exists() else {}
 
 
+def retire_replaced(queue: dict) -> list[str]:
+    """Once a language's Family Sing-Along (ACE-Step) is live, set its old AI-voice videos
+    (generic, festive, kids; 16:9 + Short) to private. Approved by the owner on 2026-12-16."""
+    retired = queue.setdefault("retired", [])
+    done = []
+    for lang in queue.get("family_uploaded", []):
+        if lang in retired:
+            continue
+        ids = [vid for key in (lang, f"{lang}:festive", f"{lang}:kids")
+               for vid in (queue["videos"].get(key) or {}).values() if vid]
+        if ids:
+            env = {**os.environ, "VIDEO_IDS": ",".join(ids), "YOUTUBE_PRIVACY_STATUS": "private"}
+            if subprocess.run([sys.executable, "set_privacy.py"], cwd=ROOT / "scripts", env=env).returncode != 0:
+                print(f"[queue] {lang}: could not set old videos private (quota?); retrying tomorrow")
+                break
+        retired.append(lang)
+        done.append(lang)
+    return done
+
+
 def next_named(queue: dict, catalog: dict[str, dict]) -> list[tuple[str, str]]:
     """Round-robin: every published language gets its 1st name before any gets its 2nd."""
     done = set(queue["named_uploaded"])
@@ -225,6 +245,9 @@ def main() -> None:
             published.append(key)
             save()
 
+    if settings.get("retire_replaced", False) and not stop:
+        for lang in retire_replaced(queue):
+            published.append(f"{lang}: old AI-voice videos set private")
     save()
     write_status(queue, catalog)
     write_report(queue, published, failures)

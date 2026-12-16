@@ -6,7 +6,8 @@
     "names_generate": false,
     "max_uploads_per_day": 10,
     "karaoke_enabled": true,
-    "family_enabled": true
+    "family_enabled": true,
+    "retire_replaced": true
   },
   "pending": [],
   "uploaded": [
