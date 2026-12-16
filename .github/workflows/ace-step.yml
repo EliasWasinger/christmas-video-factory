@@ -1,0 +1,98 @@
+name: ACE-Step sung track (Kaggle GPU)
+
+# Builds the carol's karaoke (real score: melody, key, tempo), sends it to a private Kaggle
+# notebook that runs ACE-Step 1.5 in "cover" mode with the lyrics, and downloads the sung
+# results as an artifact for review. Secret: KAGGLE_API_TOKEN. Nothing is published.
+on:
+  workflow_dispatch:
+    inputs:
+      language_id:
+        description: "Catalog id, e.g. en-US"
+        required: true
+        default: en-US
+      strengths:
+        description: "Cover strengths to try (comma separated, 0-1)"
+        required: false
+        default: "0.6,0.8"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ace-step
+  cancel-in-progress: false
+
+jobs:
+  ace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      LANG_ID: ${{ inputs.language_id }}
+      STRENGTHS: ${{ inputs.strengths }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install FFmpeg and FluidSynth
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm
+      - run: pip install -r requirements.txt "kaggle==2.2.5"
+      - name: Build karaoke source and job
+        run: |
+          [[ "$LANG_ID" =~ ^[a-z]{2}-[A-Z]{2}$ ]] || { echo "bad language id"; exit 1; }
+          [[ "$STRENGTHS" =~ ^[0-9.,]+$ ]] || { echo "bad strengths"; exit 1; }
+          python scripts/ace_job.py "$LANG_ID" "$STRENGTHS" kaggle_in
+      - name: Kaggle user
+        id: who
+        run: |
+          U=$(python - <<'PY'
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          a = KaggleApi(); a.authenticate()
+          print(a.get_config_value("username") or getattr(a, "config_values", {}).get("username", ""))
+          PY
+          )
+          [ -n "$U" ] || { echo "could not resolve the Kaggle username"; exit 1; }
+          echo "user=$U" >> "$GITHUB_OUTPUT"
+      - name: Upload input dataset
+        env:
+          KUSER: ${{ steps.who.outputs.user }}
+        run: |
+          printf '{"title":"xmas-ace-input","id":"%s/xmas-ace-input","licenses":[{"name":"CC0-1.0"}]}' "$KUSER" > kaggle_in/dataset-metadata.json
+          if kaggle datasets status "$KUSER/xmas-ace-input" >/dev/null 2>&1; then
+            kaggle datasets version -p kaggle_in -m "$LANG_ID $(date -u +%F)" -q
+          else
+            kaggle datasets create -p kaggle_in -q
+          fi
+          for i in $(seq 1 30); do s=$(kaggle datasets status "$KUSER/xmas-ace-input" 2>&1 || true); echo "$s"; [[ "$s" == *ready* ]] && break; sleep 10; done
+      - name: Run the notebook on a Kaggle GPU
+        env:
+          KUSER: ${{ steps.who.outputs.user }}
+        run: |
+          mkdir -p kernel && cp kaggle/ace_step/gen.py kernel/
+          cat > kernel/kernel-metadata.json <<JSON
+          {"id": "$KUSER/xmas-ace-step", "title": "xmas-ace-step", "code_file": "gen.py", "language": "python",
+           "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+           "dataset_sources": ["$KUSER/xmas-ace-input"], "competition_sources": [], "kernel_sources": []}
+          JSON
+          kaggle kernels push -p kernel
+          for i in $(seq 1 100); do
+            s=$(kaggle kernels status "$KUSER/xmas-ace-step" 2>&1 || true); echo "$(date -u +%T) $s"
+            [[ "$s" == *COMPLETE* || "$s" == *complete* ]] && break
+            [[ "$s" == *ERROR* || "$s" == *error* || "$s" == *CANCEL* ]] && break
+            sleep 45
+          done
+          mkdir -p out/ace && kaggle kernels output "$KUSER/xmas-ace-step" -p out/ace || true
+          ls -la out/ace; tail -n 60 out/ace/*.log out/ace/ace_log.txt 2>/dev/null || true
+          ls out/ace/ace_s*.wav >/dev/null 2>&1 || { echo "no sung output"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ace-step
+          path: |
+            out/ace/*.wav
+            out/ace/*.txt
+            out/ace/*.log
+            kaggle_in/job.json
+          retention-days: 7
