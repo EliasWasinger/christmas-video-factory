@@ -22,6 +22,12 @@ src = glob.glob("/kaggle/input/**/karaoke.wav", recursive=True)[0]
 job = json.load(open(glob.glob("/kaggle/input/**/job.json", recursive=True)[0]))
 sh("nvidia-smi --query-gpu=name,memory.total --format=csv")
 sh(f"git clone -q {ACE_REPO} {ACE} && git -C {ACE} checkout -q {ACE_SHA}")
+# The T4 is pre-Ampere: ACE-Step hardcodes float16 there, which overflows into NaN latents.
+# At this commit ACESTEP_DTYPE is only mentioned in an error hint, so force float32 in the source.
+orch = f"{ACE}/acestep/core/generation/handler/init_service_orchestrator.py"
+code = open(orch).read()
+assert code.count("self.dtype = torch.float16\n") == 1, "dtype line moved; re-check the patch"
+open(orch, "w").write(code.replace("self.dtype = torch.float16\n", "self.dtype = torch.float32\n"))
 sh(f"pip install -q uv && cd {ACE} && uv sync -q")
 sh(f"cd {ACE} && .venv/bin/python -c \"from huggingface_hub import snapshot_download as d; "
    f"d('{HF_MAIN[0]}', revision='{HF_MAIN[1]}', local_dir='checkpoints')\"")
@@ -50,5 +56,5 @@ for s in job["strengths"]:
         print("[ace] wrote", out, "seed", a["params"].get("seed"), flush=True)
 """
 open(f"{ACE}/run_job.py", "w").write(runner)
-sh(f"cd {ACE} && ACESTEP_DTYPE=float32 .venv/bin/python run_job.py 2>&1 | tee {WORK}/ace_log.txt")
+sh(f"cd {ACE} && .venv/bin/python run_job.py 2>&1 | tee {WORK}/ace_log.txt")
 sh(f"rm -rf {WORK}/raw; ls -la {WORK}")
