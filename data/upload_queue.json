@@ -2,8 +2,8 @@
   "settings": {
     "generic_per_run": 5,
     "named_per_run": 5,
-    "names_enabled": true,
-    "names_generate": true,
+    "names_enabled": false,
+    "names_generate": false,
     "max_uploads_per_day": 10,
     "karaoke_enabled": true
   },
