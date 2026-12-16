@@ -136,11 +136,45 @@
     "es-ES:kids": {
       "16x9": "Sc4izyXVlw0",
       "9x16": "FOIEI4_xvak"
+    },
+    "es-AR:family": {
+      "16x9": "m320zu2fMko",
+      "9x16": "WpnDTYDKB9w"
+    },
+    "es-ES:family": {
+      "16x9": "bMjDnuVFWKw",
+      "9x16": "Ts3fsQrpY3w"
+    },
+    "en-US:family": {
+      "16x9": "BhxPaDEtz4w",
+      "9x16": "8zlD2q_vJwk"
+    },
+    "fr-FR:family": {
+      "16x9": "WYCVC_-ODlQ",
+      "9x16": "cqNF39XdVNo"
+    },
+    "de-DE:family": {
+      "16x9": "NopfGgvlqSU",
+      "9x16": "P_lgio1OKDs"
     }
   },
   "karaoke_uploaded": [
     "es-AR",
     "en-US",
+    "de-DE"
+  ],
+  "family_uploaded": [
+    "es-AR",
+    "es-ES",
+    "en-US",
+    "fr-FR",
+    "de-DE"
+  ],
+  "retired": [
+    "es-AR",
+    "es-ES",
+    "en-US",
+    "fr-FR",
     "de-DE"
   ]
 }
