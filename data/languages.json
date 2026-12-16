@@ -96,37 +96,44 @@
       {
         "native": "Campana sobre campana,",
         "romanized": "",
-        "translation": "Bell upon bell,"
+        "translation": "Bell upon bell,",
+        "beats": 8
       },
       {
         "native": "y sobre campana una,",
         "romanized": "",
-        "translation": "and upon that bell, one more,"
+        "translation": "and upon that bell, one more,",
+        "beats": 8
       },
       {
         "native": "asómate a la ventana,",
         "romanized": "",
-        "translation": "lean out of the window,"
+        "translation": "lean out of the window,",
+        "beats": 8
       },
       {
         "native": "verás al Niño en la cuna.",
         "romanized": "",
-        "translation": "you will see the Child in the cradle."
+        "translation": "you will see the Child in the cradle.",
+        "beats": 7.5
       },
       {
         "native": "Belén, campanas de Belén,",
         "romanized": "",
-        "translation": "Bethlehem, the bells of Bethlehem,"
+        "translation": "Bethlehem, the bells of Bethlehem,",
+        "beats": 6
       },
       {
         "native": "que los ángeles tocan,",
         "romanized": "",
-        "translation": "that the angels are ringing,"
+        "translation": "that the angels are ringing,",
+        "beats": 3.5
       },
       {
         "native": "¿qué nuevas me traéis?",
         "romanized": "",
-        "translation": "what news do you bring me?"
+        "translation": "what news do you bring me?",
+        "beats": 5
       }
     ],
     "youtube": {
@@ -415,42 +422,50 @@
       {
         "native": "Il est né le divin Enfant,",
         "romanized": "",
-        "translation": "The divine Child is born,"
+        "translation": "The divine Child is born,",
+        "beats": 8
       },
       {
         "native": "Jouez hautbois, résonnez musettes !",
         "romanized": "",
-        "translation": "play, oboes, sound, bagpipes!"
+        "translation": "play, oboes, sound, bagpipes!",
+        "beats": 8
       },
       {
         "native": "Il est né le divin Enfant,",
         "romanized": "",
-        "translation": "The divine Child is born,"
+        "translation": "The divine Child is born,",
+        "beats": 8
       },
       {
         "native": "Chantons tous son avènement !",
         "romanized": "",
-        "translation": "let us all sing of his coming!"
+        "translation": "let us all sing of his coming!",
+        "beats": 8
       },
       {
         "native": "Depuis plus de quatre mille ans",
         "romanized": "",
-        "translation": "For more than four thousand years"
+        "translation": "For more than four thousand years",
+        "beats": 8
       },
       {
         "native": "Nous le promettaient les prophètes,",
         "romanized": "",
-        "translation": "the prophets promised him to us,"
+        "translation": "the prophets promised him to us,",
+        "beats": 8
       },
       {
         "native": "Depuis plus de quatre mille ans",
         "romanized": "",
-        "translation": "for more than four thousand years"
+        "translation": "for more than four thousand years",
+        "beats": 8
       },
       {
         "native": "Nous attendions cet heureux temps.",
         "romanized": "",
-        "translation": "we were waiting for this happy time."
+        "translation": "we were waiting for this happy time.",
+        "beats": 8
       }
     ],
     "youtube": {
@@ -663,42 +678,50 @@
       {
         "native": "Tu scendi dalle stelle,",
         "romanized": "",
-        "translation": "You come down from the stars,"
+        "translation": "You come down from the stars,",
+        "beats": 6
       },
       {
         "native": "o Re del cielo,",
         "romanized": "",
-        "translation": "O King of heaven,"
+        "translation": "O King of heaven,",
+        "beats": 6
       },
       {
         "native": "e vieni in una grotta",
         "romanized": "",
-        "translation": "and come into a cave"
+        "translation": "and come into a cave",
+        "beats": 5
       },
       {
         "native": "al freddo e al gelo.",
         "romanized": "",
-        "translation": "in the cold and the frost."
+        "translation": "in the cold and the frost.",
+        "beats": 6
       },
       {
         "native": "O Bambino mio divino,",
         "romanized": "",
-        "translation": "O my divine Child,"
+        "translation": "O my divine Child,",
+        "beats": 5.5
       },
       {
         "native": "io ti vedo qui a tremar;",
         "romanized": "",
-        "translation": "I see you here trembling;"
+        "translation": "I see you here trembling;",
+        "beats": 7.5
       },
       {
         "native": "o Dio beato!",
         "romanized": "",
-        "translation": "O blessed God!"
+        "translation": "O blessed God!",
+        "beats": 5
       },
       {
         "native": "Ah, quanto ti costò l'avermi amato!",
         "romanized": "",
-        "translation": "Ah, how much it cost you to have loved me!"
+        "translation": "Ah, how much it cost you to have loved me!",
+        "beats": 7.5
       }
     ],
     "youtube": {
@@ -747,42 +770,50 @@
       {
         "native": "Bóg się rodzi, moc truchleje,",
         "romanized": "",
-        "translation": "God is born, power trembles,"
+        "translation": "God is born, power trembles,",
+        "beats": 6
       },
       {
         "native": "Pan niebiosów obnażony;",
         "romanized": "",
-        "translation": "the Lord of the heavens stripped bare;"
+        "translation": "the Lord of the heavens stripped bare;",
+        "beats": 6
       },
       {
         "native": "Ogień krzepnie, blask ciemnieje,",
         "romanized": "",
-        "translation": "fire congeals, brightness darkens,"
+        "translation": "fire congeals, brightness darkens,",
+        "beats": 6
       },
       {
         "native": "Ma granice Nieskończony.",
         "romanized": "",
-        "translation": "the Infinite has limits."
+        "translation": "the Infinite has limits.",
+        "beats": 6
       },
       {
         "native": "Wzgardzony, okryty chwałą,",
         "romanized": "",
-        "translation": "Scorned, yet covered in glory,"
+        "translation": "Scorned, yet covered in glory,",
+        "beats": 6
       },
       {
         "native": "Śmiertelny Król nad wiekami;",
         "romanized": "",
-        "translation": "a mortal King above the ages;"
+        "translation": "a mortal King above the ages;",
+        "beats": 6
       },
       {
         "native": "A Słowo Ciałem się stało",
         "romanized": "",
-        "translation": "and the Word became flesh"
+        "translation": "and the Word became flesh",
+        "beats": 6
       },
       {
         "native": "I mieszkało między nami.",
         "romanized": "",
-        "translation": "and lived among us."
+        "translation": "and lived among us.",
+        "beats": 6
       }
     ],
     "youtube": {
