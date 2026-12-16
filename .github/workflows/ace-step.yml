@@ -80,7 +80,8 @@ jobs:
            "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
            "dataset_sources": ["$KUSER/xmas-ace-input"], "competition_sources": [], "kernel_sources": []}
           JSON
-          kaggle kernels push -p kernel
+          out=$(kaggle kernels push -p kernel 2>&1); echo "$out"
+          if [[ "$out" == *"error"* || "$out" == *"Error"* ]]; then echo "::error::Kaggle push failed: $out"; exit 1; fi
           for i in $(seq 1 100); do
             s=$(kaggle kernels status "$KUSER/xmas-ace-step" 2>&1 || true); echo "$(date -u +%T) $s"
             [[ "$s" == *COMPLETE* || "$s" == *complete* ]] && break
