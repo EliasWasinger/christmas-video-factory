@@ -40,8 +40,8 @@ from acestep.llm_inference import LLMHandler
 from acestep.inference import GenerationParams, GenerationConfig, generate_music
 job = json.loads({json.dumps(json.dumps(job))})
 dit, llm = AceStepHandler(), LLMHandler()
-dit.initialize_service(project_root={ACE!r}, config_path="acestep-v15-turbo", device="cuda")
-llm.initialize(checkpoint_dir={ACE!r} + "/checkpoints", lm_model_path="acestep-5Hz-lm-1.7B", backend="pt", device="cuda")
+dit.initialize_service(project_root={ACE!r}, config_path="acestep-v15-turbo", device="cuda", offload_to_cpu=True)
+llm.initialize(checkpoint_dir={ACE!r} + "/checkpoints", lm_model_path="acestep-5Hz-lm-1.7B", backend="pt", device="cuda", offload_to_cpu=True)
 for s in job["strengths"]:
     p = GenerationParams(task_type="cover", src_audio={src!r}, caption=job["caption"], lyrics=job["lyrics"],
                          audio_cover_strength=s, vocal_language=job["language"], bpm=job["bpm"],
