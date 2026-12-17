@@ -156,25 +156,52 @@
     "de-DE:family": {
       "16x9": "NopfGgvlqSU",
       "9x16": "P_lgio1OKDs"
+    },
+    "it-IT:family": {
+      "16x9": "aWtU-_JWgWY",
+      "9x16": "RCBxP4qYWSo"
+    },
+    "pl-PL:family": {
+      "16x9": "fPZU5t1PHsQ",
+      "9x16": "2hrUyaDMnQo"
+    },
+    "es-ES:karaoke": {
+      "16x9": "iIS0TwkEcI0",
+      "9x16": "80UfsawZrag"
+    },
+    "fr-FR:karaoke": {
+      "16x9": "dUcXYHSS5hk",
+      "9x16": "Fle0cDIRZXM"
+    },
+    "it-IT:karaoke": {
+      "16x9": "QVOMnBSTT4s",
+      "9x16": "0aPMLnj2_mA"
     }
   },
   "karaoke_uploaded": [
     "es-AR",
     "en-US",
-    "de-DE"
+    "de-DE",
+    "es-ES",
+    "fr-FR",
+    "it-IT"
   ],
   "family_uploaded": [
     "es-AR",
     "es-ES",
     "en-US",
     "fr-FR",
-    "de-DE"
+    "de-DE",
+    "it-IT",
+    "pl-PL"
   ],
   "retired": [
     "es-AR",
     "es-ES",
     "en-US",
     "fr-FR",
-    "de-DE"
+    "de-DE",
+    "it-IT",
+    "pl-PL"
   ]
 }
