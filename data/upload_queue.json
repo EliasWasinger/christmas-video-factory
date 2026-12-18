@@ -176,6 +176,10 @@
     "it-IT:karaoke": {
       "16x9": "QVOMnBSTT4s",
       "9x16": "0aPMLnj2_mA"
+    },
+    "pl-PL:karaoke": {
+      "16x9": "dilg-XlS4Q4",
+      "9x16": "-Z6XS7c_ru0"
     }
   },
   "karaoke_uploaded": [
@@ -184,7 +188,8 @@
     "de-DE",
     "es-ES",
     "fr-FR",
-    "it-IT"
+    "it-IT",
+    "pl-PL"
   ],
   "family_uploaded": [
     "es-AR",
