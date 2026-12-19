@@ -45,12 +45,13 @@ for (const s of SISTERS) {
     if (j.published_today?.length) j.published_today.forEach((v) => out.push(`- **${v.title}** → ${v.url} (${v.privacy}, ${v.format})`));
     else out.push("- Nothing published in the last run.");
     (j.scheduled_next || []).slice(0, 2).forEach((v) => out.push(`- Next: ${v.title} → ${v.url} (public ${v.publish_at.slice(0, 16).replace("T", " ")} UTC)`));
+    if (j.pending_by_series) out.push(`- Pending by series: ${Object.entries(j.pending_by_series).map(([k, v]) => `${k} ${v}`).join(" · ")}`);
     if (j.missing) out.push(`- ⚠️ ${j.missing} queued reel(s) missing from the Kaggle output`);
     out.push(`- Queue: ${j.pending.long} long + ${j.pending.short} Shorts pending · ${j.uploaded_total} uploaded in total` +
              (j.thumbnails_pending ? ` · ${j.thumbnails_pending} thumbnail(s) pending (channel not verified)` : ""));
     const cat = Object.entries(j.catalog || {}).map(([t, c]) => `${t} ${c.approved || 0}✓${c.pending ? `/${c.pending}?` : ""}`).join(" · ");
     if (cat) out.push(`- Catalog (approved ✓ / to review ?): ${cat}`);
-    (j.notes || []).filter((x) => /error|not enough|failed|missing/i.test(x)).forEach((x) => out.push(`- ⚠️ ${x}`));
+    (j.notes || []).filter((x) => /error|not enough|failed|missing|blocked|rejected|claim|copyright/i.test(x)).forEach((x) => out.push(`- ⚠️ ${x}`));
     out.push(`- [Repo](${s.repo}) · [Runs](${s.repo}/actions/workflows/${s.workflow})`);
   } catch (e) {
     out.push(`- Could not read status: ${e.message}`);
