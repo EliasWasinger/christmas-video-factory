@@ -69,7 +69,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python scripts/channel_stats.py
-      - name: Other channels (The Guess Gallery)
+      - name: Other channels (The Guess Gallery, GTA 6 Unseen)
         if: always()
         continue-on-error: true
         env:
@@ -86,7 +86,7 @@ jobs:
         if: always()
         run: |
           git pull --rebase --autostash || true
-          for f in data/upload_queue.json docs/STATUS.md data/stats_history.json; do [ -e "$f" ] && git add "$f"; done
+          for f in data/upload_queue.json docs/STATUS.md data/stats_history.json data/sisters_history.json; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -102,10 +102,7 @@ jobs:
           DAY=$(date -u +%Y-%m-%d)
           if [ "$OUTCOME" = "skipped" ]; then printf "## Published today\n- Statistics-only report (nothing published in this run).\n" > out/report.md; OUTCOME=success; fi
           [ -f out/report.md ] || printf '## Errors\n- The publish step did not finish (%s).\n' "$OUTCOME" > out/report.md
-          PUBLISHED=$(grep -c '^- \*\*' out/report.md || true)
-          STATE=$([ "$OUTCOME" = "success" ] && echo "OK" || echo "needs attention")
-          SUBS=$([ -f out/subs.txt ] && echo " · $(cat out/subs.txt) subs" || true)
-          { echo "@EliasWasinger daily summary of the channel automation."; echo; cat out/report.md; echo; [ -f out/stats.md ] && cat out/stats.md; echo; [ -f out/sisters.md ] && cat out/sisters.md; echo; echo "[Workflow run]($RUN_URL) · [Full status](${{ github.server_url }}/${{ github.repository }}/blob/main/docs/STATUS.md)"; } > out/issue.md
+          OWNER=EliasWasinger STATUS_URL="${{ github.server_url }}/${{ github.repository }}/blob/main/docs/STATUS.md" OUTCOME="$OUTCOME" node scripts/daily_digest.mjs > /dev/null
           gh label create daily-report --color D9B45A --description "Daily channel report" --force >/dev/null
           for n in $(gh issue list --label daily-report --state open --json number -q '.[].number'); do gh issue close "$n" >/dev/null; done
-          gh issue create --label daily-report --title "Daily report $DAY: $PUBLISHED published · $STATE$SUBS" --body-file out/issue.md
+          gh issue create --label daily-report --title "$(cat out/title.txt)" --body-file out/issue.md

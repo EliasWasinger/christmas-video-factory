@@ -1,18 +1,20 @@
-// Adds the owner's other automated channels to this repo's daily report (out/sisters.md).
+// Collects the owner's other automated channels for the shared daily report.
 // Each sister channel publishes a public docs/status.json; public channel statistics come from the YouTube
 // Data API (channels.list forHandle), using this repo's OAuth token (public data only, read-only call).
-// Never fails the workflow: problems become a line in the report.
+// Writes out/sisters.json (read by daily_digest.mjs) and data/sisters_history.json (day-over-day deltas).
+// Never fails the workflow: problems become warnings in the report.
 import fs from "node:fs";
 
 const SISTERS = [
-  { name: "The Guess Gallery", handle: "@TheGuessGallery",
+  { name: "The Guess Gallery", icon: "🖼️", handle: "@TheGuessGallery",
     status: "https://raw.githubusercontent.com/EliasWasinger/trivia-quiz-factory/main/docs/status.json",
-    repo: "https://github.com/EliasWasinger/trivia-quiz-factory", workflow: "publish.yml" },
+    repo: "https://github.com/EliasWasinger/trivia-quiz-factory", workflow: "publish.yml", maxAgeHours: 20 }, // publishes at 11:00 UTC
   // No handle: its status.json carries the channel statistics (read with its own token).
-  { name: "GTA 6 Unseen: Vice City", handle: null,
+  { name: "GTA 6 Unseen: Vice City", icon: "🚗", handle: null,
     status: "https://raw.githubusercontent.com/EliasWasinger/gta6-reels-factory/main/docs/status.json",
-    repo: "https://github.com/EliasWasinger/gta6-reels-factory", workflow: "daily-shorts.yml" },
+    repo: "https://github.com/EliasWasinger/gta6-reels-factory", workflow: "daily-shorts.yml", maxAgeHours: 26 }, // runs 13:07 and 19:37 UTC
 ];
+const HISTORY = "data/sisters_history.json";
 
 async function accessToken() {
   const { YOUTUBE_CLIENT_ID: id, YOUTUBE_CLIENT_SECRET: secret, YOUTUBE_REFRESH_TOKEN: refresh } = process.env;
@@ -23,40 +25,50 @@ async function accessToken() {
   return r.ok ? (await r.json()).access_token : null;
 }
 
-const n = (x) => Number(x || 0).toLocaleString("en-US");
-const out = ["## Other channels"];
+const num = (x) => (x == null ? null : Number(x));
+const today = new Date().toISOString().slice(0, 10);
+const history = fs.existsSync(HISTORY) ? JSON.parse(fs.readFileSync(HISTORY, "utf8")) : [];
+const prev = [...history].reverse().find((h) => h.date < today) || null;
 const token = await accessToken().catch(() => null);
+const out = [];
+
 for (const s of SISTERS) {
-  out.push(`### ${s.name}`);
+  const c = { name: s.name, icon: s.icon, repo: s.repo, runs: `${s.repo}/actions/workflows/${s.workflow}`, stats: null,
+              published: [], next: [], queue: null, warnings: [], info: [] };
   try {
     if (token && s.handle) {
       const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${encodeURIComponent(s.handle)}`,
         { headers: { Authorization: `Bearer ${token}` } });
       const st = r.ok ? (await r.json()).items?.[0]?.statistics : null;
-      out.push(st ? `- Channel: ${n(st.subscriberCount)} subs · ${n(st.viewCount)} views · ${n(st.videoCount)} public videos`
-                  : `- Channel statistics unavailable (HTTP ${r.status}).`);
+      if (st) c.stats = { subs: num(st.subscriberCount), views: num(st.viewCount), videos: num(st.videoCount) };
     }
     const r = await fetch(`${s.status}?t=${Date.now()}`);
-    if (!r.ok) { out.push(`- No status file yet (HTTP ${r.status}).`); continue; }
+    if (!r.ok) { c.warnings.push(`No status file yet (HTTP ${r.status}).`); out.push(c); continue; }
     const j = await r.json();
-    if (!s.handle && j.stats) out.push(`- Channel: ${n(j.stats.subscriberCount)} subs · ${n(j.stats.viewCount)} views · ${n(j.stats.videoCount)} public videos`);
+    if (!c.stats && j.stats) c.stats = { subs: num(j.stats.subscriberCount), views: num(j.stats.viewCount), videos: num(j.stats.videoCount) };
     const age = (Date.now() - Date.parse(j.updated)) / 3.6e6;
-    out.push(`- Last publish run: ${j.updated.slice(0, 16).replace("T", " ")} UTC${age > 26 ? " ⚠️ more than a day ago" : ""}`);
-    if (j.published_today?.length) j.published_today.forEach((v) => out.push(`- **${v.title}** → ${v.url} (${v.privacy}, ${v.format})`));
-    else out.push("- Nothing published in the last run.");
-    (j.scheduled_next || []).slice(0, 2).forEach((v) => out.push(`- Next: ${v.title} → ${v.url} (public ${v.publish_at.slice(0, 16).replace("T", " ")} UTC)`));
-    if (j.pending_by_series) out.push(`- Pending by series: ${Object.entries(j.pending_by_series).map(([k, v]) => `${k} ${v}`).join(" · ")}`);
-    if (j.missing) out.push(`- ⚠️ ${j.missing} queued reel(s) missing from the Kaggle output`);
-    out.push(`- Queue: ${j.pending.long} long + ${j.pending.short} Shorts pending · ${j.uploaded_total} uploaded in total` +
-             (j.thumbnails_pending ? ` · ${j.thumbnails_pending} thumbnail(s) pending (channel not verified)` : ""));
-    const cat = Object.entries(j.catalog || {}).map(([t, c]) => `${t} ${c.approved || 0}✓${c.pending ? `/${c.pending}?` : ""}`).join(" · ");
-    if (cat) out.push(`- Catalog (approved ✓ / to review ?): ${cat}`);
-    (j.notes || []).filter((x) => /error|not enough|failed|missing|blocked|rejected|claim|copyright/i.test(x)).forEach((x) => out.push(`- ⚠️ ${x}`));
-    out.push(`- [Repo](${s.repo}) · [Runs](${s.repo}/actions/workflows/${s.workflow})`);
+    c.lastRun = j.updated;
+    if (age > (s.maxAgeHours || 26)) c.warnings.push(`Last publish run was ${Math.round(age)} h ago.`);
+    c.published = (j.published_today || []).map((v) => ({ title: v.title, url: v.url, format: v.format, privacy: v.privacy }));
+    c.next = (j.scheduled_next || []).slice(0, 2).map((v) => ({ title: v.title, url: v.url, at: v.publish_at }));
+    c.queue = { long: j.pending?.long ?? 0, short: j.pending?.short ?? 0, uploaded: j.uploaded_total ?? 0, bySeries: j.pending_by_series || null };
+    if (j.missing) c.warnings.push(`${j.missing} queued reel(s) missing from the Kaggle output.`);
+    if (j.thumbnails_pending) c.info.push(`${j.thumbnails_pending} custom thumbnail(s) wait for phone verification.`);
+    const review = Object.entries(j.catalog || {}).filter(([, v]) => v.pending).map(([t, v]) => `${t} ${v.pending}`);
+    if (review.length) c.info.push(`Images waiting for your review: ${review.join(" · ")}.`);
+    (j.notes || []).filter((x) => /error|not enough|failed|missing|blocked|rejected|claim|copyright|limit/i.test(x)).forEach((x) => c.warnings.push(x.replace(/^- /, "")));
+    (j.video_problems || []).forEach((p) => c.warnings.push(typeof p === "string" ? p : JSON.stringify(p)));
   } catch (e) {
-    out.push(`- Could not read status: ${e.message}`);
+    c.warnings.push(`Could not read status: ${e.message}`);
   }
+  const p = prev && prev[s.name];
+  if (c.stats && p) c.delta = { subs: c.stats.subs - p.subs, views: c.stats.views - p.views };
+  out.push(c);
 }
+
 fs.mkdirSync("out", { recursive: true });
-fs.writeFileSync("out/sisters.md", out.join("\n") + "\n");
-console.log(out.join("\n"));
+fs.writeFileSync("out/sisters.json", JSON.stringify(out, null, 1) + "\n");
+const snap = { date: today, ...Object.fromEntries(out.filter((c) => c.stats).map((c) => [c.name, c.stats])) };
+fs.mkdirSync("data", { recursive: true });
+fs.writeFileSync(HISTORY, JSON.stringify(history.filter((h) => h.date !== today).concat(snap).slice(-120), null, 1) + "\n");
+console.log(JSON.stringify(out, null, 1));
