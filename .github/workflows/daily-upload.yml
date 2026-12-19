@@ -69,6 +69,14 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python scripts/channel_stats.py
+      - name: Other channels (The Guess Gallery)
+        if: always()
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node scripts/sister_channels.mjs
       - name: Actions minutes estimate
         if: always()
         env:
@@ -97,7 +105,7 @@ jobs:
           PUBLISHED=$(grep -c '^- \*\*' out/report.md || true)
           STATE=$([ "$OUTCOME" = "success" ] && echo "OK" || echo "needs attention")
           SUBS=$([ -f out/subs.txt ] && echo " · $(cat out/subs.txt) subs" || true)
-          { echo "@EliasWasinger daily summary of the channel automation."; echo; cat out/report.md; echo; [ -f out/stats.md ] && cat out/stats.md; echo; echo "[Workflow run]($RUN_URL) · [Full status](${{ github.server_url }}/${{ github.repository }}/blob/main/docs/STATUS.md)"; } > out/issue.md
+          { echo "@EliasWasinger daily summary of the channel automation."; echo; cat out/report.md; echo; [ -f out/stats.md ] && cat out/stats.md; echo; [ -f out/sisters.md ] && cat out/sisters.md; echo; echo "[Workflow run]($RUN_URL) · [Full status](${{ github.server_url }}/${{ github.repository }}/blob/main/docs/STATUS.md)"; } > out/issue.md
           gh label create daily-report --color D9B45A --description "Daily channel report" --force >/dev/null
           for n in $(gh issue list --label daily-report --state open --json number -q '.[].number'); do gh issue close "$n" >/dev/null; done
           gh issue create --label daily-report --title "Daily report $DAY: $PUBLISHED published · $STATE$SUBS" --body-file out/issue.md
