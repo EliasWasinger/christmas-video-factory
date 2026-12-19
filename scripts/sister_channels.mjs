@@ -7,7 +7,11 @@ import fs from "node:fs";
 const SISTERS = [
   { name: "The Guess Gallery", handle: "@TheGuessGallery",
     status: "https://raw.githubusercontent.com/EliasWasinger/trivia-quiz-factory/main/docs/status.json",
-    repo: "https://github.com/EliasWasinger/trivia-quiz-factory" },
+    repo: "https://github.com/EliasWasinger/trivia-quiz-factory", workflow: "publish.yml" },
+  // No handle: its status.json carries the channel statistics (read with its own token).
+  { name: "GTA 6 Unseen: Vice City", handle: null,
+    status: "https://raw.githubusercontent.com/EliasWasinger/gta6-reels-factory/main/docs/status.json",
+    repo: "https://github.com/EliasWasinger/gta6-reels-factory", workflow: "daily-shorts.yml" },
 ];
 
 async function accessToken() {
@@ -25,7 +29,7 @@ const token = await accessToken().catch(() => null);
 for (const s of SISTERS) {
   out.push(`### ${s.name}`);
   try {
-    if (token) {
+    if (token && s.handle) {
       const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${encodeURIComponent(s.handle)}`,
         { headers: { Authorization: `Bearer ${token}` } });
       const st = r.ok ? (await r.json()).items?.[0]?.statistics : null;
@@ -35,16 +39,19 @@ for (const s of SISTERS) {
     const r = await fetch(`${s.status}?t=${Date.now()}`);
     if (!r.ok) { out.push(`- No status file yet (HTTP ${r.status}).`); continue; }
     const j = await r.json();
+    if (!s.handle && j.stats) out.push(`- Channel: ${n(j.stats.subscriberCount)} subs · ${n(j.stats.viewCount)} views · ${n(j.stats.videoCount)} public videos`);
     const age = (Date.now() - Date.parse(j.updated)) / 3.6e6;
     out.push(`- Last publish run: ${j.updated.slice(0, 16).replace("T", " ")} UTC${age > 26 ? " ⚠️ more than a day ago" : ""}`);
     if (j.published_today?.length) j.published_today.forEach((v) => out.push(`- **${v.title}** → ${v.url} (${v.privacy}, ${v.format})`));
     else out.push("- Nothing published in the last run.");
+    (j.scheduled_next || []).slice(0, 2).forEach((v) => out.push(`- Next: ${v.title} → ${v.url} (public ${v.publish_at.slice(0, 16).replace("T", " ")} UTC)`));
+    if (j.missing) out.push(`- ⚠️ ${j.missing} queued reel(s) missing from the Kaggle output`);
     out.push(`- Queue: ${j.pending.long} long + ${j.pending.short} Shorts pending · ${j.uploaded_total} uploaded in total` +
              (j.thumbnails_pending ? ` · ${j.thumbnails_pending} thumbnail(s) pending (channel not verified)` : ""));
     const cat = Object.entries(j.catalog || {}).map(([t, c]) => `${t} ${c.approved || 0}✓${c.pending ? `/${c.pending}?` : ""}`).join(" · ");
     if (cat) out.push(`- Catalog (approved ✓ / to review ?): ${cat}`);
     (j.notes || []).filter((x) => /error|not enough|failed|missing/i.test(x)).forEach((x) => out.push(`- ⚠️ ${x}`));
-    out.push(`- [Repo](${s.repo}) · [Runs](${s.repo}/actions/workflows/publish.yml)`);
+    out.push(`- [Repo](${s.repo}) · [Runs](${s.repo}/actions/workflows/${s.workflow})`);
   } catch (e) {
     out.push(`- Could not read status: ${e.message}`);
   }
