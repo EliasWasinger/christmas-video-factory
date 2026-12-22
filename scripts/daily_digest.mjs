@@ -38,6 +38,8 @@ items(rep["Errors"]).filter((x) => x !== "None.").forEach((x) => xmas.warnings.p
 if (env.OUTCOME && !["success", "skipped"].includes(env.OUTCOME)) xmas.warnings.push(`The publish step ended with "${env.OUTCOME}".`);
 const tracks = items(rep["New sung tracks (last 24 h)"]).filter((x) => x !== "None.");
 if (tracks.length) xmas.info.push(`${tracks.length} new sung tracks generated.`);
+const kept = items(rep["Replaced but kept public"]);
+if (kept.length) xmas.info.push(`Replaced but kept public for their views: ${kept.join(" · ")}`);
 xmas.queue = items(rep["Queue"]);
 const gains = find(st, "Biggest gains").filter((l) => /^\|\s*\d/.test(l)).slice(0, 3).map((l) => {
   const c = l.split("|").map((x) => x.trim());

@@ -46,24 +46,45 @@ def publish(lang: str, name: str) -> dict | None:
     return json.loads(ids_file.read_text(encoding="utf-8")) if ids_file.exists() else {}
 
 
-def retire_replaced(queue: dict) -> list[str]:
+def view_counts(ids: list[str]) -> dict[str, int]:
+    """Live views per video ID (1 quota unit)."""
+    from upload_youtube import get_youtube_client  # lazy: only this step needs the Google libraries here
+
+    items = get_youtube_client().videos().list(part="statistics", id=",".join(ids)).execute().get("items", [])
+    return {i["id"]: int(i["statistics"].get("viewCount", 0)) for i in items}
+
+
+def retire_replaced(queue: dict) -> tuple[list[str], list[str]]:
     """Once a language's Family Sing-Along (ACE-Step) is live, set its old AI-voice videos
-    (generic, festive, kids; 16:9 + Short) to private. Approved by the owner on 2026-12-16."""
+    (generic, festive, kids; 16:9 + Short) to private. Approved by the owner on 2026-12-16.
+    Videos with settings.keep_public_min_views or more stay public (owner, 2026-12-22); 0 turns that off.
+    Returns the languages with hidden videos and one report line per video kept public."""
     retired = queue.setdefault("retired", [])
-    done = []
+    min_views = int(queue.get("settings", {}).get("keep_public_min_views", 0))
+    done, kept = [], []
     for lang in queue.get("family_uploaded", []):
         if lang in retired:
             continue
-        ids = [vid for key in (lang, f"{lang}:festive", f"{lang}:kids")
-               for vid in (queue["videos"].get(key) or {}).values() if vid]
+        labels = {vid: f"{key} {'Video' if fmt == '16x9' else 'Short'}" for key in (lang, f"{lang}:festive", f"{lang}:kids")
+                  for fmt, vid in (queue["videos"].get(key) or {}).items() if vid}
+        views = {}
+        if labels and min_views > 0:
+            try:
+                views = view_counts(list(labels))
+            except Exception as err:  # unknown views: hide nothing, the next run retries
+                print(f"[queue] {lang}: could not read views ({err}); retrying tomorrow")
+                break
+        popular = [vid for vid in labels if min_views > 0 and views.get(vid, 0) >= min_views]
+        ids = [vid for vid in labels if vid not in popular]
         if ids:
             env = {**os.environ, "VIDEO_IDS": ",".join(ids), "YOUTUBE_PRIVACY_STATUS": "private"}
             if subprocess.run([sys.executable, "set_privacy.py"], cwd=ROOT / "scripts", env=env).returncode != 0:
                 print(f"[queue] {lang}: could not set old videos private (quota?); retrying tomorrow")
                 break
+            done.append(lang)
+        kept += [f"[{labels[vid]}](https://youtu.be/{vid}) ({views[vid]:,} views)" for vid in popular]
         retired.append(lang)
-        done.append(lang)
-    return done
+    return done, kept
 
 
 def next_named(queue: dict, catalog: dict[str, dict]) -> list[tuple[str, str]]:
@@ -122,7 +143,7 @@ def recent_tracks() -> list[str]:
     return sorted({line.split("assets/songs/", 1)[-1] for line in out.splitlines() if line.strip()})
 
 
-def write_report(queue: dict, published: list[str], failures: list[str]) -> None:
+def write_report(queue: dict, published: list[str], failures: list[str], kept: list[str] | None = None) -> None:
     def links(key: str) -> str:
         ids = queue["videos"].get(key) or {}
         return " · ".join(f"[{'Video' if fmt == '16x9' else 'Short'}](https://youtu.be/{vid})" for fmt, vid in ids.items() if vid)
@@ -131,6 +152,9 @@ def write_report(queue: dict, published: list[str], failures: list[str]) -> None
     lines += [f"- **{key}**: {links(key)}" for key in published] or ["- Nothing published today."]
     lines += ["", "## Errors"]
     lines += [f"- {msg}" for msg in failures] or ["- None."]
+    if kept:
+        lines += ["", "## Replaced but kept public"]
+        lines += [f"- {msg}" for msg in kept]
     tracks = recent_tracks()
     lines += ["", "## New sung tracks (last 24 h)"]
     lines += [f"- {t}" for t in tracks] or ["- None."]
@@ -245,12 +269,14 @@ def main() -> None:
             published.append(key)
             save()
 
+    kept: list[str] = []
     if settings.get("retire_replaced", False) and not stop:
-        for lang in retire_replaced(queue):
+        hidden, kept = retire_replaced(queue)
+        for lang in hidden:
             published.append(f"{lang}: old AI-voice videos set private")
     save()
     write_status(queue, catalog)
-    write_report(queue, published, failures)
+    write_report(queue, published, failures, kept)
     if failures and not published:
         sys.exit(1)  # make the run red so GitHub also flags it
     print(f"[queue] countries pending: {len(queue['pending'])}, name versions published: {len(queue['named_uploaded'])}")
