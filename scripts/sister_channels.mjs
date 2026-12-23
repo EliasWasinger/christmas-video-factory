@@ -6,6 +6,9 @@
 import fs from "node:fs";
 
 const SISTERS = [
+  // Private repo without status.json: only the public channel statistics are read.
+  { name: "Happy Birthday Around the World", icon: "🎂", channelId: "UCASxSgWqSBZ_Q8iPiuk2yaA", status: null, pausedUntil: "2027-01-01",
+    repo: "https://github.com/EliasWasinger/birthday-video-factory", workflow: "daily-upload.yml" },
   { name: "The Guess Gallery", icon: "🖼️", handle: "@TheGuessGallery",
     status: "https://raw.githubusercontent.com/EliasWasinger/trivia-quiz-factory/main/docs/status.json",
     repo: "https://github.com/EliasWasinger/trivia-quiz-factory", workflow: "publish.yml", maxAgeHours: 20 }, // publishes at 11:00 UTC
@@ -36,28 +39,34 @@ for (const s of SISTERS) {
   const c = { name: s.name, icon: s.icon, repo: s.repo, runs: `${s.repo}/actions/workflows/${s.workflow}`, stats: null,
               published: [], next: [], queue: null, warnings: [], info: [] };
   try {
-    if (token && s.handle) {
-      const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${encodeURIComponent(s.handle)}`,
+    if (token && (s.handle || s.channelId)) {
+      const who = s.channelId ? `id=${s.channelId}` : `forHandle=${encodeURIComponent(s.handle)}`;
+      const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&${who}`,
         { headers: { Authorization: `Bearer ${token}` } });
       const st = r.ok ? (await r.json()).items?.[0]?.statistics : null;
       if (st) c.stats = { subs: num(st.subscriberCount), views: num(st.viewCount), videos: num(st.videoCount) };
     }
-    const r = await fetch(`${s.status}?t=${Date.now()}`);
-    if (!r.ok) { c.warnings.push(`No status file yet (HTTP ${r.status}).`); out.push(c); continue; }
-    const j = await r.json();
-    if (!c.stats && j.stats) c.stats = { subs: num(j.stats.subscriberCount), views: num(j.stats.viewCount), videos: num(j.stats.videoCount) };
-    const age = (Date.now() - Date.parse(j.updated)) / 3.6e6;
-    c.lastRun = j.updated;
-    if (age > (s.maxAgeHours || 26)) c.warnings.push(`Last publish run was ${Math.round(age)} h ago.`);
-    c.published = (j.published_today || []).map((v) => ({ title: v.title, url: v.url, format: v.format, privacy: v.privacy }));
-    c.next = (j.scheduled_next || []).slice(0, 2).map((v) => ({ title: v.title, url: v.url, at: v.publish_at }));
-    c.queue = { long: j.pending?.long ?? 0, short: j.pending?.short ?? 0, uploaded: j.uploaded_total ?? 0, bySeries: j.pending_by_series || null };
-    if (j.missing) c.warnings.push(`${j.missing} queued reel(s) missing from the Kaggle output.`);
-    if (j.thumbnails_pending) c.info.push(`${j.thumbnails_pending} custom thumbnail(s) wait for phone verification.`);
-    const review = Object.entries(j.catalog || {}).filter(([, v]) => v.pending).map(([t, v]) => `${t} ${v.pending}`);
-    if (review.length) c.info.push(`Images waiting for your review: ${review.join(" · ")}.`);
-    (j.notes || []).filter((x) => /error|not enough|failed|missing|blocked|rejected|claim|copyright|limit/i.test(x)).forEach((x) => c.warnings.push(x.replace(/^- /, "")));
-    (j.video_problems || []).forEach((p) => c.warnings.push(typeof p === "string" ? p : JSON.stringify(p)));
+    if (!s.status) {
+      if (!c.stats) c.warnings.push("Channel statistics could not be read.");
+      if (s.pausedUntil > today) c.info.push(`Publishing is paused until ${s.pausedUntil}.`);
+    } else {
+      const r = await fetch(`${s.status}?t=${Date.now()}`);
+      if (!r.ok) { throw new Error(`no status file yet (HTTP ${r.status})`); }
+      const j = await r.json();
+      if (!c.stats && j.stats) c.stats = { subs: num(j.stats.subscriberCount), views: num(j.stats.viewCount), videos: num(j.stats.videoCount) };
+      const age = (Date.now() - Date.parse(j.updated)) / 3.6e6;
+      c.lastRun = j.updated;
+      if (age > (s.maxAgeHours || 26)) c.warnings.push(`Last publish run was ${Math.round(age)} h ago.`);
+      c.published = (j.published_today || []).map((v) => ({ title: v.title, url: v.url, format: v.format, privacy: v.privacy }));
+      c.next = (j.scheduled_next || []).slice(0, 2).map((v) => ({ title: v.title, url: v.url, at: v.publish_at }));
+      c.queue = { long: j.pending?.long ?? 0, short: j.pending?.short ?? 0, uploaded: j.uploaded_total ?? 0, bySeries: j.pending_by_series || null };
+      if (j.missing) c.warnings.push(`${j.missing} queued reel(s) missing from the Kaggle output.`);
+      if (j.thumbnails_pending) c.info.push(`${j.thumbnails_pending} custom thumbnail(s) wait for phone verification.`);
+      const review = Object.entries(j.catalog || {}).filter(([, v]) => v.pending).map(([t, v]) => `${t} ${v.pending}`);
+      if (review.length) c.info.push(`Images waiting for your review: ${review.join(" · ")}.`);
+      (j.notes || []).filter((x) => /error|not enough|failed|missing|blocked|rejected|claim|copyright|limit/i.test(x)).forEach((x) => c.warnings.push(x.replace(/^- /, "")));
+      (j.video_problems || []).forEach((p) => c.warnings.push(typeof p === "string" ? p : JSON.stringify(p)));
+    }
   } catch (e) {
     c.warnings.push(`Could not read status: ${e.message}`);
   }
