@@ -1,7 +1,7 @@
 // One easy-to-read daily email for all channels: a summary table, what needs attention, then a short section
 // per channel. Full Christmas statistics stay at the end, folded.
 // Inputs: out/report.md + out/stats.md (this repo's steps), data/stats_history.json, data/upload_queue.json,
-// out/sisters.json (sister_channels.mjs). Env: RUN_URL, STATUS_URL, OUTCOME, OWNER.
+// out/sisters.json (sister_channels.mjs), out/whatsapp.md (whatsapp_summary.mjs). Env: RUN_URL, STATUS_URL, OUTCOME, OWNER.
 // Writes out/issue.md and out/title.txt. Never throws: missing inputs become notes.
 import fs from "node:fs";
 
@@ -80,6 +80,8 @@ const bad = channels.filter((c) => !ok(c));
 
 const L = [];
 L.push(`${env.OWNER ? "@" + env.OWNER + " " : ""}here is today's summary of your channels.`, "");
+const whatsapp = read("out/whatsapp.md").trim(); // whatsapp_summary.mjs
+if (whatsapp) L.push(whatsapp, "");
 L.push("| Channel | Subscribers | Views | Published today | Queue | Status |", "|---|---|---|---|---|---|");
 for (const c of channels)
   L.push(`| ${c.icon} **${c.name}** | ${n(c.stats?.subs)}${d(c.delta?.subs)} | ${n(c.stats?.views)}${d(c.delta?.views)} | ${pubCount(c)} | ${queueText(c)} | ${ok(c) ? "✅" : "⚠️ " + c.warnings.length} |`);

@@ -77,6 +77,14 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: node scripts/sister_channels.mjs
+      - name: Short WhatsApp summary (one-tap link in the report)
+        if: always()
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node scripts/whatsapp_summary.mjs
       - name: Actions minutes estimate
         if: always()
         env:
@@ -86,7 +94,7 @@ jobs:
         if: always()
         run: |
           git pull --rebase --autostash || true
-          for f in data/upload_queue.json docs/STATUS.md data/stats_history.json data/sisters_history.json; do [ -e "$f" ] && git add "$f"; done
+          for f in data/upload_queue.json docs/STATUS.md data/stats_history.json data/sisters_history.json data/whatsapp_history.json; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
