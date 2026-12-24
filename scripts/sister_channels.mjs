@@ -18,7 +18,7 @@ const SISTERS = [
     status: "https://raw.githubusercontent.com/EliasWasinger/gta6-reels-factory/main/docs/status.json",
     repo: "https://github.com/EliasWasinger/gta6-reels-factory", workflow: "daily-shorts.yml", maxAgeHours: 26 }, // runs 13:07 and 19:37 UTC
   // Private repo: statistics and today's videos come from the public channel.
-  { name: "Move, Breathe, Sleep", icon: "🌙", channelId: "UCgUQk4YJP_PbmY9XKVYhckw", status: null, notConnected: true,
+  { name: "Move, Breathe, Sleep", icon: "🌙", channelId: "UCgUQk4YJP_PbmY9XKVYhckw", status: null,
     repo: "https://github.com/EliasWasinger/calm-channels-factory", workflow: "produce.yml" },
 ];
 const HISTORY = "data/sisters_history.json";
