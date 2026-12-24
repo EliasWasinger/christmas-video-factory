@@ -25,19 +25,24 @@ vae = AutoencoderKLWan.from_pretrained(**M, subfolder="vae", torch_dtype=torch.f
 tr = WanVACETransformer3DModel.from_pretrained(**M, subfolder="transformer", torch_dtype=torch.float16)
 pipe = WanVACEPipeline.from_pretrained(**M, vae=vae, transformer=tr, text_encoder=None, tokenizer=None)
 pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config, flow_shift=3.0)
-enc = torch.load("/tmp/enc.pt", weights_only=True); pipe.to("cuda"); pipe.set_progress_bar_config(mininterval=60)
+enc = torch.load("/tmp/enc.pt", weights_only=True); pipe.enable_model_cpu_offload(); pipe.set_progress_bar_config(mininterval=60)
 dec = lambda b: Image.open(io.BytesIO(base64.b64decode(b))).convert("RGB")
-def clip(j):
+def clip(j, steps=None):
     w, h, f = j["w"], j["h"], j["frames"]; ref = dec(CFG["images"][j["image"]]).resize((w, h), Image.LANCZOS)
     if j["kind"] == "depth":
         video = [dec(CFG["depth"][k]).resize((w, h), Image.BICUBIC) for k in j["order"]]; mask = [Image.new("L", (w, h), 255)] * f; refs = [ref]
     else:
         video = [ref] + [Image.new("RGB", (w, h), (128, 128, 128))] * (f - 1); mask = [Image.new("L", (w, h), 0)] + [Image.new("L", (w, h), 255)] * (f - 1); refs = None
     p, q = enc[j["id"]]; t = time.time()
-    r = pipe(prompt_embeds=p.to("cuda", torch.float16), negative_prompt_embeds=q.to("cuda", torch.float16), video=video, mask=mask, reference_images=refs, conditioning_scale=j.get("scale", 1.0), height=h, width=w, num_frames=f, num_inference_steps=j.get("steps", 25), guidance_scale=5.0, generator=torch.Generator("cpu").manual_seed(j["seed"])).frames[0]
+    r = pipe(prompt_embeds=p.to("cuda", torch.float16), negative_prompt_embeds=q.to("cuda", torch.float16), video=video, mask=mask, reference_images=refs, conditioning_scale=j.get("scale", 1.0), height=h, width=w, num_frames=f, num_inference_steps=steps or j.get("steps", 25), guidance_scale=5.0, generator=torch.Generator("cpu").manual_seed(j["seed"])).frames[0]
+    print("[mem]", j["id"], "steps", steps or j.get("steps", 25), "peak GB", round(torch.cuda.max_memory_allocated() / 2**30, 1), round(time.time() - t), "s", flush=True)
+    if steps: return
     a = np.nan_to_num(np.asarray(r)); d = f"{OUT}/{j['id']}"; os.makedirs(d, exist_ok=True)
     for i, x in enumerate(a): Image.fromarray((x * 255).round().clip(0, 255).astype("uint8")).save(f"{d}/{i:03d}.jpg", quality=93)
     print("[clip]", j["id"], a.shape, "mean", round(float(a.mean()), 3), "std", round(float(a.std()), 3), round(time.time() - t), "s", flush=True)
 for j in CFG["jobs"][me::n]:
-    try: clip(j)
+    try:
+        try: clip(j, 2)  # two quick steps with the full decode: a memory problem shows up in minutes, not after the long run
+        except torch.cuda.OutOfMemoryError: print("[mem]", j["id"], "tiling on", flush=True); vae.enable_tiling(tile_sample_min_height=384, tile_sample_min_width=384); torch.cuda.empty_cache(); clip(j, 2)
+        torch.cuda.empty_cache(); clip(j)
     except Exception as e: print("[fail]", j["id"], repr(e)[:400], flush=True); torch.cuda.empty_cache()
