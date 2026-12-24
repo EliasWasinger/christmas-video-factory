@@ -51,7 +51,11 @@ if (priv) xmas.info.push(`${priv} older videos are private (privacy decision pen
 alerts.filter((x) => !/is private/.test(x)).forEach((x) => xmas.warnings.push(x));
 const minutes = items(find(st, "GitHub Actions minutes"));
 const minuteWarn = minutes.find((x) => x.includes("⚠️"));
-if (minuteWarn) {
+const acct = json("out/minutes.json", null); // actions_minutes.mjs: every private repo together
+if (acct) {
+  const line = `GitHub Actions minutes: about ${n(acct.account)} of ${n(acct.free)} free minutes used this month by the private repos (${n(Math.max(0, acct.free - acct.account))} left).`;
+  if (acct.warn) xmas.warnings.push(`${line} Time to make the calm channel's repo public, where minutes are free.`); else xmas.info.push(line);
+} else if (minuteWarn) {
   const m = /about \*\*(\d+) min\*\*.*projected \*\*(\d+) min/.exec(minutes[0] || "");
   xmas.warnings.push(m ? `GitHub Actions minutes: ${n(m[1])} used this month, about ${n(m[2])} projected (free tier: 2,000 shared by the private repos).`
                        : "GitHub Actions minutes are close to the free limit.");

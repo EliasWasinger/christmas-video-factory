@@ -24,12 +24,21 @@ try {
   process.exit(0);
 }
 
+// Minutes of the other private repos: this job's token can't read them, so they come from data/other_minutes.json
+// ({ month, repos: { name: minutes } }), valid only for its month.
+let others = {};
+try { const o = JSON.parse(fs.readFileSync("data/other_minutes.json", "utf8")); if (o.month === since.slice(0, 7)) others = o.repos; } catch {}
+const rest = Object.values(others).reduce((a, b) => a + b, 0), account = minutes + rest, FREE = 2000, WARN = 1700;
+fs.mkdirSync("out", { recursive: true });
+fs.writeFileSync("out/minutes.json", JSON.stringify({ month: since.slice(0, 7), account, own: minutes, others, free: FREE, warn: account >= WARN }));
+
 const days = now.getUTCDate();
 const daysInMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate();
 const projected = Math.round((minutes / days) * daysInMonth);
 const lines = ["", "## GitHub Actions minutes (this repo, estimate)",
   `- ${since.slice(0, 7)}: about **${minutes} min** in ${runs} runs; projected **${projected} min** by month end.`,
-  `- Account free tier: 2,000 min/month shared by both private channel repos (alert above ${alertAt} here).`];
+  `- Account free tier: 2,000 min/month shared by the private channel repos (alert above ${alertAt} here).`,
+  `- All private repos: about **${account} of ${FREE} min** (${["this repo " + minutes, ...Object.entries(others).map(([k, v]) => `${k} ${v}`)].join(", ")}).`];
 if (minutes >= alertAt || projected >= alertAt * 1.25) {
   lines.push(`- ⚠️ **Close to the free limit.** Consider making the repo public (unlimited minutes) or lowering per-run uploads.`);
 }
