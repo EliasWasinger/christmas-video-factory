@@ -13,9 +13,13 @@ const SISTERS = [
     status: "https://raw.githubusercontent.com/EliasWasinger/trivia-quiz-factory/main/docs/status.json",
     repo: "https://github.com/EliasWasinger/trivia-quiz-factory", workflow: "publish.yml", maxAgeHours: 20 }, // publishes at 11:00 UTC
   // No handle: its status.json carries the channel statistics (read with its own token).
-  { name: "GTA 6 Unseen: Vice City", icon: "🚗", handle: null,
+  // Its queue includes the blocky comedy Shorts made by blocky-shorts-factory.
+  { name: "Gaming Unseen", formerName: "GTA 6 Unseen: Vice City", icon: "🎮", handle: null,
     status: "https://raw.githubusercontent.com/EliasWasinger/gta6-reels-factory/main/docs/status.json",
     repo: "https://github.com/EliasWasinger/gta6-reels-factory", workflow: "daily-shorts.yml", maxAgeHours: 26 }, // runs 13:07 and 19:37 UTC
+  // Not created on YouTube yet. At launch: set channelId and status (docs/status.json), and remove notLaunched.
+  { name: "Gentle Days, Calm Nights", icon: "🌙", handle: null, status: null, notLaunched: true,
+    repo: null, workflow: null },
 ];
 const HISTORY = "data/sisters_history.json";
 
@@ -36,7 +40,7 @@ const token = await accessToken().catch(() => null);
 const out = [];
 
 for (const s of SISTERS) {
-  const c = { name: s.name, icon: s.icon, repo: s.repo, runs: `${s.repo}/actions/workflows/${s.workflow}`, stats: null,
+  const c = { name: s.name, icon: s.icon, repo: s.repo, runs: s.repo && `${s.repo}/actions/workflows/${s.workflow}`, stats: null,
               published: [], next: [], queue: null, warnings: [], info: [] };
   try {
     if (token && (s.handle || s.channelId)) {
@@ -46,7 +50,9 @@ for (const s of SISTERS) {
       const st = r.ok ? (await r.json()).items?.[0]?.statistics : null;
       if (st) c.stats = { subs: num(st.subscriberCount), views: num(st.viewCount), videos: num(st.videoCount) };
     }
-    if (!s.status) {
+    if (s.notLaunched) {
+      c.info.push("Being prepared: the channel is not on YouTube yet.");
+    } else if (!s.status) {
       if (!c.stats) c.warnings.push("Channel statistics could not be read.");
       if (s.pausedUntil > today) c.info.push(`Publishing is paused until ${s.pausedUntil}.`);
     } else {
@@ -70,7 +76,7 @@ for (const s of SISTERS) {
   } catch (e) {
     c.warnings.push(`Could not read status: ${e.message}`);
   }
-  const p = prev && prev[s.name];
+  const p = prev && (prev[s.name] || prev[s.formerName]);
   if (c.stats && p) c.delta = { subs: c.stats.subs - p.subs, views: c.stats.views - p.views };
   out.push(c);
 }

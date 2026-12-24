@@ -97,11 +97,11 @@ for (const c of channels) {
     if (c.queue.length) L.push(`- **Queue:** ${c.queue.map((q) => q.replace(/\s*\(\)$/, "").replace(/ \(enabled: \w+\)/, "")).join(" · ")}`);
   } else {
     L.push(c.published.length ? `- **Published today (${c.published.length}):**` : "- **Published today:** nothing.");
-    c.published.forEach((v) => L.push(`  - [${v.title}](${v.url}) · ${v.format === "short" ? "Short" : "video"}${v.privacy && v.privacy !== "public" ? ` · ${v.privacy}` : ""}`));
+    c.published.forEach((v) => L.push(`  - [${v.title}](${v.url}) · ${String(v.format).toLowerCase() === "short" ? "Short" : "video"}${v.privacy && v.privacy !== "public" ? ` · ${v.privacy}` : ""}`));
     if (c.next?.length) L.push(`- **Next:** ${c.next.map((v) => `[${v.title}](${v.url}) at ${v.at.slice(5, 16).replace("T", " ")} UTC`).join(" · ")}`);
     if (c.queue) L.push(`- **Queue:** ${c.queue.long} long + ${c.queue.short} Shorts pending · ${c.queue.uploaded} uploaded in total` +
       (c.queue.bySeries ? ` (${Object.entries(c.queue.bySeries).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""));
-    c.links = `[Repo](${c.repo}) · [Runs](${c.runs})`;
+    if (c.repo) c.links = `[Repo](${c.repo}) · [Runs](${c.runs})`;
   }
   (c.info || []).forEach((x) => L.push(`- ℹ️ ${x}`));
   if (c.links) L.push("", c.links);
