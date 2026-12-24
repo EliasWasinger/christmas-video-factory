@@ -17,8 +17,8 @@ const SISTERS = [
   { name: "Gaming Unseen", formerName: "GTA 6 Unseen: Vice City", icon: "🎮", handle: null,
     status: "https://raw.githubusercontent.com/EliasWasinger/gta6-reels-factory/main/docs/status.json",
     repo: "https://github.com/EliasWasinger/gta6-reels-factory", workflow: "daily-shorts.yml", maxAgeHours: 26 }, // runs 13:07 and 19:37 UTC
-  // Not created on YouTube yet. At launch: set channelId and status (docs/status.json), and remove notLaunched.
-  { name: "Move, Breathe, Sleep", icon: "🌙", handle: null, status: null, notLaunched: true,
+  // Private repo: statistics and today's videos come from the public channel.
+  { name: "Move, Breathe, Sleep", icon: "🌙", channelId: "UCgUQk4YJP_PbmY9XKVYhckw", status: null, notConnected: true,
     repo: "https://github.com/EliasWasinger/calm-channels-factory", workflow: "produce.yml" },
 ];
 const HISTORY = "data/sisters_history.json";
@@ -50,9 +50,16 @@ for (const s of SISTERS) {
       const st = r.ok ? (await r.json()).items?.[0]?.statistics : null;
       if (st) c.stats = { subs: num(st.subscriberCount), views: num(st.viewCount), videos: num(st.videoCount) };
     }
-    if (s.notLaunched) {
-      c.info.push("Being prepared: the channel is not on YouTube yet.");
-    } else if (!s.status) {
+    if (!s.status) {
+      if (s.notConnected) c.info.push("The channel exists; automatic uploads are not on yet.");
+      // Public videos of the last 24 hours, from the channel's uploads playlist (it does not exist until the first video).
+      if (token && c.stats?.videos) {
+        const yt = async (q) => { const r = await fetch(`https://www.googleapis.com/youtube/v3/${q}`, { headers: { Authorization: `Bearer ${token}` } }); if (!r.ok) throw new Error(`uploads: HTTP ${r.status}`); return r.json(); };
+        const ids = (await yt(`playlistItems?part=contentDetails&maxResults=15&playlistId=UU${s.channelId.slice(2)}`)).items.map((v) => v.contentDetails)
+          .filter((v) => Date.now() - Date.parse(v.videoPublishedAt) < 24 * 3.6e6).map((v) => v.videoId);
+        if (ids.length) c.published = (await yt(`videos?part=snippet,contentDetails&id=${ids.join(",")}`)).items.map((v) => ({ title: v.snippet.title, url: `https://youtu.be/${v.id}`, privacy: "public",
+          format: /#shorts/i.test(v.snippet.title) ? "short" : "long" }));
+      }
       if (!c.stats) c.warnings.push("Channel statistics could not be read.");
       if (s.pausedUntil > today) c.info.push(`Publishing is paused until ${s.pausedUntil}.`);
     } else {
