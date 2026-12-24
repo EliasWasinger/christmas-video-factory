@@ -17,8 +17,8 @@ const SISTERS = [
   { name: "Gaming Unseen", formerName: "GTA 6 Unseen: Vice City", icon: "🎮", handle: null,
     status: "https://raw.githubusercontent.com/EliasWasinger/gta6-reels-factory/main/docs/status.json",
     repo: "https://github.com/EliasWasinger/gta6-reels-factory", workflow: "daily-shorts.yml", maxAgeHours: 26 }, // runs 13:07 and 19:37 UTC
-  // Private repo: statistics and today's videos come from the public channel.
-  { name: "Move, Breathe, Sleep", icon: "🌙", channelId: "UCgUQk4YJP_PbmY9XKVYhckw", status: null,
+  { name: "Move, Breathe, Sleep", icon: "🌙", channelId: "UCgUQk4YJP_PbmY9XKVYhckw", maxAgeHours: 26,
+    status: "https://raw.githubusercontent.com/EliasWasinger/calm-channels-factory/main/docs/status.json",
     repo: "https://github.com/EliasWasinger/calm-channels-factory", workflow: "produce.yml" },
 ];
 const HISTORY = "data/sisters_history.json";
