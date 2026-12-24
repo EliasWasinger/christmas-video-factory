@@ -27,7 +27,7 @@ jobs:
           s = s.replace("'__CONFIG__'", repr(open(f"kaggle/{j}.json").read())); open("kernel/gen.py", "w").write(s); print("KB", len(s) // 1024)
           json.dump({"id": f"{u}/calm-{j}", "title": f"calm-{j}", "code_file": "gen.py", "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True, "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open("kernel/kernel-metadata.json", "w"))
           PY
-            out=$(kaggle kernels push -p kernel 2>&1); echo "$out"; if grep -qi error <<<"$out"; then exit 1; fi
+            out=$(kaggle kernels push -p kernel 2>&1) || { echo "$out"; exit 1; }; echo "$out"; if grep -qi error <<<"$out"; then exit 1; fi
           fi
           s=$(kaggle kernels status "$K" 2>&1 || true); echo "STATUS $JOB $s"
           if [ "$MODE" = fetch ]; then mkdir -p got; kaggle kernels output "$K" -p got > /dev/null; ls -R got | head -120; python -c 'import glob,json;[print("".join(e.get("data","") for e in json.load(open(f)))[-3500:]) for f in glob.glob("got/*.log")]' || true; fi
