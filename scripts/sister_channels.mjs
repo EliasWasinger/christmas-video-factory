@@ -11,13 +11,13 @@ const SISTERS = [
     repo: "https://github.com/EliasWasinger/birthday-video-factory", workflow: "daily-upload.yml" },
   { name: "The Guess Gallery", icon: "🖼️", handle: "@TheGuessGallery",
     status: "https://raw.githubusercontent.com/EliasWasinger/trivia-quiz-factory/main/docs/status.json",
-    repo: "https://github.com/EliasWasinger/trivia-quiz-factory", workflow: "publish.yml", maxAgeHours: 20 }, // publishes at 11:00 UTC
+    repo: "https://github.com/EliasWasinger/trivia-quiz-factory", workflow: "publish.yml", maxAgeHours: 26, ahead: true },
   // No handle: its status.json carries the channel statistics (read with its own token).
   // Its queue includes the blocky comedy Shorts made by blocky-shorts-factory.
   { name: "Gaming Unseen", formerName: "GTA 6 Unseen: Vice City", icon: "🎮", handle: null,
     status: "https://raw.githubusercontent.com/EliasWasinger/gta6-reels-factory/main/docs/status.json",
-    repo: "https://github.com/EliasWasinger/gta6-reels-factory", workflow: "daily-shorts.yml", maxAgeHours: 26 }, // runs 13:07 and 19:37 UTC
-  { name: "Move, Breathe, Sleep", icon: "🌙", channelId: "UCgUQk4YJP_PbmY9XKVYhckw", maxAgeHours: 26,
+    repo: "https://github.com/EliasWasinger/gta6-reels-factory", workflow: "daily-shorts.yml", maxAgeHours: 26, ahead: true },
+  { name: "Move, Breathe, Sleep", icon: "🌙", channelId: "UCgUQk4YJP_PbmY9XKVYhckw", maxAgeHours: 26, ahead: true,
     status: "https://raw.githubusercontent.com/EliasWasinger/calm-channels-factory/main/docs/status.json",
     repo: "https://github.com/EliasWasinger/calm-channels-factory", workflow: "produce.yml" },
 ];
@@ -73,6 +73,13 @@ for (const s of SISTERS) {
       c.published = (j.published_today || []).map((v) => ({ title: v.title, url: v.url, format: v.format, privacy: v.privacy }));
       c.next = (j.scheduled_next || []).slice(0, 2).map((v) => ({ title: v.title, url: v.url, at: v.publish_at }));
       c.queue = { long: j.pending?.long ?? 0, short: j.pending?.short ?? 0, uploaded: j.uploaded_total ?? 0, bySeries: j.pending_by_series || null };
+      // These channels upload ahead and YouTube releases on time: an empty day ahead means something is wrong.
+      if (s.ahead && !(j.scheduled_next || []).some((v) => Date.parse(v.publish_at) - Date.now() < 24 * 3.6e6))
+        c.warnings.push(c.queue.long + c.queue.short ? "Nothing is scheduled for the next 24 hours." : "The queue is empty: new videos are needed.");
+      // Failed runs start again by themselves (retry.yml); only one that stayed failed is reported.
+      const last = await fetch(`${s.repo.replace("github.com", "api.github.com/repos")}/actions/workflows/${s.workflow}/runs?per_page=5&status=completed`);
+      const run = last.ok ? (await last.json()).workflow_runs?.[0] : null;
+      if (run && ["failure", "timed_out", "startup_failure"].includes(run.conclusion)) c.warnings.push(`The last run failed after ${run.run_attempt} attempt(s): ${run.html_url}`);
       if (j.missing) c.warnings.push(`${j.missing} queued reel(s) missing from the Kaggle output.`);
       if (j.thumbnails_pending) c.info.push(`${j.thumbnails_pending} custom thumbnail(s) wait for phone verification.`);
       const review = Object.entries(j.catalog || {}).filter(([, v]) => v.pending).map(([t, v]) => `${t} ${v.pending}`);
