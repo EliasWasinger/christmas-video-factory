@@ -22,6 +22,20 @@
    "description": "Short Christmas carols from many countries, each in its own language.",
    "match": ".",
    "format": "short"
+  },
+  {
+   "title": "Villancicos en español 🎄 Con letra",
+   "lang": "es",
+   "description": "Villancicos de Argentina, España, México y Colombia, cantados en español y con la letra en pantalla.",
+   "match": "in spanish",
+   "format": "long"
+  },
+  {
+   "title": "Family Sing-Along 🎶 Christmas Carols",
+   "lang": "en",
+   "description": "Christmas carols for the whole family to sing together, with lyrics.",
+   "match": "🎶",
+   "format": "long"
   }
  ]
 }
