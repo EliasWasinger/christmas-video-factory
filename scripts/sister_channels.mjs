@@ -36,6 +36,16 @@ async function accessToken() {
   return r.ok ? (await r.json()).access_token : null;
 }
 
+// GitHub's file server answers 5xx now and then: try again before giving up.
+async function readJson(url, what) {
+  for (let i = 1; ; i++) {
+    const r = await fetch(`${url}?t=${Date.now()}`).catch(() => null);
+    if (r?.ok) return r.json();
+    if (i === 4 || (r && r.status < 500 && r.status !== 429)) throw new Error(`${what} (HTTP ${r?.status ?? "no answer"})`);
+    await new Promise((ok) => setTimeout(ok, i * 4000));
+  }
+}
+
 const num = (x) => (x == null ? null : Number(x));
 const today = new Date().toISOString().slice(0, 10);
 const history = fs.existsSync(HISTORY) ? JSON.parse(fs.readFileSync(HISTORY, "utf8")) : [];
@@ -57,9 +67,8 @@ for (const s of SISTERS) {
     if (!s.status) {
       if (s.notConnected) c.info.push("The channel exists; automatic uploads are not on yet.");
       let shape = (v) => (/#shorts/i.test(v.snippet.title) ? "short" : "long");
-      if (s.log) {
-        const file = async (f) => { const r = await fetch(`${s.log}${f}?t=${Date.now()}`); if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json(); };
-        const [log, plan] = await Promise.all([file("published.json"), file("queue.json")]);
+      if (s.log) try {
+        const [log, plan] = await Promise.all(["published.json", "queue.json"].map((f) => readJson(s.log + f, f)));
         const wide = new Set(plan.items.filter((i) => { const [w, h] = i.size.split("x").map(Number); return w > h; }).map((i) => i.id));
         const videos = Object.entries(log).filter(([k]) => !k.startsWith("old-")).map(([k, v]) => ({ ...v, format: wide.has(k.replace(/-(es|en)$/, "")) ? "long" : "short" }));
         const byId = Object.fromEntries(videos.map((v) => [v.video_id, v.format]));
@@ -68,7 +77,7 @@ for (const s of SISTERS) {
         c.next = ahead.slice(0, 2).map((v) => ({ title: v.title, url: `https://youtu.be/${v.video_id}`, at: v.publish_at }));
         c.queue = { long: ahead.filter((v) => v.format === "long").length, short: ahead.filter((v) => v.format === "short").length, uploaded: videos.length, bySeries: null };
         if (!ahead.length) c.info.push("Nothing is scheduled: new videos are needed.");
-      }
+      } catch (e) { c.warnings.push(`The schedule could not be read: ${e.message}`); }
       // Public videos of the last 24 hours, from the channel's uploads playlist (it does not exist until the first video).
       if (token && c.stats?.videos) {
         const yt = async (q) => { const r = await fetch(`https://www.googleapis.com/youtube/v3/${q}`, { headers: { Authorization: `Bearer ${token}` } }); if (!r.ok) throw new Error(`uploads: HTTP ${r.status}`); return r.json(); };
@@ -80,9 +89,7 @@ for (const s of SISTERS) {
       if (!c.stats) c.warnings.push("Channel statistics could not be read.");
       if (s.pausedUntil > today) c.info.push(`Publishing is paused until ${s.pausedUntil}.`);
     } else {
-      const r = await fetch(`${s.status}?t=${Date.now()}`);
-      if (!r.ok) { throw new Error(`no status file yet (HTTP ${r.status})`); }
-      const j = await r.json();
+      const j = await readJson(s.status, "no status file");
       if (!c.stats && j.stats) c.stats = { subs: num(j.stats.subscriberCount), views: num(j.stats.viewCount), videos: num(j.stats.videoCount) };
       const age = (Date.now() - Date.parse(j.updated)) / 3.6e6;
       c.lastRun = j.updated;
