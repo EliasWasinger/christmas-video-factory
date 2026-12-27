@@ -121,7 +121,8 @@ for (const s of SISTERS) {
 
 fs.mkdirSync("out", { recursive: true });
 fs.writeFileSync("out/sisters.json", JSON.stringify(out, null, 1) + "\n");
-const snap = { date: today, ...Object.fromEntries(out.filter((c) => c.stats).map((c) => [c.name, c.stats])) };
+// A second run on the same day that could not read a channel keeps its earlier figures.
+const snap = { ...history.find((h) => h.date === today), date: today, ...Object.fromEntries(out.filter((c) => c.stats).map((c) => [c.name, c.stats])) };
 fs.mkdirSync("data", { recursive: true });
 fs.writeFileSync(HISTORY, JSON.stringify(history.filter((h) => h.date !== today).concat(snap).slice(-120), null, 1) + "\n");
 console.log(JSON.stringify(out, null, 1));

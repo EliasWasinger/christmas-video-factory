@@ -99,7 +99,7 @@ function block(c, now, prev, prevDate) {
 }
 
 const history = (() => { try { return JSON.parse(fs.readFileSync(HISTORY, "utf8")); } catch { return []; } })();
-const snap = { date: today, channels: {} };
+const snap = { date: today, channels: { ...history.find((h) => h.date === today)?.channels } }; // a second run that fails keeps the earlier figures
 const blocks = [];
 let token = null;
 try { token = await accessToken(); } catch (e) { console.error(e.message); }
@@ -117,7 +117,7 @@ for (const c of CHANNELS) {
 }
 
 fs.mkdirSync("out", { recursive: true });
-if (Object.keys(snap.channels).length) {
+if (blocks.some((b) => !b.endsWith("Sin datos hoy"))) {
   const text = [`📊 *Mis canales* · ${today.slice(8)}/${today.slice(5, 7)}`, ...blocks].join("\n\n");
   // Not wa.me: its redirect replaces emojis with "\uFFFD". encodeURIComponent leaves ()*'!~ as they are, and a bare ")" would end the Markdown link.
   const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text).replace(/[()*'!~]/g, (x) => `%${x.charCodeAt(0).toString(16).toUpperCase()}`)}`;
