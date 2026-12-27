@@ -1,0 +1,27 @@
+{
+ "max_adds": 60,
+ "show": [],
+ "playlists": [
+  {
+   "title": "Christmas Karaoke 🎤 Sing Along in Every Language",
+   "lang": "en",
+   "description": "Christmas karaoke with lyrics: carols from Argentina, Spain, Mexico, France, Italy, Germany, Poland and more. Pick up the microphone!",
+   "match": "🎤",
+   "format": "long"
+  },
+  {
+   "title": "Christmas Songs Around the World 🎄 Carols with Lyrics",
+   "lang": "en",
+   "description": "Christmas carols from many countries, sung in their own language, with lyrics on screen.",
+   "match": "🎶|🎉|🎄",
+   "format": "long"
+  },
+  {
+   "title": "Christmas Songs Around the World 🎄 Shorts",
+   "lang": "en",
+   "description": "Short Christmas carols from many countries, each in its own language.",
+   "match": ".",
+   "format": "short"
+  }
+ ]
+}
