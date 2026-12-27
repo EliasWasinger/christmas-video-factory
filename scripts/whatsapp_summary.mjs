@@ -10,6 +10,7 @@ const CHANNELS = [
   { key: "birthday", icon: "🎂", name: "Happy Birthday Around the World", id: "UCASxSgWqSBZ_Q8iPiuk2yaA" },
   { key: "trivia", icon: "🖼️", name: "The Guess Gallery", handle: "@TheGuessGallery" },
   { key: "gaming", icon: "🎮", name: "Gaming Unseen", id: "UC9zsHza5WNtgZ1RkXn_oxSQ" },
+  { key: "tilonga", icon: "🐶", name: "TilongaTV", id: "UCR3hw-emgbkY3I-YimL1GSA" },
 ];
 const HISTORY = "data/whatsapp_history.json";
 const KEEP_DAYS = 7; // only the previous snapshot is needed; a few more cover missed days

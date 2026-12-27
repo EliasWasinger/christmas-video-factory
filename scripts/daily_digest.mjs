@@ -53,7 +53,9 @@ const minutes = items(find(st, "GitHub Actions minutes"));
 const minuteWarn = minutes.find((x) => x.includes("⚠️"));
 const acct = json("out/minutes.json", null); // actions_minutes.mjs: every private repo together
 if (acct) {
-  const line = `GitHub Actions minutes: about ${n(acct.account)} of ${n(acct.free)} free minutes used this month by the private repos (${n(Math.max(0, acct.free - acct.account))} left).`;
+  const left = Math.max(0, acct.free - acct.account);
+  const line = `GitHub Actions minutes: about ${n(acct.account)} of ${n(acct.free)} free minutes used this month by the private repos (${n(left)} left).` +
+    (acct.isPublic ? (left ? " Public repos have no limit." : " Private repos wait until the 1st; the public ones have no limit.") : "");
   if (acct.warn) xmas.warnings.push(`${line} Avoid extra renders in the private repos until the 1st.`); else xmas.info.push(line);
 } else if (minuteWarn) {
   const m = /about \*\*(\d+) min\*\*.*projected \*\*(\d+) min/.exec(minutes[0] || "");

@@ -20,6 +20,10 @@ const SISTERS = [
   { name: "Move, Breathe, Sleep", icon: "🌙", channelId: "UCgUQk4YJP_PbmY9XKVYhckw", maxAgeHours: 26, ahead: true,
     status: "https://raw.githubusercontent.com/EliasWasinger/calm-channels-factory/main/docs/status.json",
     repo: "https://github.com/EliasWasinger/calm-channels-factory", workflow: "produce.yml" },
+  // No status.json: statistics come from YouTube; the schedule and the video shapes from the repo's own records.
+  { name: "TilongaTV", icon: "🐶", channelId: "UCR3hw-emgbkY3I-YimL1GSA", status: null,
+    log: "https://raw.githubusercontent.com/EliasWasinger/tilonga/main/data/",
+    repo: "https://github.com/EliasWasinger/tilonga", workflow: "flow.yml" },
 ];
 const HISTORY = "data/sisters_history.json";
 
@@ -52,13 +56,26 @@ for (const s of SISTERS) {
     }
     if (!s.status) {
       if (s.notConnected) c.info.push("The channel exists; automatic uploads are not on yet.");
+      let shape = (v) => (/#shorts/i.test(v.snippet.title) ? "short" : "long");
+      if (s.log) {
+        const file = async (f) => { const r = await fetch(`${s.log}${f}?t=${Date.now()}`); if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json(); };
+        const [log, plan] = await Promise.all([file("published.json"), file("queue.json")]);
+        const wide = new Set(plan.items.filter((i) => { const [w, h] = i.size.split("x").map(Number); return w > h; }).map((i) => i.id));
+        const videos = Object.entries(log).filter(([k]) => !k.startsWith("old-")).map(([k, v]) => ({ ...v, format: wide.has(k.replace(/-(es|en)$/, "")) ? "long" : "short" }));
+        const byId = Object.fromEntries(videos.map((v) => [v.video_id, v.format]));
+        shape = (v) => byId[v.id] || "long";
+        const ahead = videos.filter((v) => Date.parse(v.publish_at) > Date.now()).sort((a, b) => Date.parse(a.publish_at) - Date.parse(b.publish_at));
+        c.next = ahead.slice(0, 2).map((v) => ({ title: v.title, url: `https://youtu.be/${v.video_id}`, at: v.publish_at }));
+        c.queue = { long: ahead.filter((v) => v.format === "long").length, short: ahead.filter((v) => v.format === "short").length, uploaded: videos.length, bySeries: null };
+        if (!ahead.length) c.info.push("Nothing is scheduled: new videos are needed.");
+      }
       // Public videos of the last 24 hours, from the channel's uploads playlist (it does not exist until the first video).
       if (token && c.stats?.videos) {
         const yt = async (q) => { const r = await fetch(`https://www.googleapis.com/youtube/v3/${q}`, { headers: { Authorization: `Bearer ${token}` } }); if (!r.ok) throw new Error(`uploads: HTTP ${r.status}`); return r.json(); };
-        const ids = (await yt(`playlistItems?part=contentDetails&maxResults=15&playlistId=UU${s.channelId.slice(2)}`)).items.map((v) => v.contentDetails)
+        const ids = (await yt(`playlistItems?part=contentDetails&maxResults=50&playlistId=UU${s.channelId.slice(2)}`)).items.map((v) => v.contentDetails)
           .filter((v) => Date.now() - Date.parse(v.videoPublishedAt) < 24 * 3.6e6).map((v) => v.videoId);
         if (ids.length) c.published = (await yt(`videos?part=snippet,contentDetails&id=${ids.join(",")}`)).items.map((v) => ({ title: v.snippet.title, url: `https://youtu.be/${v.id}`, privacy: "public",
-          format: /#shorts/i.test(v.snippet.title) ? "short" : "long" }));
+          format: shape(v) }));
       }
       if (!c.stats) c.warnings.push("Channel statistics could not be read.");
       if (s.pausedUntil > today) c.info.push(`Publishing is paused until ${s.pausedUntil}.`);
