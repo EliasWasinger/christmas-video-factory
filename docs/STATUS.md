@@ -1,6 +1,6 @@
 # Channel status
 
-_Updated 2026-12-28 23:13 UTC by the Daily upload workflow._
+_Updated 2026-12-29 20:40 UTC by the Daily upload workflow._
 
 - Countries published: **10**, pending: **0**
 - Name versions published: **12** of 20
